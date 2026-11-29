@@ -1,0 +1,437 @@
+{
+  "id": "2026-11-29",
+  "editionDate": "2026-11-29",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年11月29日",
+  "description": "15条精选：OrcaSlicer 擦拭塔、llama.cpp GPU 修复、Qwen Code 工作区记忆与 Docker Compose 多副本。",
+  "editionLabel": "2026年11月29日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：5条在11月28日（UTC）发布或更新，另补10条11月24日至27日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区。正式版、预发行、已合并改动和路线图区别标注。"
+  ],
+  "overview": [
+    {
+      "id": "orcaslicer-253-wipe",
+      "title": "OrcaSlicer 2.5.3 修正特定擦拭塔的喷嘴移动路线",
+      "category": "3D 打印"
+    },
+    {
+      "id": "llamacpp-b12823-addid",
+      "title": "llama.cpp b12823 修复 CUDA 与 HIP 的 ADD_ID 算子启动",
+      "category": "本地推理"
+    },
+    {
+      "id": "qwencode-029-workspace-memory",
+      "title": "Qwen Code 0.29.0 让工作区记忆跨任务 worktree 保持一致",
+      "category": "开发工具"
+    },
+    {
+      "id": "compose-581-replicas",
+      "title": "Docker Compose 5.8.1 等待服务的全部副本",
+      "category": "容器"
+    }
+  ],
+  "items": [
+    {
+      "id": "orcaslicer-253-wipe",
+      "title": "OrcaSlicer 2.5.3 修正特定擦拭塔的喷嘴移动路线",
+      "titleId": "orcaslicer-253-wipe-title",
+      "paragraphs": [
+        {
+          "text": "开启 Skip points 时，换料后返回 Bambu 或 Qidi 的 Type 1 擦拭塔，旧路线可能闯入预留区。维护者用 Linux 对双色 X2D、0.4 毫米喷嘴切片：旧路线侵入 2 毫米安全间距约 0.85 毫米，新路线绕行。G-code 预览也不再重置冲刷量倍率。",
+          "variant": ""
+        },
+        {
+          "text": "这是切片轨迹验证，未做实物打印。若刮碰发生在打印件本体上，不能据此认定问题已修好。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 正式版",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+          "icon": false
+        },
+        {
+          "label": "维护者切片测试",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/pull/17930",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b12823-addid",
+      "title": "llama.cpp b12823 修复 CUDA 与 HIP 的 ADD_ID 算子启动",
+      "titleId": "llamacpp-b12823-addid-title",
+      "paragraphs": [
+        {
+          "text": "维护者更新 CUDA 与 HIP 的 ADD_ID 算子启动逻辑，并报告在 RTX 5070 和 RX 9060 XT 上做了约 7 万 token 的算子回归测试。",
+          "variant": ""
+        },
+        {
+          "text": "这能帮助维护相关推理后端，但算子测试规模不等于任一模型已支持 7 万 token 上下文，也不是通用速度提升。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 预发行",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12823",
+          "icon": false
+        },
+        {
+          "label": "算子测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33162",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwencode-029-workspace-memory",
+      "title": "Qwen Code 0.29.0 让工作区记忆跨任务 worktree 保持一致",
+      "titleId": "qwencode-029-workspace-memory-title",
+      "paragraphs": [
+        {
+          "text": "记忆跟随注册工作区或会话启动目录，不再随每个任务的 worktree 分散。可通过 `/memory migrate-worktree <旧路径>` 选择旧记忆库，确认方案后迁移，源文件保留。托管 Harness Broker 也能在工具结果和检查点均验证通过时接续故障转移。",
+          "variant": ""
+        },
+        {
+          "text": "适合频繁用 worktree 并行开发的项目；记忆不跨项目共享，托管恢复也并非无条件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 工具更新",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vllm-qwen4-qsa-fp8",
+      "title": "vLLM 合并 Qwen4Exp 稀疏注意力的 FP8 路径",
+      "titleId": "vllm-qwen4-qsa-fp8-title",
+      "paragraphs": [
+        {
+          "text": "vLLM 为 Qwen4Exp 的 QSA 添加 NVIDIA 路径调整：使用 FP8 E4M3 KV 缓存时，预填充和解码的 Q 也采用 FP8，无需另开选项。",
+          "variant": ""
+        },
+        {
+          "text": "影响这条特定的模型与后端路径；不是对所有模型开启 FP8，也没有通用速度结论。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 已合并 · 未发稳定版",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "原始合并记录",
+          "url": "https://github.com/vllm-project/vllm/pull/70349",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mapshaper-0814-geometry",
+      "title": "Mapshaper 0.8.14 改进几何清理与网页导出",
+      "titleId": "mapshaper-0814-geometry-title",
+      "paragraphs": [
+        {
+          "text": "新版改善 `-deshadow` 的几何清理行为；在网页端，导出时默认只选当前地图框架内的图层。",
+          "variant": ""
+        },
+        {
+          "text": "做交互式地图编辑时更容易控制导出范围；画面之外的图层仍可手动选择。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 工具更新",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/mbloch/mapshaper/releases/tag/v0.8.14",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "compose-581-replicas",
+      "title": "Docker Compose 5.8.1 等待服务的全部副本",
+      "titleId": "compose-581-replicas-title",
+      "paragraphs": [
+        {
+          "text": "`up --wait` 与 `service_completed_successfully` 现在按全部副本等待，并改善 `pre_stop` 钩子。",
+          "variant": ""
+        },
+        {
+          "text": "依赖多个副本就绪或全部完成的项目可复查启动顺序和退出逻辑，不要把单个副本成功当成服务已完成。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 正式版 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/docker/compose/releases/tag/v5.8.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "proton-experimental-streamline",
+      "title": "Proton Experimental 增加 NVIDIA Streamline OTA 支持",
+      "titleId": "proton-experimental-streamline-title",
+      "paragraphs": [
+        {
+          "text": "实验分支增加 NVIDIA Streamline OTA 支持，并修复《合金装备 V：原爆点》的鼠标滚轮滚动、《深岩银河》的点击卡顿，以及少数兼容环境中的手柄问题。",
+          "variant": ""
+        },
+        {
+          "text": "适合按对应游戏回测；并非每款游戏都使用 Streamline，也不代表稳定版已包含这些修改。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 实验版 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "官方变更日志",
+          "url": "https://github.com/ValveSoftware/Proton/wiki/Changelog#available-in-proton-experimental-as-of-2026-11-27",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pydantic-ai-277-incomplete",
+      "title": "Pydantic AI 2.77.0 明确区分流结束与完整响应",
+      "titleId": "pydantic-ai-277-incomplete-title",
+      "paragraphs": [
+        {
+          "text": "Anthropic、Google 或 OpenAI Responses 的流若在供应商终止事件前断开，`stream_response()` 最后一条仍标为 `incomplete`。",
+          "variant": ""
+        },
+        {
+          "text": "应用不能再用“不为 incomplete”判断是不是最后一次产出；应分别处理迭代结束和响应完整性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "plannotator-0296-drafts",
+      "title": "Plannotator 0.29.6 在接收代理退出后保留审阅草稿",
+      "titleId": "plannotator-0296-drafts-title",
+      "paragraphs": [
+        {
+          "text": "接收审阅结果的代理提前退出时，Plannotator 保留本地草稿，不再误标为已发送。OpenCode 的计划也按项目与会话隔离。",
+          "variant": ""
+        },
+        {
+          "text": "中断后可以找回审阅内容，但本地保留并不表示另一端已经收到。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pi-170-resume",
+      "title": "Pi 1.7.0 可在兼容终端恢复交互式会话",
+      "titleId": "pi-170-resume-title",
+      "paragraphs": [
+        {
+          "text": "在兼容终端里，Pi 能用原有配置、工具限制和指令恢复已有交互会话。",
+          "variant": ""
+        },
+        {
+          "text": "终端仍须授权对应的恢复命令；不是所有终端都支持，也不扩大原会话权限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.7.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-60-vsr2",
+      "title": "Kandinsky 6.0 VSR 2.0 开放两步视频超分权重",
+      "titleId": "kandinsky-60-vsr2-title",
+      "paragraphs": [
+        {
+          "text": "这是可下载的蒸馏版视频超分模型，不是 Kandinsky 6.5 视频生成模型。Diffusers 路径显式设为两步，CLI 和 ComfyUI 读取步数配置。",
+          "variant": ""
+        },
+        {
+          "text": "适合对现有视频做超分；Diffusers 路径输出只有视频，若要保留音频需在后续流程合回。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-26",
+      "dateLabel": "11月26日 · 模型权重 · 近7日补充",
+      "eventDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/kandinskylab/kandinsky-video-sr#-news",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-cli-2106-logout",
+      "title": "GitHub CLI 2.106.0 登出时默认撤销 OAuth 令牌",
+      "titleId": "github-cli-2106-logout-title",
+      "paragraphs": [
+        {
+          "text": "新版修复七项安全问题。`gh auth logout` 现在先撤销 OAuth 令牌，再清除本地凭据；`--no-revoke` 可明确选择原先只清本地凭据的行为。",
+          "variant": ""
+        },
+        {
+          "text": "复查依赖旧登出行为的脚本。普通登出按新默认走，需要保留服务端令牌时再明确选择旧行为。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-25",
+      "dateLabel": "11月25日 · 安全更新 · 近7日补充",
+      "eventDate": "2026-11-25",
+      "sourcePublishedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/cli/cli/releases/tag/v2.106.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openreel-120-edit",
+      "title": "OpenReel 1.2.0 增加波形同步、转录编辑和跟踪蒙版",
+      "titleId": "openreel-120-edit-title",
+      "paragraphs": [
+        {
+          "text": "这款视频编辑器增加按波形同步、编辑素材转录、跟踪蒙版和移除对象等功能。",
+          "variant": ""
+        },
+        {
+          "text": "项目记录了 Linux 软件渲染下的预览与导出色差报告，Windows 安装程序也未签名。正式剪辑前宜先做短片导出核对。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-25",
+      "dateLabel": "11月25日 · 正式版 · 近7日补充",
+      "eventDate": "2026-11-25",
+      "sourcePublishedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "原始来源",
+          "url": "https://github.com/Augani/openreel-video/releases/tag/v1.2.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "debian-6655-flatpak",
+      "title": "Debian 13 为 Flatpak 修补两项本地隔离漏洞",
+      "titleId": "debian-6655-flatpak-title",
+      "paragraphs": [
+        {
+          "text": "Debian DSA 6655-1 为 Debian 13 发布 Flatpak 安全更新，修正两项本地隔离问题，修复包为 `1.16.6-1~deb13u4`。",
+          "variant": ""
+        },
+        {
+          "text": "通过发行版更新宿主的 Flatpak 软件包；只更新沙箱内的单个应用不能替代宿主补丁。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-24",
+      "dateLabel": "11月24日 · 安全公告 · 近7日补充",
+      "eventDate": "2026-11-24",
+      "sourcePublishedAt": "2026-11-24",
+      "sources": [
+        {
+          "label": "厂商公告",
+          "url": "https://lists.debian.org/debian-security-announce/2026/msg00577.html",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-warty-planned",
+      "title": "Ubuntu 公布 Warty 桌面启动器路线图",
+      "titleId": "ubuntu-warty-planned-title",
+      "paragraphs": [
+        {
+          "text": "官方展示 Warty 的界面原型，计划对 AI 功能实行明确选择加入、优先本地处理。现有原型 Snap 只是界面模拟。",
+          "variant": ""
+        },
+        {
+          "text": "首个基础构建的目标是 2027 年 1 月；当前还不是已发布的启动器或可实用的本地 AI。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-24",
+      "dateLabel": "11月24日 · 路线图 · 近7日补充",
+      "eventDate": "2026-11-24",
+      "sourcePublishedAt": "2026-11-24",
+      "sources": [
+        {
+          "label": "官方路线图",
+          "url": "https://discourse.ubuntu.com/t/beyond-a-launcher-a-new-way-to-interact-with-ubuntu/92365",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
