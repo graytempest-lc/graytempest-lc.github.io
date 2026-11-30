@@ -1,0 +1,467 @@
+{
+  "id": "2026-11-30",
+  "editionDate": "2026-11-30",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年11月30日",
+  "description": "15条精选：digiKam 的 Immich 与本地搜图、LocalAI 服务端推理、GAIA 原生智能体和 Toona 切片预览。",
+  "editionLabel": "2026年11月30日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：9条在11月29日（UTC）发布或更新，另补6条11月25日至28日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区。正式版、候选版、预发行与开发中改动分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "digikam920-search-immich",
+      "title": "digiKam 9.2.0 加入自然语言搜图和 Immich 导入导出",
+      "category": "照片管理"
+    },
+    {
+      "id": "localai510-android",
+      "title": "LocalAI 5.1.0 试验 Android 客户端，并优化 DGX Spark 并发",
+      "category": "本地推理"
+    },
+    {
+      "id": "amd-gaia027-native",
+      "title": "AMD GAIA 0.27 提供原生 C++ 智能体选项",
+      "category": "开发工具"
+    },
+    {
+      "id": "toona06-orca",
+      "title": "Toona 0.6.x 预览接入 Orca 2.5 并改进耗材管理",
+      "category": "3D 打印"
+    }
+  ],
+  "items": [
+    {
+      "id": "digikam920-search-immich",
+      "title": "digiKam 9.2.0 加入自然语言搜图和 Immich 导入导出",
+      "titleId": "digikam920-search-immich-title",
+      "paragraphs": [
+        {
+          "text": "新版可把查询转成可编辑的高级搜索条件，使用的是照片已有元数据。可选的本地 Qwen2.5‑1.5B‑Instruct 模型约 1.1 GB；本地检索示例使用英文并关闭可选在线翻译。",
+          "variant": ""
+        },
+        {
+          "text": "现在可直接与 Immich 导入导出。再次导出时，本地删掉的标签不会删除服务器上对应的旧标签。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 正式版",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本公告",
+          "url": "https://www.digikam.org/news/2026-11-29-9.2.0_release_announcement/",
+          "icon": false
+        },
+        {
+          "label": "Immich 导出文档",
+          "url": "https://docs.digikam.org/en/export_tools/immich_export.html",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "localai510-android",
+      "title": "LocalAI 5.1.0 试验 Android 客户端，并优化 DGX Spark 并发",
+      "titleId": "localai510-android-title",
+      "paragraphs": [
+        {
+          "text": "Android 客户端连到可访问的 LocalAI 服务，可用服务器地址或一次性邀请接入，不在手机上运行模型。旧 P2P 部署需逐节点迁移。",
+          "variant": ""
+        },
+        {
+          "text": "项目在 DGX Spark 上保持约 16 个同时请求，把槽位从 4 增至 16 并采用分页服务后，总吞吐由 81 升到 153.3 token/s；保留 4 槽几乎无变化，不能外推到单用户速度。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 正式版中的实验功能",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.1.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "amd-gaia027-native",
+      "title": "AMD GAIA 0.27 提供原生 C++ 智能体选项",
+      "titleId": "amd-gaia027-native-title",
+      "paragraphs": [
+        {
+          "text": "GAIA 的 Fast／light 模式可在 Windows、Linux、macOS 测试 gaiacpp 原生二进制，这是智能体运行程序，不是新模型。",
+          "variant": ""
+        },
+        {
+          "text": "老用户注意：独立邮件智能体移除，它尚未发送的待处理邮件不会自动发出。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 正式版中的 Beta 功能",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/amd/gaia/releases/tag/v0.27.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm1225-crates",
+      "title": "pnpm 12.25 加入全局与 pnx 的 Rust crate 支持",
+      "titleId": "pnpm1225-crates-title",
+      "paragraphs": [
+        {
+          "text": "12.25.0 支持在全局和 pnx 中使用 Rust crate，并能记录二进制文件的补丁。随后发布的 12.25.1 修复在 Rust 项目外运行已全局安装的 crate 时的 rustup 默认工具链选择。",
+          "variant": ""
+        },
+        {
+          "text": "已受工具链问题影响的全局 crate，可升级后重装。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 正式版",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "12.25.0 版本说明",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.25.0",
+          "icon": false
+        },
+        {
+          "label": "12.25.1 修复",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.25.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise20261115-trust",
+      "title": "mise v2026.11.15 移除 ubi 后端，调整配置的信任检查",
+      "titleId": "mise20261115-trust-title",
+      "paragraphs": [
+        {
+          "text": "新版移除 ubi 后端，并加强对未受信配置、下载和插件的检查；在交互终端明确执行的命令现在会记录相应信任。",
+          "variant": ""
+        },
+        {
+          "text": "原有 `ubi:` 安装项应改用适合项目的 `github:` 或 `gitlab:` 后端。交互命令的信任记录不等同于 shell 激活、shims 或无人值守脚本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 版本更新",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.11.15",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "linux74-rc5",
+      "title": "Linux 7.4 发布第五个候选版",
+      "titleId": "linux74-rc5-title",
+      "paragraphs": [
+        {
+          "text": "kernel.org 已列出 Linux 7.4‑rc5。官方标签对比显示，自 rc4 起合入 ARM 固件与中断处理、BPF、ext4 及内核文档等更新。",
+          "variant": ""
+        },
+        {
+          "text": "适合内核维护者和需要检查回归的用户单独测试，不是生产机器的稳定更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 候选版",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "kernel.org",
+          "url": "https://www.kernel.org/",
+          "icon": false
+        },
+        {
+          "label": "官方标签",
+          "url": "https://github.com/torvalds/linux/releases/tag/v7.4-rc5",
+          "icon": false
+        },
+        {
+          "label": "rc4 至 rc5 变更",
+          "url": "https://github.com/torvalds/linux/compare/v7.4-rc4...v7.4-rc5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-rune508",
+      "title": "OpenCode Rune dev‑508 修复 Windows 拖动缩放与侧栏刷新",
+      "titleId": "opencode-rune508-title",
+      "paragraphs": [
+        {
+          "text": "这个开发版修复 Windows 下拖动调整窗口尺寸和侧栏刷新问题。",
+          "variant": ""
+        },
+        {
+          "text": "适合遇到相应界面问题时在开发版回测。首次打开浏览器面板才启用 CEF 是既有架构，不是本轮性能变化。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 开发版",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/anomalyco/opencode-rune/releases/tag/v0.0.0-dev-508",
+          "icon": false
+        },
+        {
+          "label": "版本文档",
+          "url": "https://github.com/anomalyco/opencode-rune/blob/v0.0.0-dev-508/README.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "kiln110-mcp-3d",
+      "title": "Kiln 1.10 通过 MCP 提供六项 3D 制作技能",
+      "titleId": "kiln110-mcp-3d-title",
+      "paragraphs": [
+        {
+          "text": "Kiln 通过 MCP 提供六项 3D 技能。按维护者验证，Claude Code 交互模式须为 2.1.332 或更新，并使用 Claude 订阅登录，才会在菜单列出这些技能。",
+          "variant": ""
+        },
+        {
+          "text": "无头或 SDK 环境仍走本地技能路径；维护者只观察到 Codex 识别 skill:// 资源，不能据此说会出现在相同的菜单中。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 版本更新",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/instruktlabs/kiln/releases/tag/v1.10.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "homebridge251-matter",
+      "title": "Homebridge 2.5.1 修复 Matter 状态恢复与配对",
+      "titleId": "homebridge251-matter-title",
+      "paragraphs": [
+        {
+          "text": "此次更新修复 Matter 设备状态恢复、配对，以及开合设备、扫地机器人和子网桥相关问题。启动碰到损坏的缓存时会保留有效备份。",
+          "variant": ""
+        },
+        {
+          "text": "自托管升级应先备份，再验证设备恢复和子网桥配对；项目的支持范围仍是 Node 22.12+、24、26。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 维护版",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/homebridge/homebridge/releases/tag/v2.5.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "nodetool0819-blockout",
+      "title": "NodeTool 0.8.19 可编辑镜头布局并输出参考视频",
+      "titleId": "nodetool0819-blockout-title",
+      "paragraphs": [
+        {
+          "text": "新增可编辑的场景草模时间线，可控制镜头并导出灰模、深度或法线参考视频。",
+          "variant": ""
+        },
+        {
+          "text": "适合先排镜头和空间关系，再交给另一个兼容的生成器。这里导出的是参考视频，不是生成器最终成片。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 版本更新 · 近7日补充",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/nodetool-ai/nodetool/releases/tag/v0.8.19",
+          "icon": false
+        },
+        {
+          "label": "CLI 文档",
+          "url": "https://github.com/nodetool-ai/nodetool/blob/v0.8.19/docs/cli.md#nodetool-timeline-reference-timeline_id-clip",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "toona06-orca",
+      "title": "Toona 0.6.x 预览接入 Orca 2.5 并改进耗材管理",
+      "titleId": "toona06-orca-title",
+      "paragraphs": [
+        {
+          "text": "0.6.0 通过预设支持已有的 OrcaSlicer 2.5；0.6.4 加入本地料卷标签。如果同一打印机和喷嘴没有通用预设，会提示改用该打印机和喷嘴的同材质预设。",
+          "variant": ""
+        },
+        {
+          "text": "本地标签不等于完整离线目录；未见 X2D 实测，Windows 安装包未签名。试用时仍要核对实际套用的配置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 预览 · 近7日补充",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "0.6.0 版本说明",
+          "url": "https://github.com/dmellok/toona/releases/tag/v0.6.0",
+          "icon": false
+        },
+        {
+          "label": "0.6.4 版本说明",
+          "url": "https://github.com/dmellok/toona/releases/tag/v0.6.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-gguf-next011-ernie",
+      "title": "ComfyUI‑GGUF‑Next 0.1.1 修复 ERNIE‑Image 文本编码器",
+      "titleId": "comfy-gguf-next011-ernie-title",
+      "paragraphs": [
+        {
+          "text": "插件修复 ComfyUI 0.42 及以上版本的 ERNIE‑Image 文本编码器；慢磁盘的 mmap 读取可在 RAM 和交换空间足够时走后备路径。",
+          "variant": ""
+        },
+        {
+          "text": "这是兼容与加载问题修复，不保证 GPU 加速，也不代表出图更快。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 版本更新 · 近7日补充",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/Zrn59/ComfyUI-GGUF-Next/releases/tag/v0.1.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ntfs3g-20261123-security",
+      "title": "NTFS‑3G 发布安全更新并改进 libfuse 支持",
+      "titleId": "ntfs3g-20261123-security-title",
+      "paragraphs": [
+        {
+          "text": "Tuxera 在 11 月 27 日发布通告，GitHub 版本于 28 日公开。2026.11.23 修复安全问题并更新 libfuse 支持。",
+          "variant": ""
+        },
+        {
+          "text": "使用 NTFS‑3G 挂载的用户应查 Linux 发行版的更新；这个通告不涉及 Linux 内核自带的 NTFS3 驱动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 安全公告 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "厂商公告",
+          "url": "https://www.openwall.com/lists/oss-security/2026/11/27/12",
+          "icon": false
+        },
+        {
+          "label": "正式版本",
+          "url": "https://github.com/tuxera/ntfs-3g/releases/tag/2026.11.23",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "valkey921-tls-sync",
+      "title": "Valkey 9.2.1 修复 TLS 配置回归与副本同步",
+      "titleId": "valkey921-tls-sync-title",
+      "paragraphs": [
+        {
+          "text": "GitHub 版本 11 月 26 日发布，版本日志署日 25 日。更新恢复了在本地加载证书已过期或尚未生效时启动和应用 TLS 配置的既有行为，并修复主节点链路断开后的双通道副本重同步。",
+          "variant": ""
+        },
+        {
+          "text": "这是修复本地配置回归，不是普遍放宽远端证书验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-26",
+      "dateLabel": "11月26日 · 维护版 · 近7日补充",
+      "eventDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/9.2.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "zed131-pre-thread-model",
+      "title": "Zed 1.31.0 预览可只调整当前线程的模型和推理强度",
+      "titleId": "zed131-pre-thread-model-title",
+      "paragraphs": [
+        {
+          "text": "在代理面板的当前线程中可变更模型、配置档和推理强度，不改保存的默认值。支持的 OpenAI 模型还可选择 Ultrafast。",
+          "variant": ""
+        },
+        {
+          "text": "临时切换更轻量，但并非所有模型都有 Ultrafast，也不代表设置会自动带到新线程。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-25",
+      "dateLabel": "11月25日 · 预发行 · 近7日补充",
+      "eventDate": "2026-11-25",
+      "sourcePublishedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/zed-industries/zed/releases/tag/v1.31.0-pre",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
