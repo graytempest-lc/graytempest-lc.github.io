@@ -1,0 +1,472 @@
+{
+  "id": "2026-12-01",
+  "editionDate": "2026-12-01",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月1日",
+  "description": "15条精选：Sonnet 4.5 直连 API 退役、Node.js 双分支、本地音频模型与 X2D 切片反馈。",
+  "editionLabel": "2026年12月1日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：12条在11月30日（UTC）发布、更新或生效，另补3条11月28日至29日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区。正式上线、预览和研究进展分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "claude-sonnet45-retired",
+      "title": "Claude Sonnet 4.5 退出 Anthropic 直连 API",
+      "category": "模型 API"
+    },
+    {
+      "id": "node24-26-apis",
+      "title": "Node.js 更新 24 和 26 两条分支的运行时 API",
+      "category": "运行时"
+    },
+    {
+      "id": "qwen-audiojev-guide",
+      "title": "Qwen‑Audio‑Jev 更新中文文档与演示",
+      "category": "音频模型"
+    },
+    {
+      "id": "orcaslicer17965-nozzle",
+      "title": "OrcaSlicer 2.5.3 收到 X2D 单材料选错喷嘴的反馈",
+      "category": "3D 打印"
+    }
+  ],
+  "items": [
+    {
+      "id": "claude-sonnet45-retired",
+      "title": "Claude Sonnet 4.5 退出 Anthropic 直连 API",
+      "titleId": "claude-sonnet45-retired-title",
+      "paragraphs": [
+        {
+          "text": "Anthropic 从直连 Messages API 移除 `claude-sonnet-4-5-20250929`，调用旧 ID 会得到 404，建议改用 `claude-sonnet-5-5`。",
+          "variant": ""
+        },
+        {
+          "text": "迁移时把手动思考预算改为自适应思考并用 `output_config.effort` 控制强度，同时核对旧采样参数。其他平台请查各自适用日期。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · API 退役",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "退役公告",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "icon": false
+        },
+        {
+          "label": "迁移说明",
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code333-review",
+      "title": "Claude Code 2.1.333 的本地审查读取默认分支规则",
+      "titleId": "claude-code333-review-title",
+      "paragraphs": [
+        {
+          "text": "本地 `/code-review` 从仓库默认分支的根目录读取 REVIEW.md，而不是当前功能分支。工作流也可以单独停止一个智能体，不影响其他智能体继续运行。",
+          "variant": ""
+        },
+        {
+          "text": "编辑审查规则时，别误以为工作分支未合入的规则会自动生效。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 工具更新",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "node24-26-apis",
+      "title": "Node.js 更新 24 和 26 两条分支的运行时 API",
+      "titleId": "node24-26-apis-title",
+      "paragraphs": [
+        {
+          "text": "24.23.0 增加 HTTP 头名称和值校验，以及性能直方图快照／差值；26.14.0 为子进程增加 `timedOut` 状态，并新增 `fs.mkstemp`。",
+          "variant": ""
+        },
+        {
+          "text": "`timedOut` 只表示超时后成功发出终止信号，不代表子进程已退出。依赖上述接口时要区分两条版本线。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 正式版",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "24.23.0 说明",
+          "url": "https://github.com/nodejs/node/releases/tag/v24.23.0",
+          "icon": false
+        },
+        {
+          "label": "26.14.0 说明",
+          "url": "https://github.com/nodejs/node/releases/tag/v26.14.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-rsync9222",
+      "title": "Ubuntu 回补 rsync 安全修复",
+      "titleId": "ubuntu-rsync9222-title",
+      "paragraphs": [
+        {
+          "text": "Canonical 更新了 Ubuntu 26.10 和 26.04、24.04、22.04 LTS 的 rsync，修复涉及路径限制、文件读写等的问题；各版本修复包以 USN‑9222‑1 为准。",
+          "variant": ""
+        },
+        {
+          "text": "同步任务要查两端的软件包，而不只是发起连接的那台。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 安全公告",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "厂商公告",
+          "url": "https://ubuntu.com/security/notices/USN-9222-1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-audiojev-guide",
+      "title": "Qwen‑Audio‑Jev 更新中文文档与演示",
+      "titleId": "qwen-audiojev-guide-title",
+      "paragraphs": [
+        {
+          "text": "该项目补上中文指引和录制动画。模型输入音频、问题和明确候选答案，输出分数或概率；此前已有代码和论文。",
+          "variant": ""
+        },
+        {
+          "text": "Tiny 的 160 毫秒是输入步长，不是处理延迟；Tiny／Base 的 BF16 权重约 1.73／64.9 GiB，不等于运行所需内存。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 文档更新",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "更新记录",
+          "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/commit/38a37a75310bbe22d0837e0a72b5d17efeb40b28",
+          "icon": false
+        },
+        {
+          "label": "运行环境",
+          "url": "https://github.com/QwenAudio/Qwen-Audio-Jev/blob/38a37a75310bbe22d0837e0a72b5d17efeb40b28/docs/environment.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b12868-vulkan",
+      "title": "llama.cpp b12868 更新 Vulkan 的 2D 与 3D 卷积",
+      "titleId": "llamacpp-b12868-vulkan-title",
+      "paragraphs": [
+        {
+          "text": "Vulkan 的 CONV2D／CONV3D 着色器在共享内存中复用卷积块的边缘数据。作者在 RTX 5090 和 4070 上验证了来自 SD 与 Wan 的测试用例。",
+          "variant": ""
+        },
+        {
+          "text": "本轮是 Vulkan 卷积算子改进，和 11 月 29 日已报道的 CUDA／HIP ADD_ID 修复不同；不能推断完整生成流程会同比提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 预发行",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "预发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12868",
+          "icon": false
+        },
+        {
+          "label": "算子变更",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32629",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer17965-nozzle",
+      "title": "OrcaSlicer 2.5.3 收到 X2D 单材料选错喷嘴的反馈",
+      "titleId": "orcaslicer17965-nozzle-title",
+      "paragraphs": [
+        {
+          "text": "一名用户报告，X2D Track Switcher 的一盘白色 PLA 模型，在切片预览中被选到右侧辅助 Bowden 喷嘴。问题仍开放，列入 2.5.4 里程碑。",
+          "variant": ""
+        },
+        {
+          "text": "即使只用一种耗材，也应先检查预览里的喷嘴分配；有疑问可用 Bambu Studio 对照。这不是擦拭塔路线问题，也不代表 2.5.4 已修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 单一报告 · 未修复",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "原始问题",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/issues/17965#issuecomment-7272311374",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "rust-analyzer1130",
+      "title": "rust-analyzer 更新方法查找和常量求值",
+      "titleId": "rust-analyzer1130-title",
+      "paragraphs": [
+        {
+          "text": "构建 0.3.3138 延迟解析方法探查中的 trait 参数，修复 SCIP 等非 LSP 任务遇到非 UTF‑8 文件时的崩溃，并修正常量求值时整型宽度与有符号性处理。",
+          "variant": ""
+        },
+        {
+          "text": "这是语言服务器更新，不代表编译器改了语义；可用曾误报的项目核对诊断结果。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 工具更新",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/rust-lang/rust-analyzer/releases/tag/2026-11-30",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "remotion40548-canvas",
+      "title": "Remotion 4.0.548 扩展 HTML 画布绘制范围",
+      "titleId": "remotion40548-canvas-title",
+      "paragraphs": [
+        {
+          "text": "`HtmlInCanvas` 的 `growBounds` 可以扩大绘制区域，网页渲染路径新增径向、锥形及多层渐变遮罩。",
+          "variant": ""
+        },
+        {
+          "text": "使用溢出特效或复杂遮罩时可按新接口回测；这不等于所有渲染路径已实现同样的效果。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 工具更新",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.548",
+          "icon": false
+        },
+        {
+          "label": "growBounds 变更",
+          "url": "https://github.com/remotion-dev/remotion/pull/13641",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise20261116-runners",
+      "title": "mise v2026.11.16 加入签名配置快进与分批部署",
+      "titleId": "mise20261116-runners-title",
+      "paragraphs": [
+        {
+          "text": "新版提供带签名的配置快进拉取模式，以及对自托管运行器分批部署并以健康检查控制批次推进。",
+          "variant": ""
+        },
+        {
+          "text": "适用于希望先小批验证的大型运行器集群；与前一期移除 UBI 后端和收紧默认信任不同。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 工具更新",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.11.16",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "aws-credsd-preview",
+      "title": "AWS CLI 预览本地凭据守护进程",
+      "titleId": "aws-credsd-preview-title",
+      "paragraphs": [
+        {
+          "text": "凭据守护进程加密保存在本地的凭据，通过本地套接字给 CLI 或 SDK 提供短期会话。Windows 暂不提供守护进程服务端。",
+          "variant": ""
+        },
+        {
+          "text": "兼容范围和存储方式仍可能改变，适合测试凭据流程，不应投入生产。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 开发者预览",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "CLI 预览版",
+          "url": "https://github.com/aws/aws-cli/releases/tag/2.43.0-credsd-preview",
+          "icon": false
+        },
+        {
+          "label": "守护进程仓库",
+          "url": "https://github.com/aws/credential-daemon",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "next165rc1-img-cache",
+      "title": "Next.js 16.5 RC1 调整图片缓存和独立构建",
+      "titleId": "next165rc1-img-cache-title",
+      "paragraphs": [
+        {
+          "text": "候选版对上游图片缓存时长作限制，并保留使用适配器构建的 standalone 输出中不可变的静态资源。",
+          "variant": ""
+        },
+        {
+          "text": "可在测试环境核对图片刷新和静态资源部署；仍不是生产稳定版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 候选版",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.5.0-rc.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "dabblecad1510-resize",
+      "title": "DabbleCAD 1.5.10 调整尺寸时保留圆角和倒角的毫米值",
+      "titleId": "dabblecad1510-resize-title",
+      "paragraphs": [
+        {
+          "text": "对支持的基本形体改尺寸时，可保留圆角或倒角的绝对大小。例如 100×100×20 毫米盒子的圆角仍可保持在 10 毫米。",
+          "variant": ""
+        },
+        {
+          "text": "本地 `.dabble` 适合继续编辑，切片前再导出 STL 或 3MF；圆角数值保留不保证切片或实物配合。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/DJMcNewgent/DabbleCAD/releases/tag/v1.5.10",
+          "icon": false
+        },
+        {
+          "label": "文件格式",
+          "url": "https://github.com/DJMcNewgent/DabbleCAD/blob/v1.5.10/README.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "parterm058-scrollback",
+      "title": "par‑term 0.58 可减少新滚动历史占用",
+      "titleId": "parterm058-scrollback-title",
+      "paragraphs": [
+        {
+          "text": "需主动开启才会裁掉符合条件的新历史行尾空白；已有历史、折行和全屏备用缓冲区不受影响。",
+          "variant": ""
+        },
+        {
+          "text": "维护者以七组各万行、终端宽 156 列测试，占用约由 450 MB 降到 200 MB。这不是整机内存或其他负载的承诺。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-29",
+      "dateLabel": "11月29日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29",
+      "sources": [
+        {
+          "label": "变更日志",
+          "url": "https://github.com/paulrobello/par-term/blob/v0.58.0/CHANGELOG.md",
+          "icon": false
+        },
+        {
+          "label": "版本说明",
+          "url": "https://github.com/paulrobello/par-term/releases/tag/v0.58.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes0235-compaction",
+      "title": "Hermes Agent 0.23.5 避免压缩上下文时重复携带旧工具路径",
+      "titleId": "hermes0235-compaction-title",
+      "paragraphs": [
+        {
+          "text": "上下文压缩时不再把已归档工具输出的路径清单反复带到新提示；旧引用仍能在已归档的摘要中找到。",
+          "variant": ""
+        },
+        {
+          "text": "这减少了提示里重复携带的信息；没有数据表明推理质量、耗时或显存会相应改善。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-28",
+      "dateLabel": "11月28日 · 工具更新 · 近7日补充",
+      "eventDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
+          "icon": false
+        },
+        {
+          "label": "合并记录",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/159923",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
