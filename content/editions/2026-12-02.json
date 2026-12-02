@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-02",
+  "editionDate": "2026-12-02",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月2日",
+  "description": "15条精选：age 后量子密钥、ComfyUI 小波颜色迁移、Trainium3SR 与 DuckDB Scales。",
+  "editionLabel": "2026年12月2日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：13条在12月1日（UTC）发布、更新或开始生效，另补11月27日和30日未报道的两条进展。已对照近7期去重。",
+    "刊载日按东八区。正式上线、预览、研究与安全公告分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "age140-pq",
+      "title": "age 1.4.0 默认生成后量子密钥",
+      "category": "安全"
+    },
+    {
+      "id": "comfy047-wavelet",
+      "title": "ComfyUI v0.47.0 标签加入小波颜色迁移",
+      "category": "图像工作流"
+    },
+    {
+      "id": "aws-trainium3sr-preview",
+      "title": "AWS 预览用 Trainium3SR 分担推理解码",
+      "category": "推理硬件"
+    },
+    {
+      "id": "duckdb-scales-preview",
+      "title": "DuckDB Scales 先在 Athena 预览分布式分析",
+      "category": "数据分析"
+    }
+  ],
+  "items": [
+    {
+      "id": "age140-pq",
+      "title": "age 1.4.0 默认生成后量子密钥",
+      "titleId": "age140-pq-title",
+      "paragraphs": [
+        {
+          "text": "`age-keygen` 默认生成后量子密钥；`age` 在使用旧式非后量子密钥时发出迁移警告。",
+          "variant": ""
+        },
+        {
+          "text": "先核对接收方和备份工具是否兼容；对需要长期保密的现有档案，可在条件允许时重新加密。但无法补救已被复制的旧密文。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 正式版",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/FiloSottile/age/releases/tag/v1.4.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy047-wavelet",
+      "title": "ComfyUI v0.47.0 标签加入小波颜色迁移",
+      "titleId": "comfy047-wavelet-title",
+      "paragraphs": [
+        {
+          "text": "ComfyUI 打了 v0.47.0 标签。小波颜色迁移可从同图放大前的参考图取低频颜色信息，同时保留放大后目标图的细节。",
+          "variant": ""
+        },
+        {
+          "text": "适合修正放大后的色漂，不会修复已经变形的几何结构；后续 BiRefNet 改动不属于这个标签。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 源码标签",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "标签源码",
+          "url": "https://github.com/Comfy-Org/ComfyUI/blob/v0.47.0/comfy_extras/nodes_post_processing.py",
+          "icon": false
+        },
+        {
+          "label": "合并说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/18073",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "amazon-ergo-bedrock",
+      "title": "Amazon Ergo 开始通过 Bedrock 提供",
+      "titleId": "amazon-ergo-bedrock-title",
+      "paragraphs": [
+        {
+          "text": "Ergo 采用混合专家架构，总参数 1.1 万亿、每个 token 约激活 550 亿。Amazon 许可证下的 MXFP8 权重约 1.17 TB。",
+          "variant": ""
+        },
+        {
+          "text": "激活参数不是存放整套权重所需的容量。Bedrock Global Standard 每百万输入／输出 token 分别是 1／3 美元，这不是美国地理区域专用端点的价格。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 模型上线",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "Bedrock 模型卡",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "icon": false
+        },
+        {
+          "label": "权重与许可",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "icon": false
+        },
+        {
+          "label": "官方价格",
+          "url": "https://aws.amazon.com/products/ergo/pricing/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ai2-dr-tulu2-search",
+      "title": "Ai2 发布 DR‑Tulu2‑4B 研究模型和模拟搜索环境",
+      "titleId": "ai2-dr-tulu2-search-title",
+      "paragraphs": [
+        {
+          "text": "Ai2 提供研究代码和模拟搜索环境。在论文图 7b 的九项平均分中，开启搜索为 48.8，禁用为 7.9。",
+          "variant": ""
+        },
+        {
+          "text": "适合用来研究小模型何时依赖检索；这是作者在指定测试上的差异，不是模型凭记忆答题的通用成绩。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 研究发布",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "原始公告",
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "icon": false
+        },
+        {
+          "label": "论文图 7b",
+          "url": "https://allenai.org/papers/dr-tulu2#page=14",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "aws-trainium3sr-preview",
+      "title": "AWS 预览用 Trainium3SR 分担推理解码",
+      "titleId": "aws-trainium3sr-preview-title",
+      "paragraphs": [
+        {
+          "text": "方案以 Trainium3 做预填充，再用搭载 SRAM 的伴随芯片做解码。AWS 报告在自己的 Ergo 测试中输出最高达每秒 2,200 token。",
+          "variant": ""
+        },
+        {
+          "text": "这是限量预览中的特定厂商测试；不能当成任意模型、并发条件或部署方式下的吞吐。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 限量预览",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "平台公告",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "duckdb-scales-preview",
+      "title": "DuckDB Scales 先在 Athena 预览分布式分析",
+      "titleId": "duckdb-scales-preview-title",
+      "paragraphs": [
+        {
+          "text": "Scales 面向超过 100 TB 的分布式分析场景，首个预览入口在 Amazon Athena。",
+          "variant": ""
+        },
+        {
+          "text": "这是超出单机的数据处理方向；开源 Scales 计划 2027 年上半年推出，目前不是本地 DuckDB 已可安装的能力。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 平台预览",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "项目公告",
+          "url": "https://duckdb.org/2026/12/01/duckdb-scales",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-openexr9301",
+      "title": "Ubuntu 更新 OpenEXR 安全补丁",
+      "titleId": "ubuntu-openexr9301-title",
+      "paragraphs": [
+        {
+          "text": "Canonical 通过 USN‑9301‑1 为 Ubuntu 22.04、24.04 和 26.04 LTS 提供 OpenEXR 修复；具体受影响问题按版本不同。",
+          "variant": ""
+        },
+        {
+          "text": "渲染和接收外部图像的主机应安装所在发行版的软件包更新，版本以公告为准。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 安全公告",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "安全公告",
+          "url": "https://ubuntu.com/security/notices/USN-9301-1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uv01312-openssl",
+      "title": "uv 0.13.12 让新的托管 Python 构建使用 OpenSSL 3.5.10",
+      "titleId": "uv01312-openssl-title",
+      "paragraphs": [
+        {
+          "text": "新版选择的 CPython 3.11 至 3.16 托管构建更新到 OpenSSL 3.5.10。同日 0.13.11 的锁文件预览选项仍需明确开启，即使使用 `--frozen`。",
+          "variant": ""
+        },
+        {
+          "text": "只升级 uv 不会替换已有环境里的解释器；需要新 OpenSSL 的项目应核对在用的 Python 构建。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 正式版",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "0.13.12",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.12",
+          "icon": false
+        },
+        {
+          "label": "0.13.11",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.11",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler4170-images",
+      "title": "Wrangler 4.170.0 在本地模拟图片转换路由",
+      "titleId": "wrangler4170-images-title",
+      "paragraphs": [
+        {
+          "text": "启用配置后，Miniflare 可处理 `/cdn-cgi/image/`，通过 Sharp 简化模拟缩放、旋转和格式转换。",
+          "variant": ""
+        },
+        {
+          "text": "适合在本地回测路由，但不是线上转换的等价实现；Vitest 的 SELF 会绕过这条路由。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 工具更新",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.170.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-notify-dec01",
+      "title": "GitHub 从 12 月 1 日分批调整取消订阅后的通知",
+      "titleId": "github-notify-dec01-title",
+      "paragraphs": [
+        {
+          "text": "GitHub 11 月 24 日宣布变更，12 月 1 日起分一周推出。手动取消订阅后，常规活动不会让人重新订阅；提及、分派或审查请求仍可能重新触发。",
+          "variant": ""
+        },
+        {
+          "text": "使用邮件规则的人可以检查通知原因标头，避免把新规则理解为取消订阅后一律不再通知。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 分批上线",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-11-24",
+      "sources": [
+        {
+          "label": "变更公告",
+          "url": "https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code334-review",
+      "title": "Claude Code 2.1.334 的本地审查支持目录级规则",
+      "titleId": "claude-code334-review-title",
+      "paragraphs": [
+        {
+          "text": "在本地审查已提交变更时，除了此前的仓库根规则，还可采用祖先目录的 REVIEW.md。新版另修复继续会话时丢掉仅存在于 worktree 分支的未推送提交。",
+          "variant": ""
+        },
+        {
+          "text": "可给不同子目录分开定审查要求。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 工具更新",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uptime-kuma2513-snmp",
+      "title": "Uptime Kuma 2.5.13 修复 SNMPv3 与 Chromium 监控",
+      "titleId": "uptime-kuma2513-snmp-title",
+      "paragraphs": [
+        {
+          "text": "新版修复 SNMPv3 会话及用户名持久化，Docker 镜像中的 Chromium 也调整证书信任。",
+          "variant": ""
+        },
+        {
+          "text": "浏览器证书改动主要影响真实浏览器监控；其他监控类型并非全部受益。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 维护版",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b12909-grids",
+      "title": "llama.cpp b12909 调整 Vulkan 低位量化查表",
+      "titleId": "llamacpp-b12909-grids-title",
+      "paragraphs": [
+        {
+          "text": "Vulkan 的 IQ1／IQ2／IQ3 网格表改为每个设备上传一次到存储缓冲区，再供着色器装入共享内存。",
+          "variant": ""
+        },
+        {
+          "text": "贡献者在 RTX 3060 12 GB 的 Vulkan 对照中，Qwen2.5 7B IQ1_S 生成 128 个 token 的速度从 48.6 升至 101.6 token/s；不能外推到其他量化或硬件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 预发行",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "预发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12909",
+          "icon": false
+        },
+        {
+          "label": "贡献者对照测试",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/32912",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mistral-clipstral-embed",
+      "title": "Mistral 开放 Clipstral 多模态嵌入模型",
+      "titleId": "mistral-clipstral-embed-title",
+      "paragraphs": [
+        {
+          "text": "Clipstral 约 12.4 亿参数，输出 1,024 维向量，图像默认长边 448 像素，代码和权重采用 Apache 2.0。",
+          "variant": ""
+        },
+        {
+          "text": "视频示例从 16 个采样帧得到一个向量，可做片段级检索，但不直接输出精确时间点。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-30",
+      "dateLabel": "11月30日 · 开放权重 · 近7日补充",
+      "eventDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30",
+      "sources": [
+        {
+          "label": "发布公告",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "icon": false
+        },
+        {
+          "label": "模型卡",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pocketrl-single5090",
+      "title": "PocketRL 在单张 RTX 5090 上测试 7B 模型强化学习后训练",
+      "titleId": "pocketrl-single5090-title",
+      "paragraphs": [
+        {
+          "text": "论文用 Qwen2.5‑Math‑7B 做实验，最高显存占用 22.5 GiB，耗时 7.3 小时。另列约 18 GiB 为常驻占用，和峰值不是一回事。",
+          "variant": ""
+        },
+        {
+          "text": "4.71 美元是按 GPU 租用估算的费用，不含整个训练项目成本；这个配置不能直接外推到更少显存或其他模型。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-11-27",
+      "dateLabel": "11月27日 · 预印本 · 近7日补充",
+      "eventDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27",
+      "sources": [
+        {
+          "label": "原始预印本",
+          "url": "https://arxiv.org/html/2611.37942v1",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
