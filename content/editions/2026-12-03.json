@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-03",
+  "editionDate": "2026-12-03",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月3日",
+  "description": "15条精选：llmfit 显存估算、Tailscale 后量子协商、ComfyUI UltraTex 和 Aurora 分支。",
+  "editionLabel": "2026年12月3日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：14条在12月2日（UTC）发布、更新或生效，另补1条12月1日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区。正式版、预览和分批上线分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "llmfit1122-kv",
+      "title": "llmfit 1.1.22 校正 Q8_0／Q4_0 缓存的显存估算",
+      "category": "本地推理"
+    },
+    {
+      "id": "tailscale11063-mlkem",
+      "title": "Tailscale 1.106.3 为兼容节点加入后量子协商",
+      "category": "组网"
+    },
+    {
+      "id": "comfy-ultratex-pbr",
+      "title": "ComfyUI 降低 UltraTex 3D 贴图的激活显存",
+      "category": "3D 贴图"
+    },
+    {
+      "id": "aurora-pg-branching",
+      "title": "Aurora PostgreSQL 开始预览写时复制分支",
+      "category": "数据库"
+    }
+  ],
+  "items": [
+    {
+      "id": "llmfit1122-kv",
+      "title": "llmfit 1.1.22 校正 Q8_0／Q4_0 缓存的显存估算",
+      "titleId": "llmfit1122-kv-title",
+      "paragraphs": [
+        {
+          "text": "估算 KV 缓存时，现在把每个量化块的缩放值也算进去。Llama 3.1 8B 在 131,072 token 配置下，Q8_0 估算从 8 升至 8.5 GiB，Q4_0 从 4 升至 4.5 GiB。",
+          "variant": ""
+        },
+        {
+          "text": "贴着显存上限规划长上下文时应重算；变化的是工具的估计值，不是推理引擎突然多用了显存。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 工具更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/AlexsJones/llmfit/releases/tag/v1.1.22",
+          "icon": false
+        },
+        {
+          "label": "计算修正",
+          "url": "https://github.com/AlexsJones/llmfit/pull/1270",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "tailscale11063-mlkem",
+      "title": "Tailscale 1.106.3 为兼容节点加入后量子协商",
+      "titleId": "tailscale11063-mlkem-title",
+      "paragraphs": [
+        {
+          "text": "支持的 WireGuard 对等节点可协商 ML‑KEM‑768。新版还为启用旁加载的 64 位 Windows 10 1903 及更新系统测试窗口式界面。",
+          "variant": ""
+        },
+        {
+          "text": "更新后可核对网络中各节点的兼容性；这不代表任意新旧节点之间都已启用相同保护。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 正式版",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "官方变更日志",
+          "url": "https://tailscale.com/changelog",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm1226-aqua",
+      "title": "pnpm 12.26.0 可把 aqua 二进制工具列为开发依赖",
+      "titleId": "pnpm1226-aqua-title",
+      "paragraphs": [
+        {
+          "text": "通过 aqua 后端，可把发布方提供的 jq、gh 等工具纳入项目开发依赖，锁文件记录下载与校验信息。解析目标与实际取回二进制的平台可分别指定。",
+          "variant": ""
+        },
+        {
+          "text": "CI 与本地可以共用工具版本；跨平台准备依赖时仍要核对下载的目标平台。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 正式版",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.26.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-actions-pr-target",
+      "title": "GitHub 开始默认阻止受影响公开仓库的 pull_request_target",
+      "titleId": "github-actions-pr-target-title",
+      "paragraphs": [
+        {
+          "text": "GitHub Actions 从 12 月 2 日起在受影响的公开仓库默认阻止 `pull_request_target`，适用策略允许时才运行；私有和内部仓库不受此次改动影响。",
+          "variant": ""
+        },
+        {
+          "text": "先审查现有工作流触发器，也可在策略洞察中检查被阻止运行。普通 `pull_request` 不受这项默认拦截影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 开始生效",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "生效提醒",
+          "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwencode0292-parallel-hooks",
+      "title": "Qwen Code 0.29.2 并行运行部分工具调用的前置钩子",
+      "titleId": "qwencode0292-parallel-hooks-title",
+      "paragraphs": [
+        {
+          "text": "符合条件的独立调用可并行通过 PreToolUse；shell、写入和 Skill 仍串行。作者在 macOS ARM 本地回环测试六次读取，每个钩子耗时 250 毫秒，请求间隔中位数约由 1,898 降至 385 毫秒。",
+          "variant": ""
+        },
+        {
+          "text": "有多个独立读取的工作流可能少等一会；该结果不代表整次任务提速，也没有降低工具权限要求。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 工具更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.2",
+          "icon": false
+        },
+        {
+          "label": "测试说明",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18727",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron456-4412-reload",
+      "title": "Electron 两条维护分支修复重载和视图换窗问题",
+      "titleId": "electron456-4412-reload-title",
+      "paragraphs": [
+        {
+          "text": "45.6.0 与 44.12.0 修复重载后渲染进程的 Node.js 定时器停滞，以及 WebContentsView 移到新窗口后对话框或开发者工具仍使用旧窗口的问题。",
+          "variant": ""
+        },
+        {
+          "text": "有多窗口或重载流程的应用，可升级所用分支，并回测移动后的对话框、开发者工具和定时任务。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 维护版",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "45.6.0 说明",
+          "url": "https://github.com/electron/electron/releases/tag/v45.6.0",
+          "icon": false
+        },
+        {
+          "label": "44.12.0 说明",
+          "url": "https://github.com/electron/electron/releases/tag/v44.12.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-ultratex-pbr",
+      "title": "ComfyUI 降低 UltraTex 3D 贴图的激活显存",
+      "titleId": "comfy-ultratex-pbr-title",
+      "paragraphs": [
+        {
+          "text": "12 月 2 日正式发布的 v0.47.0 纳入 UltraTex 贴图的显存优化，可给已有 3D 网格生成 PBR 材质。作者用 Klein 9B INT8 加 LoRA、6 个 2048 像素视角测试，DynamicVRAM 下稀疏激活峰值从 12.6 降至 6.4 GB。",
+          "variant": ""
+        },
+        {
+          "text": "这个数值只指稀疏激活，不是权重加上各阶段的总显存，也不能据此保证 16 GB 显卡可跑完整流程。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 正式发布",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "UltraTex 合并说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/17688",
+          "icon": false
+        },
+        {
+          "label": "正式发布页",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex0173-hooks",
+      "title": "Codex CLI 0.173.0 可在前置钩子失败时阻止工具运行",
+      "titleId": "codex0173-hooks-title",
+      "paragraphs": [
+        {
+          "text": "同步命令和受支持的 MCP 工具可以使用 `PreToolUse`；若配置 `onFailure: block`，钩子失败就不会运行工具。MCP 连接默认共享。",
+          "variant": ""
+        },
+        {
+          "text": "可为符合条件的工具加上执行前检查，但不能假设每类工具都受同一钩子覆盖。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 工具更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes0236-connectors",
+      "title": "Hermes Agent 0.23.6 将部分消息连接器移到插件",
+      "titleId": "hermes0236-connectors-title",
+      "paragraphs": [
+        {
+          "text": "GitHub 版本于 12 月 2 日发布。飞书、QQ Bot、钉钉和微信连接器从核心移至插件，已有配置的 Hermes 用户目录会自动安装相应插件；ByteRover 和 RetainDB 记忆提供方被移除。",
+          "variant": ""
+        },
+        {
+          "text": "自托管升级后检查原连接器与记忆配置。现有桌面安装器需等待下一次打包版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 正式版",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "aurora-pg-branching",
+      "title": "Aurora PostgreSQL 开始预览写时复制分支",
+      "titleId": "aurora-pg-branching-title",
+      "paragraphs": [
+        {
+          "text": "Aurora PostgreSQL 17 及以上可在俄亥俄、法兰克福和孟买测试分支。分支复用存储，变更按写时复制保存；隔离的无服务器计算可缩到零。",
+          "variant": ""
+        },
+        {
+          "text": "省去为测试立即完整复制数据库，但计算和变更数据仍计费，分支也不会自动脱敏生产数据。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 公有云预览",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "AWS 公告",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "varlock-cloudflare",
+      "title": "Varlock 加入 Cloudflare，继续维护独立环境配置工具",
+      "titleId": "varlock-cloudflare-title",
+      "paragraphs": [
+        {
+          "text": "Varlock 的 `.env.schema` 可校验环境变量并引用密钥库。Cloudflare 宣布项目加入，表示仍维持 MIT 许可和厂商中立。",
+          "variant": ""
+        },
+        {
+          "text": "适合给项目配置加类型与校验。Cloudflare Secrets Store 的扩展属于计划，不代表所有集成已上线。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 项目公告",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "Cloudflare 公告",
+          "url": "https://blog.cloudflare.com/varlock-joins-cloudflare",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "zed132pre-diff",
+      "title": "Zed 1.32.0 预览增强单文件 Git 差异查看",
+      "titleId": "zed132pre-diff-title",
+      "paragraphs": [
+        {
+          "text": "单文件差异选择器可切换未提交、未暂存和已暂存改动；同版改进 Windows MSIX 安装的 PowerShell 发现。",
+          "variant": ""
+        },
+        {
+          "text": "审阅同一文件里已暂存和未暂存的内容更方便；这是预发行版本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 预发行",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/zed-industries/zed/releases/tag/v1.32.0-pre",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise20261201-affected",
+      "title": "mise 2026.12.1 按锁文件变化缩小任务范围",
+      "titleId": "mise20261201-affected-title",
+      "paragraphs": [
+        {
+          "text": "`--affected` 可从 Cargo.lock 或 uv.lock 的包改动定位受影响项目及依赖它们的项目。不能归属时，按对应生态回退到更宽的范围。",
+          "variant": ""
+        },
+        {
+          "text": "单体仓库里可少跑与变更无关的任务；若映射不明确，工具会保守地扩大范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 工具更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vite841-lexer",
+      "title": "Vite 8.4.1 为缺少 Wasm SIMD 的环境提供解析回退",
+      "titleId": "vite841-lexer-title",
+      "paragraphs": [
+        {
+          "text": "运行环境不能使用 Wasm SIMD 时，Vite 可使用 es-module-lexer 的非 Wasm 实现。新版也修复了环境级配置的合并。",
+          "variant": ""
+        },
+        {
+          "text": "遇到解析器启动或多环境配置问题可回测此版；回退路径不代表构建总体提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 维护版",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "astral-ty10-baseline",
+      "title": "Astral ty 1.0 可在 CI 中只拦截新增类型诊断",
+      "titleId": "astral-ty10-baseline-title",
+      "paragraphs": [
+        {
+          "text": "Python 类型检查器 ty 发布稳定版，诊断基线可记录现有问题，只报告新增诊断；还内置对 Pydantic 和 Django 的支持。",
+          "variant": ""
+        },
+        {
+          "text": "旧项目不必先修掉所有诊断才启用 CI，但旧问题仍需逐步处理。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 正式版 · 近7日补充",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "迁移支持",
+          "url": "https://astral.sh/blog/ty-1.0#migration-support",
+          "icon": false
+        },
+        {
+          "label": "正式版本",
+          "url": "https://github.com/astral-sh/ty/releases/tag/1.0.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
