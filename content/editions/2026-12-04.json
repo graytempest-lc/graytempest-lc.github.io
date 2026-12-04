@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-04",
+  "editionDate": "2026-12-04",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月4日",
+  "description": "15条精选：Intel Arc Pro B65 Super、Cloudflare 后量子路线图、Bionic 远端管理与 FreeCAD 26.3。",
+  "editionLabel": "2026年12月4日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：11条在12月3日（UTC）发布或更新，补充4条12月1日至2日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，预览、路线图与已发布进展分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "intel-arc-b65-super",
+      "title": "Intel Arc Pro B65 Super 提高频率，仍配 32 GB 显存",
+      "category": "芯片与算力"
+    },
+    {
+      "id": "cloudflare-quantum-leap",
+      "title": "Cloudflare 将全面转向后量子安全的目标提前到 2027 年",
+      "category": "网络安全"
+    },
+    {
+      "id": "bionic124-remote",
+      "title": "LM Studio 的 Bionic 1.2.4 增加远端运行环境管理",
+      "category": "本地推理"
+    },
+    {
+      "id": "freecad263",
+      "title": "FreeCAD 26.3 支持并行编辑多个文档并分别撤销",
+      "category": "3D 建模"
+    }
+  ],
+  "items": [
+    {
+      "id": "intel-arc-b65-super",
+      "title": "Intel Arc Pro B65 Super 提高频率，仍配 32 GB 显存",
+      "titleId": "intel-arc-b65-super-title",
+      "paragraphs": [
+        {
+          "text": "Arc Pro B65 Super 维持 32 GB GDDR6 与 608 GB/s 显存带宽；相较 B65，最高频率从 2.4 提到 2.75 GHz，板卡功耗上限从 200 提到 260 W。合作伙伴自 12 月 3 日起供货，价格随型号而定。",
+          "variant": ""
+        },
+        {
+          "text": "英特尔的单卡 Ubuntu 推理测试中，多模型性能几何平均约为 B70 的 91%。选卡还要看自己的负载、驱动和供电，不能直接套用到 Windows。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 正式供货",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Intel 公告",
+          "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/arc-pro-b65-super-workstation-graphics.html",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-quantum-leap",
+      "title": "Cloudflare 将全面转向后量子安全的目标提前到 2027 年",
+      "titleId": "cloudflare-quantum-leap-title",
+      "paragraphs": [
+        {
+          "text": "Cloudflare 把此前 2029 年的目标提前两年，计划在 2027 年第一季度准备签发默克尔树证书（MTC），第二季度在内部和客户接口推进后量子 JWT，以及同时具备后量子加密和认证的 TLS、SSH。",
+          "variant": ""
+        },
+        {
+          "text": "目前访问 Cloudflare 的浏览器连接有 73% 已使用后量子加密，但公开身份验证仍依赖传统证书。加密覆盖率不能当成认证覆盖率。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 路线图",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Cloudflare 路线图",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bionic124-remote",
+      "title": "LM Studio 的 Bionic 1.2.4 增加远端运行环境管理",
+      "titleId": "bionic124-remote-title",
+      "paragraphs": [
+        {
+          "text": "Bionic 现在可经 LM Link 管理已连接且在线的远端机器上的模型、运行时和本地 API 服务，还修复了启动时重复下载已安装引擎的问题。",
+          "variant": ""
+        },
+        {
+          "text": "此前已经能从客户端的 localhost 调用远端推理；这次新增的是管理操作，更新对象是 Bionic，不是 LM Studio Classic。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 应用更新",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Bionic 版本说明",
+          "url": "https://lmstudio.ai/changelog",
+          "icon": false
+        },
+        {
+          "label": "LM Link 文档",
+          "url": "https://lmstudio.ai/docs/integrations/lmlink",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "freecad263",
+      "title": "FreeCAD 26.3 支持并行编辑多个文档并分别撤销",
+      "titleId": "freecad263-title",
+      "paragraphs": [
+        {
+          "text": "FreeCAD 继 1.1 之后采用日历版本号。26.3 可同时编辑多个文档，各有撤销栈；后台按更细的粒度重算，Mass Properties 可结合材料计算体积、质心和惯量等。",
+          "variant": ""
+        },
+        {
+          "text": "处理多零件项目时，可以分别撤销各文档的修改。质量属性可用于检查模型，但不能代替切片或可打印性检查。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 稳定版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "FreeCAD 发布说明",
+          "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-ergo-mxfp4",
+      "title": "llama.cpp 预发行版加入 Amazon Ergo 的 MXFP4 自托管路径",
+      "titleId": "llama-ergo-mxfp4-title",
+      "paragraphs": [
+        {
+          "text": "b12938 加入已发布的 Amazon Ergo 的运行支持。维护者转换的 MXFP4 GGUF 约 622 GB；以 8 张 RTX PRO 6000 分载全部层，未调优的 tg128 生成测试约 23.3 token/s，也测试了基础聊天。",
+          "variant": ""
+        },
+        {
+          "text": "这给多卡环境提供了可参考的运行实例。结果不是单卡数据，也不是最低所需卡数。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 预发行",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "llama.cpp b12938",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12938",
+          "icon": false
+        },
+        {
+          "label": "实现和测量",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33485",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode244-keymap",
+      "title": "OpenCode 2.4.4 改善非拉丁键盘布局下的快捷键",
+      "titleId": "opencode244-keymap-title",
+      "paragraphs": [
+        {
+          "text": "受支持的字母、数字和标点快捷键，在非 ASCII 单字符输入时可按物理键位匹配，ASCII 仍按逻辑键匹配，保留 Dvorak 等布局的行为。新版本也支持按 ID 跳到其他已接入服务器的会话。",
+          "variant": ""
+        },
+        {
+          "text": "上游以俄语布局的 Ctrl+F 做了合成事件测试；改动前新增用例失败，改动后相关套件 32 项通过，未实测物理键盘或输入法。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 稳定版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "发布说明",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+          "icon": false
+        },
+        {
+          "label": "实现与回归测试",
+          "url": "https://github.com/anomalyco/opencode/pull/66179",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-terminal-preview",
+      "title": "Claude Code 增加终端文件预览与远程回应队友权限请求",
+      "titleId": "claude-code-terminal-preview-title",
+      "paragraphs": [
+        {
+          "text": "2.1.335 支持在 VS Code 外的 Git 仓库内，通过至少 110 列的全屏终端点击回复或工具行中的文件路径，在旁栏打开并定位到行。2.1.336 的 /help 支持搜索，也可用 Remote Control 回应进程内队友的权限请求。",
+          "variant": ""
+        },
+        {
+          "text": "终端可少切换编辑器；远程控制只是提供另一个审批入口，并没有取消审批。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 应用更新",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "2.1.335",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+          "icon": false
+        },
+        {
+          "label": "2.1.336",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "containerd243-pull",
+      "title": "containerd 2.4.3 修复镜像解包期间误判拉取停滞",
+      "titleId": "containerd243-pull-title",
+      "paragraphs": [
+        {
+          "text": "CRI 不再把层解包期间的活动误判为拉取无进度并取消；同时修复推送镜像时认证失败可能无限挂起的问题。",
+          "variant": ""
+        },
+        {
+          "text": "有慢盘、大镜像层或私有仓库的部署，升级后可以重点复测拉取和认证错误能否正常返回。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 稳定版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "containerd 发布说明",
+          "url": "https://github.com/containerd/containerd/releases/tag/v2.4.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus3136-tsdb",
+      "title": "Prometheus 3.13.6 修复乱序样本和再次重载时的崩溃",
+      "titleId": "prometheus3136-tsdb-title",
+      "paragraphs": [
+        {
+          "text": "TSDB 修复部分乱序样本丢失及重启后重复的问题；若先前配置重载失败，再次重载也不再触发已知的远程写入崩溃。此版还更新了含安全修复的 Go 依赖。",
+          "variant": ""
+        },
+        {
+          "text": "开启乱序采集的部署可重点核对重启前后的存储与回放结果，避免遗漏这类数据问题。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 维护版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Prometheus 发布说明",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.13.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise2026122-sarif",
+      "title": "mise 2026.12.2 可输出 SARIF 软件审计报告",
+      "titleId": "mise2026122-sarif-title",
+      "paragraphs": [
+        {
+          "text": "`mise audit --format sarif` 可向 GitHub 代码扫描提供结果；已固定的版本可关联到 mise.toml 或 go.mod 的对应行。无法解析版本时，命令失败且不输出不完整的 SARIF。",
+          "variant": ""
+        },
+        {
+          "text": "把工具版本审计放进 CI 时，应让失败保留为失败，避免不完整报告误清现有告警。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 正式版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "mise 发布说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler4171-container",
+      "title": "Wrangler 4.171.0 提醒容器应用切换旧调度策略",
+      "titleId": "wrangler4171-container-title",
+      "paragraphs": [
+        {
+          "text": "部署或上传版本时，显式使用旧调度策略或因省略配置而沿用默认旧策略的容器应用会收到提醒，但部署不会因此被阻止。",
+          "variant": ""
+        },
+        {
+          "text": "现有应用若要迁移到基于 Durable Objects 的调度，需要改应用代码并建立替代应用，不只是更改一个配置项。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 正式版",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Wrangler 发布说明",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "direct3d-warp-app-local",
+      "title": "微软允许把 Direct3D 的 WARP 软件渲染器随应用分发",
+      "titleId": "direct3d-warp-app-local-title",
+      "paragraphs": [
+        {
+          "text": "WARP 1.0.23 首次支持随 Windows 应用分发，通过 CPU 承载 D3D11／12。应用可从独立子目录优先加载同架构且比系统副本更新的 WARP；若加载失败，应用须自行尝试系统副本。同日 Agility SDK 1.621 正式发布 Shader Model 6.10。",
+          "variant": ""
+        },
+        {
+          "text": "应用可以随包交付所需的软件渲染版本，方便无可用 GPU 的环境测试；它不是 GPU 加速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 补充 · 开发公告",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "DirectX WARP 公告",
+          "url": "https://devblogs.microsoft.com/directx/warp-is-now-redistributable-with-your-windows-applications/",
+          "icon": false
+        },
+        {
+          "label": "Agility SDK 1.621",
+          "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "gemini4-live-translate",
+      "title": "Google 分批预览 Gemini 4 Live 和 Live Translate",
+      "titleId": "gemini4-live-translate-title",
+      "paragraphs": [
+        {
+          "text": "Google 在 AI Studio 和 Live API 分批预览两种模型。厂商测试中，Gemini 4 Live 首个音频约 0.39 秒；另一个 Live Translate 的初始译音从超过 3 秒降至不到 2 秒，支持 70 多种语言。",
+          "variant": ""
+        },
+        {
+          "text": "0.39 秒不是翻译延迟；线上项目还要实测网络、语言和真实对话条件下的端到端表现。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 补充 · 分批预览",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "Google 模型公告",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "obsidian1160-attachments",
+      "title": "Obsidian 1.16.0 早期访问版修复附件覆盖和存放位置",
+      "titleId": "obsidian1160-attachments-title",
+      "paragraphs": [
+        {
+          "text": "快速保存同名附件不再覆盖已有文件；预览中粘贴或拖入图片时，所在目录以被预览的笔记为准，而非当前活跃笔记。目标不可写时会提示。",
+          "variant": ""
+        },
+        {
+          "text": "在并排查看笔记、添加素材较多的库里，这些修复能减少误放和覆盖。此版仍是 Catalyst 早期访问。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 补充 · 早期访问",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "Obsidian 更新说明",
+          "url": "https://obsidian.md/changelog/2026-12-02-desktop-v1.16.0/#files-and-attachments",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "trellis-studio317-multiview",
+      "title": "TRELLIS Studio 3.17.0 用多视图参考生成初始几何",
+      "titleId": "trellis-studio317-multiview-title",
+      "paragraphs": [
+        {
+          "text": "Windows Desktop／Server 新增 High Detail Pixal3D 多视图配置，可用 2–4 张一致参考。额外视角只参与初始几何，精修和 2K UltraTex 仍以正面图为准。兼容的静态 GLB 也可旋转、贴地后另存，保留拓扑、UV 和材质。",
+          "variant": ""
+        },
+        {
+          "text": "可用来对照多角度轮廓，但背面纹饰、薄壁和可打印性仍需单独检查。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 补充 · 版本更新",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "3.17 发布说明",
+          "url": "https://github.com/yoslo59/TRELLIS-Studio/releases/tag/v3.17.0",
+          "icon": false
+        },
+        {
+          "label": "配置文档",
+          "url": "https://github.com/yoslo59/TRELLIS-Studio/blob/v3.17.0/docs/NATIVE_PROFILES.md",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
