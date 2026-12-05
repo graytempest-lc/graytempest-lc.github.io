@@ -1,0 +1,467 @@
+{
+  "id": "2026-12-05",
+  "editionDate": "2026-12-05",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月5日",
+  "description": "15条精选：Qwen4 开放权重、TypeScript 7.1 RC、Codex CLI 云对话与 DeepChat 迁移提示。",
+  "editionLabel": "2026年12月5日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：11条在12月4日（UTC）发布或更新，补充4条12月2日至3日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、预览与政策预告分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "qwen4-35b-a3b",
+      "title": "阿里开放 Qwen4-35B-A3B 权重，Ollama 已接入",
+      "category": "本地模型"
+    },
+    {
+      "id": "typescript-71-rc",
+      "title": "TypeScript 7.1 RC 完善框架源码映射，发布实验 WASM 包",
+      "category": "编译工具"
+    },
+    {
+      "id": "codex-cli-0174",
+      "title": "Codex CLI 0.174.0 可从终端启动或恢复云对话",
+      "category": "开发工具"
+    },
+    {
+      "id": "deepchat-115",
+      "title": "DeepChat 1.1.5 提示数据库迁移后的明文风险",
+      "category": "隐私与数据"
+    }
+  ],
+  "items": [
+    {
+      "id": "qwen4-35b-a3b",
+      "title": "阿里开放 Qwen4-35B-A3B 权重，Ollama 已接入",
+      "titleId": "qwen4-35b-a3b-title",
+      "paragraphs": [
+        {
+          "text": "Qwen4-35B-A3B 以 Apache 2.0 开放权重，原生接收图片、文字和视频，输出文本，最长支持 100 万 token 上下文。主模型约 350 亿参数，每个 token 激活约 38 亿，另有约 205 亿嵌入参数。",
+          "variant": ""
+        },
+        {
+          "text": "Ollama 0.40.21 已支持；每 token 的活跃参数不是整套权重大小，不能据此判断设备能否跑满上下文。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 开放权重",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Qwen4 公告",
+          "url": "https://huggingface.co/blog/qwen4",
+          "icon": false
+        },
+        {
+          "label": "Ollama 0.40.21",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "typescript-71-rc",
+      "title": "TypeScript 7.1 RC 完善框架源码映射，发布实验 WASM 包",
+      "titleId": "typescript-71-rc-title",
+      "paragraphs": [
+        {
+          "text": "框架适配器可把组件内的嵌入代码转换为虚拟 TypeScript，再把诊断映射回原文件。7.1 RC 完善了 Beta 阶段的设计，另发布面向浏览器和 WASI 的实验性 WASM 包。",
+          "variant": ""
+        },
+        {
+          "text": "Astro 等适配仍应按具体实现核对；命令行需显式使用 --runExternalCode 才会运行外部代码。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 候选版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "微软 TypeScript 公告",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex-cli-0174",
+      "title": "Codex CLI 0.174.0 可从终端启动或恢复云对话",
+      "titleId": "codex-cli-0174-title",
+      "paragraphs": [
+        {
+          "text": "新版本增加 --cloud，可启动或恢复云对话，启动时可选择环境；只读会话多次恢复后仍保留限制，Windows 目录联接和 Linux 符号链接的沙盒限制也继续执行。",
+          "variant": ""
+        },
+        {
+          "text": "这让命令行能直接接续云端对话，不代表新增连接个人远程电脑的能力。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 正式版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Codex CLI 发布说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "deepchat-115",
+      "title": "DeepChat 1.1.5 提示数据库迁移后的明文风险",
+      "titleId": "deepchat-115-title",
+      "paragraphs": [
+        {
+          "text": "迁移提示说明，继续会改用未加密的 SQLite；数据库里的聊天历史和服务商 API 密钥可从本地磁盘或迁移后的同步备份中以明文读取。",
+          "variant": ""
+        },
+        {
+          "text": "需要保留加密时选择退出迁移；继续迁移仍保留旧的加密恢复副本。升级前也应检查备份位置和访问权限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 正式版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "DeepChat 发布说明",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "koharu-strip-export",
+      "title": "Koharu 可分段编辑长条图并按原条导出",
+      "titleId": "koharu-strip-export-title",
+      "paragraphs": [
+        {
+          "text": "0.113.0 将高于 3,840 像素且高宽比大于 5 的长条保留为一份源文件，拆为可编辑区域；PNG、JPEG、WebP 和 CBZ 按源条合并，PDF、PSD 不合并。0.115.0 防止在设置或阅读页误改未显示的页面。",
+          "variant": ""
+        },
+        {
+          "text": "处理条漫或纵向扫描件时，可分段修图后交付完整长条；要先确认目标格式。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 版本更新",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "0.113.0 版本说明",
+          "url": "https://github.com/koharu-rs/koharu/releases/tag/0.113.0",
+          "icon": false
+        },
+        {
+          "label": "上游长条处理记录",
+          "url": "https://github.com/koharu-rs/koharu/issues/1867",
+          "icon": false
+        },
+        {
+          "label": "0.115.0 版本说明",
+          "url": "https://github.com/koharu-rs/koharu/releases/tag/0.115.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "asus-b70-japan",
+      "title": "华硕 Arc Pro B70 32 GB 涡轮卡在日本发售",
+      "titleId": "asus-b70-japan-title",
+      "paragraphs": [
+        {
+          "text": "ASUS UGEN-ARC-PRO-B70-32G 于 12 月 4 日在日本发售。当地代理 CFD 预计门店价约 354,800 日元，含日本消费税。",
+          "variant": ""
+        },
+        {
+          "text": "按当日每 100 日元兑 4.1600 元的人民币中间价，约合 14,760 元，仅供换算，不是中国到手价。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 地区发售",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "CFD 发售公告",
+          "url": "https://www.cfd.co.jp/biz/product/release/ugen-arc-pro-b70-32g.html",
+          "icon": false
+        },
+        {
+          "label": "中国外汇交易中心",
+          "url": "https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-expiring-app-tokens",
+      "title": "GitHub 新注册应用的用户令牌将强制八小时到期",
+      "titleId": "github-expiring-app-tokens-title",
+      "paragraphs": [
+        {
+          "text": "GitHub 宣布自 2027 年 1 月 5 日起，新注册的 GitHub Apps 和 OAuth Apps 的用户访问令牌须在八小时后到期，既有已发令牌不变。同日 gh 2.106.1 为 OAuth 刷新或凭据写入失败增加标准错误输出警告。",
+          "variant": ""
+        },
+        {
+          "text": "新的应用集成需要处理令牌续期与失败恢复；CLI 的警告改动不改变续期策略。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 政策预告",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "GitHub 政策公告",
+          "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+          "icon": false
+        },
+        {
+          "label": "GitHub CLI 2.106.1",
+          "url": "https://github.com/cli/cli/releases/tag/v2.106.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codeql-2275-6",
+      "title": "CodeQL 2.27.5–2.27.6 改善多语言分析并更新随附 JDK",
+      "titleId": "codeql-2275-6-title",
+      "paragraphs": [
+        {
+          "text": "2.27.5 新增 Rust 不安全反序列化检测；在 AI 威胁模型下可追踪 JavaScript、TypeScript 和 Python 的 MCP 输入，并改善 C# 属性模式的数据流分析。2.27.6 更新扫描器随附的 JDK，以缓解相关 Java 安全问题。",
+          "variant": ""
+        },
+        {
+          "text": "更新扫描器有助于扩大检测范围，但不能替换应用本身的 JDK 补丁。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 版本汇总",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "GitHub CodeQL 更新公告",
+          "url": "https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-repo-coverage-preview",
+      "title": "GitHub 仓库覆盖率视图开始公开预览",
+      "titleId": "github-repo-coverage-preview-title",
+      "paragraphs": [
+        {
+          "text": "启用 Code Quality 并上传 Cobertura XML 后，GitHub Team 和 Enterprise Cloud 可查看默认分支的覆盖率，以及 14、30 和 90 天趋势。",
+          "variant": ""
+        },
+        {
+          "text": "覆盖率目标仅用于展示；要把未达标设为合并门槛，仍需配置自己的检查。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 公开预览",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "GitHub 覆盖率公告",
+          "url": "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "inkiva-071",
+      "title": "Inkiva 0.7.1 修复恢复中心的长路径和窄窗交互",
+      "titleId": "inkiva-071-title",
+      "paragraphs": [
+        {
+          "text": "0.7.1 修复长路径把操作挤出恢复中心的问题；窄窗侧栏可用 Esc 或点击外侧关闭，并移除永久禁用设置。前一天的 0.7.0 已支持跨重启恢复嵌套标题折叠。",
+          "variant": ""
+        },
+        {
+          "text": "折叠不会截断保存或导出的正文；保存 PDF 与预览使用同一份产物。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 版本更新",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "0.7.1 版本说明",
+          "url": "https://github.com/Bulls1986/Inkiva/releases/tag/v0.7.1",
+          "icon": false
+        },
+        {
+          "label": "0.7.0 版本说明",
+          "url": "https://github.com/Bulls1986/Inkiva/releases/tag/v0.7.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "liteparse-222",
+      "title": "LiteParse 2.22.0 为不支持 VNNI 的 x86-64 补充 OCR 路径",
+      "titleId": "liteparse-222-title",
+      "paragraphs": [
+        {
+          "text": "LiteParse 的 Node.js 版加入使用 uint8 权重的拉丁文字识别器 OCRia Nano，避免没有 VNNI 指令的 x86-64 处理器出现整数累加饱和。",
+          "variant": ""
+        },
+        {
+          "text": "这有助于同一拉丁 OCR 模型在不同 CPU 上输出一致，不代表普遍提速或支持中文。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 版本更新",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "LiteParse 发布说明",
+          "url": "https://github.com/run-llama/liteparse/releases/tag/node-v2.22.0",
+          "icon": false
+        },
+        {
+          "label": "维护者实现说明",
+          "url": "https://github.com/run-llama/liteparse/pull/714",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "github-sha256-repos",
+      "title": "GitHub 开始预览 SHA-256 格式的新 Git 仓库",
+      "titleId": "github-sha256-repos-title",
+      "paragraphs": [
+        {
+          "text": "新仓库可选择 SHA-256 作为 Git 对象哈希格式；已有 SHA-1 仓库不支持原地转换。",
+          "variant": ""
+        },
+        {
+          "text": "官方要求 Git 2.30 或更新。采用前也要核查其他 Git 实现、第三方集成和所使用的 GitHub 功能是否兼容。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 补充 · 公开预览",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "GitHub SHA-256 预览说明",
+          "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vercel-ai-sdk-71",
+      "title": "Vercel AI SDK 7.1 实验性支持在执行中纠正代理",
+      "titleId": "vercel-ai-sdk-71-title",
+      "paragraphs": [
+        {
+          "text": "实验性 steering 可把纠正提示插到代理下一步骤，不中断正在运行的工具；queue 则等当前任务结束后再处理消息，相关事件还可以记录。",
+          "variant": ""
+        },
+        {
+          "text": "两种模式分别适合调整当前任务和追加任务；已经启动的操作不会被撤销。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 补充 · 版本更新",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Vercel AI SDK 公告",
+          "url": "https://vercel.com/blog/ai-sdk-7-1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vscode-1149-branch-base",
+      "title": "VS Code 1.149 可更换代理变更的对比分支",
+      "titleId": "vscode-1149-branch-base-title",
+      "paragraphs": [
+        {
+          "text": "Agents 的 Changes 面板中，在 changeset 下拉菜单的 Branch 行点铅笔，可切换 Branch Changes 的对比分支。",
+          "variant": ""
+        },
+        {
+          "text": "审查时可以改用正确的基准分支；这个操作不会切换工作区实际检出的 Git 分支。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 补充 · 版本更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "VS Code 1.149 更新说明",
+          "url": "https://code.visualstudio.com/updates/v1_149",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "lemonade-wan-video",
+      "title": "Lemonade 2026.49.0 增加 Wan 2.1／2.2 视频生成",
+      "titleId": "lemonade-wan-video-title",
+      "paragraphs": [
+        {
+          "text": "新版本为 Wan 视频生成提供 stable-diffusion.cpp 和 TheNoise 两个后端，其中前者不支持直接输出 MP4。",
+          "variant": ""
+        },
+        {
+          "text": "该版本的 TheNoise CUDA 是仅限 Linux 的实验路径，ROCm 支持 Linux 和 Windows。Windows 上的 NVIDIA 用户不能把直接输出 MP4 当成现成能力。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-02",
+      "dateLabel": "12月2日 · 补充 · 版本更新",
+      "eventDate": "2026-12-02",
+      "sourcePublishedAt": "2026-12-02",
+      "sources": [
+        {
+          "label": "Lemonade 发布说明",
+          "url": "https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.49.0",
+          "icon": false
+        },
+        {
+          "label": "版本对应的后端平台表",
+          "url": "https://github.com/lemonade-sdk/lemonade/blob/v2026.49.0/docs/dev/backends-reference.md",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
