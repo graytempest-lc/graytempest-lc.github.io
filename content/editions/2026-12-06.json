@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-06",
+  "editionDate": "2026-12-06",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月6日",
+  "description": "15条精选：LocalAI 磁盘按需加载、Omarchy 虚拟机、Immich 4 候选版与 Bambu Studio 双喷嘴分组。",
+  "editionLabel": "2026年12月6日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：4条在12月5日（UTC）发布或更新，补充11条12月3日至4日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、候选版、源码合并和预印本分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "localai-520",
+      "title": "LocalAI 5.2.0 可从磁盘按需读取 MoE 专家",
+      "category": "本地推理"
+    },
+    {
+      "id": "try-omarchy-017",
+      "title": "Try Omarchy 0.17.0 可在 Windows 里体验 Omarchy 4.6",
+      "category": "桌面系统"
+    },
+    {
+      "id": "immich-4-rc0",
+      "title": "Immich 4 首个候选版调整 API 共享链接的上传默认值",
+      "category": "自托管"
+    },
+    {
+      "id": "bambu-ams-capacity",
+      "title": "Bambu Studio 合并双喷嘴自动分组的 AMS 容量修复",
+      "category": "3D 打印"
+    }
+  ],
+  "items": [
+    {
+      "id": "localai-520",
+      "title": "LocalAI 5.2.0 可从磁盘按需读取 MoE 专家",
+      "titleId": "localai-520-title",
+      "paragraphs": [
+        {
+          "text": "LocalAI 改造的 llama.cpp 后端更新了 fit_stream，估算能否加载时同时考量系统内存和显存。放不下的 MoE 专家可按需从磁盘读取，处理提示时还能预读下一层。",
+          "variant": ""
+        },
+        {
+          "text": "让内存不够的机器多一个运行选项，但能加载不等于推理快。Windows 10／11 x64 默认使用 Vulkan 是既有支持，不保证新路径适用于所有硬件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 正式版",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "LocalAI 发布说明",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0",
+          "icon": false
+        },
+        {
+          "label": "Windows 安装文档",
+          "url": "https://localai.io/docs/start/install/windows/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "try-omarchy-017",
+      "title": "Try Omarchy 0.17.0 可在 Windows 里体验 Omarchy 4.6",
+      "titleId": "try-omarchy-017-title",
+      "paragraphs": [
+        {
+          "text": "Windows 10／11 x64 用户可在虚拟机中体验 Omarchy 4.6。本版允许为共享目录指定哪些类型的文件用 Windows 应用打开，并修复全屏切换时黑屏。",
+          "variant": ""
+        },
+        {
+          "text": "适合先体验桌面环境，不等于原生安装。虚拟 GPU 不提供 CUDA、OptiX 或物理显卡直通。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 版本更新",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "0.17.0 版本说明",
+          "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.17.0",
+          "icon": false
+        },
+        {
+          "label": "项目用户指南",
+          "url": "https://github.com/omacom/try-omarchy-windows/blob/master/docs/USER-GUIDE.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-sve-q5",
+      "title": "llama.cpp 为特定 ARM 处理器增加 Q5_K 优化",
+      "titleId": "llama-sve-q5-title",
+      "paragraphs": [
+        {
+          "text": "b13018 新增面向 256 位 SVE／I8MM 的 Q5_K CPU 路径。贡献者在 Graviton3 上用 Llama 3.1 8B Q5_K_S 实测，4–8 线程生成 128 个 token，速度约为 NEON 路径的 1.5–1.6 倍。",
+          "variant": ""
+        },
+        {
+          "text": "只适用于满足指令集要求的构建与处理器，不能套用到所有 ARM 设备或 Windows 电脑。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 预发行",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "llama.cpp b13018",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13018",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "markeron-240",
+      "title": "MarkerOn 可把已钉住的图片纳入截图",
+      "titleId": "markeron-240-title",
+      "paragraphs": [
+        {
+          "text": "2.40.0 的截图可包含已经钉在桌面上的图片；同日 2.40.1 修复全屏应用上的标注层显示。",
+          "variant": ""
+        },
+        {
+          "text": "整理带参考图的截图时不必再单独拼图；如果在全屏应用上做标注，优先使用修正版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 版本更新",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "2.40.0 版本说明",
+          "url": "https://github.com/ifer47/markeron/releases/tag/v2.40.0",
+          "icon": false
+        },
+        {
+          "label": "2.40.1 版本说明",
+          "url": "https://github.com/ifer47/markeron/releases/tag/v2.40.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sglang-100",
+      "title": "SGLang 1.0 将管理路由与普通 API 密钥分开",
+      "titleId": "sglang-100-title",
+      "paragraphs": [
+        {
+          "text": "部分以前会被调整或忽略的不受支持设置现在明确报错，0.5 已弃用的选项也被移除。管理员路由需要独立的 --admin-api-key，普通 --api-key 不再开放管理路由。",
+          "variant": ""
+        },
+        {
+          "text": "升级时应核对启动参数和监控权限。取代旧网关的是 Rust 路由器，和仍属实验性的 Rust 前端不是一回事。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 正式版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "SGLang 1.0 发布说明",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "immich-4-rc0",
+      "title": "Immich 4 首个候选版调整 API 共享链接的上传默认值",
+      "titleId": "immich-4-rc0-title",
+      "paragraphs": [
+        {
+          "text": "通过 API 新建共享链接时，如果省略 allowUpload，默认值从允许上传改为不允许。网页和手机端表单原本就默认关闭上传；版本也收紧了生日校验。",
+          "variant": ""
+        },
+        {
+          "text": "这不是改写既有链接的公告。试用前先备份数据库和图库，并在测试环境复查共享流程，不建议按稳定版直接升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 候选版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Immich 候选版说明",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.0",
+          "icon": false
+        },
+        {
+          "label": "Immich API 改动说明",
+          "url": "https://github.com/immich-app/immich/pull/32622",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "lemonade-hunyuan3d",
+      "title": "Lemonade 支持 Hunyuan3D-2.1 导出 STL 和 OBJ",
+      "titleId": "lemonade-hunyuan3d-title",
+      "paragraphs": [
+        {
+          "text": "Lemonade 2026.50.5 随 TheNoise 0.17.0 带来 Hunyuan3D-2.1 的 STL、OBJ 导出，不是此前 Wan 视频后端的更新。",
+          "variant": ""
+        },
+        {
+          "text": "可把生成结果送进建模或切片软件进一步检查；文件格式不能证明网格可打印，后端仍要看实际平台。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 版本更新",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Lemonade 2026.50.5",
+          "url": "https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.50.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-245-mcp",
+      "title": "OpenCode 2.4.5 可在 MCP 短暂断线后按需重连",
+      "titleId": "opencode-245-mcp-title",
+      "paragraphs": [
+        {
+          "text": "MCP 暂时断开时保留现有工具列表，到下一次调用再尝试重连。命令不存在或服务器明确返回 404／410 则不走这种反复重试。",
+          "variant": ""
+        },
+        {
+          "text": "短暂断线不必每次重新加载工具列表；持久配置或地址错误仍须修正。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 正式版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "OpenCode 2.4.5 发布说明",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bambu-ams-capacity",
+      "title": "Bambu Studio 合并双喷嘴自动分组的 AMS 容量修复",
+      "titleId": "bambu-ams-capacity-title",
+      "paragraphs": [
+        {
+          "text": "省耗材的自动分组现在按两侧可用 AMS 槽位约束材料分配。上游模拟一台主喷嘴有四槽、副喷嘴无 AMS 的 X2D，副喷嘴最多分配一种材料。",
+          "variant": ""
+        },
+        {
+          "text": "维护者报告 Windows 定向回归通过，但现有 v02.09.02.62 标签早于这次合并。结果不代表实机打印验证，也不是喷嘴刮件修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 源码合并",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Bambu Studio 合并记录",
+          "url": "https://github.com/bambulab/BambuStudio/pull/13227",
+          "icon": false
+        },
+        {
+          "label": "现有版本标签",
+          "url": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.62",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "orca-cli-filament-cap",
+      "title": "OrcaSlicer 合并 CLI 多材料流量设置修复",
+      "titleId": "orca-cli-filament-cap-title",
+      "paragraphs": [
+        {
+          "text": "材料变体表不全时，CLI 切片曾让后续材料误用第一种材料设置。上游 Windows 的 A1 切片示例中，第二种材料的墙面峰值流量从 12.0 恢复至设定的 4.0 mm³/s。",
+          "variant": ""
+        },
+        {
+          "text": "图形界面不受这条路径影响。修复归入 2.5.4 里程碑，尚非 2.5.3 稳定版的一部分；示例只做了切片，未实打。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 源码合并",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "OrcaSlicer 合并及回归记录",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/pull/17779",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-2026123-skill-lock",
+      "title": "mise 2026.12.3 实验性支持锁定仓库技能",
+      "titleId": "mise-2026123-skill-lock-title",
+      "paragraphs": [
+        {
+          "text": "项目可以声明仓库技能，用提交 ID 和 BLAKE3 校验值锁定内容。安全模式会忽略项目声明的技能，旧版 mise 则会忽略新版 v6 锁文件。",
+          "variant": ""
+        },
+        {
+          "text": "团队可以重复取得同一版本，但锁定和校验并不能证明代码可信。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 实验功能",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "mise 版本说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pydantic-ai-279-media-cap",
+      "title": "Pydantic AI 2.79.0 可限制文件工具返回的媒体附件大小",
+      "titleId": "pydantic-ai-279-media-cap-title",
+      "paragraphs": [
+        {
+          "text": "FileSystem 的 max_media_bytes 针对 read_file 原样以附件返回的图片、PDF 和视频设上限。",
+          "variant": ""
+        },
+        {
+          "text": "可以约束这类原始附件的大小，不是对所有文件读取和转换操作的通用限制。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 版本更新",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Pydantic AI 发布说明",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0",
+          "icon": false
+        },
+        {
+          "label": "上游实现说明",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15475",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamafile-0107-sockets",
+      "title": "llamafile 0.10.7 修复 Unix socket 绑定及 Windows shell 工具",
+      "titleId": "llamafile-0107-sockets-title",
+      "paragraphs": [
+        {
+          "text": "服务端现在可在进入沙盒前绑定指定的 Unix socket，并修复套接字路径限制问题；同版另修复 Windows 内置 shell 工具。",
+          "variant": ""
+        },
+        {
+          "text": "使用 Unix socket 做本机部署的用户可核对自定义路径。这与 Windows 的 shell 修复是两项独立改动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 维护版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "llamafile 版本说明",
+          "url": "https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "molmo3-open",
+      "title": "Ai2 开放 Molmo 3 的视觉模型、训练数据和代码",
+      "titleId": "molmo3-open-title",
+      "paragraphs": [
+        {
+          "text": "Molmo 3 的 4B 和 8B 版本支持视觉定位、分割和空间理解。Ai2 自评的 Normal-Eval 中，在有明确表面的可回答点上，8B 模型有 74.7% 的预测与参考法线的角误差不超过 11.25°。",
+          "variant": ""
+        },
+        {
+          "text": "这项测试衡量指定点的方向估计，不代表可以输出可打印网格。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 补充 · 开放权重",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "Ai2 研究公告",
+          "url": "https://allenai.org/blog/molmo3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "anyflow2-ref2video",
+      "title": "AnyFlow2 预印本比较少步去噪的参考视频保真度",
+      "titleId": "anyflow2-ref2video-title",
+      "paragraphs": [
+        {
+          "text": "论文表 8(b) 中，以 H3-Ref2VA-33B 为基础的参考视频实验，4 次去噪的参考保真指标为 62.62，32 次去噪的教师模型为 62.79。",
+          "variant": ""
+        },
+        {
+          "text": "是该实验的参考保真指标，不是逐帧服饰质检；去噪次数减少也不能直接换算成端到端八倍加速或家用显卡性能。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-03",
+      "dateLabel": "12月3日 · 补充 · 预印本",
+      "eventDate": "2026-12-03",
+      "sourcePublishedAt": "2026-12-03",
+      "sources": [
+        {
+          "label": "AnyFlow2 论文表 8(b)",
+          "url": "https://arxiv.org/html/2612.05524v1",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
