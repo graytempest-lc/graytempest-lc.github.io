@@ -1,0 +1,492 @@
+{
+  "id": "2026-12-08",
+  "editionDate": "2026-12-08",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月8日",
+  "description": "15条精选：Open WebUI 条件自动化、Qwen4 GGUF LoRA、Intel XPU 推理与 X2D 切片修复。",
+  "editionLabel": "2026年12月8日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：9条在12月7日（UTC）发布或更新，补充6条12月1日至5日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、测试版、候选版和已合并但未发布的改动分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "openwebui-programmable-automations",
+      "title": "Open WebUI 0.14.0 可只在数据变化时调用模型",
+      "category": "AI 应用"
+    },
+    {
+      "id": "unsloth-qwen4-gguf-training",
+      "title": "Unsloth Beta 支持从 Qwen4 GGUF 训练 LoRA",
+      "category": "本地 AI"
+    },
+    {
+      "id": "transformers-gptoss-megablocks",
+      "title": "Transformers 5.27 恢复 CPU 与 Intel XPU 的 MXFP4 GPT-OSS 内核",
+      "category": "本地推理"
+    },
+    {
+      "id": "orcaslicer-x2d-support-nozzle",
+      "title": "OrcaSlicer 合并 X2D 主料与支撑界面的喷嘴分组修复",
+      "category": "3D 打印"
+    }
+  ],
+  "items": [
+    {
+      "id": "openwebui-programmable-automations",
+      "title": "Open WebUI 0.14.0 可只在数据变化时调用模型",
+      "titleId": "openwebui-programmable-automations-title",
+      "paragraphs": [
+        {
+          "text": "定时运行的 Python 动作可以调用获准的工具、比较前后数据并保存状态。比如只在结果变化时调用模型，不必每次轮询都消耗推理资源。",
+          "variant": ""
+        },
+        {
+          "text": "Webhook 触发的任务按自动化所有者的权限执行。共用实例上线前，先核对动作能调用哪些工具。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 正式发布",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Open WebUI 0.14.0",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-gguf-training",
+      "title": "Unsloth Beta 支持从 Qwen4 GGUF 训练 LoRA",
+      "titleId": "unsloth-qwen4-gguf-training-title",
+      "paragraphs": [
+        {
+          "text": "v0.1.930-beta 支持从 Qwen4 的 GGUF 开始训练，并可通过 Python 导出能在 llama.cpp 加载的 LoRA GGUF。Qwen 同期更新了 MTP，主模型权重没变。",
+          "variant": ""
+        },
+        {
+          "text": "作者报告 NVIDIA 在 2,048 token 或更短的上下文中，单步耗时最多减少 12%。这个结果不适用于所有设备，也不是 MTP 新旧版本对比。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · Beta",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Unsloth Beta 发布说明",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.930-beta",
+          "icon": false
+        },
+        {
+          "label": "Qwen4-35B-A3B 模型卡",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "transformers-gptoss-megablocks",
+      "title": "Transformers 5.27 恢复 CPU 与 Intel XPU 的 MXFP4 GPT-OSS 内核",
+      "titleId": "transformers-gptoss-megablocks-title",
+      "paragraphs": [
+        {
+          "text": "旧的纯 Triton 路径在上游 Xeon 测例中崩溃。贡献者用 Arc Pro B60 跑 gpt-oss-20b，单请求 512 token 输入、128 token 输出，相比 Triton 测得预填充 5.7 倍、解码 1.6 倍。",
+          "variant": ""
+        },
+        {
+          "text": "CUDA 路径没有变化，B60 的结果也不能当成 B70 或其他设备的实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 正式发布",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Transformers 5.27.0",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+          "icon": false
+        },
+        {
+          "label": "上游兼容性与测试记录",
+          "url": "https://github.com/huggingface/transformers/pull/51614",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm1228-json-and-global",
+      "title": "pnpm 12.28 可全局安装 aqua 与 gh-release 工具",
+      "titleId": "pnpm1228-json-and-global-title",
+      "paragraphs": [
+        {
+          "text": "add -g 现在支持来自 aqua 和 gh-release 的工具；同时修复过深 JSON 可能造成的堆栈溢出。",
+          "variant": ""
+        },
+        {
+          "text": "收到移除警告的工作区配置项在 pnpm 12 中仍可用，可以先排好迁移，不必为了升级本版立刻删除。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 正式发布",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "pnpm 12.28.0",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.28.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude2339-line-endings",
+      "title": "Claude Code 2.1.339 不再因局部编辑统一全文件换行符",
+      "titleId": "claude2339-line-endings-title",
+      "paragraphs": [
+        {
+          "text": "用 Edit 修改混有 CRLF 和 LF 的文件时，不再顺手改写所有行的换行符。也修复了刚保存、工作流仍在运行或会话从该处启动时，部分 worktree 被误删的问题。",
+          "variant": ""
+        },
+        {
+          "text": "容易混用 Windows 和 Unix 换行符的项目可检查升级后的 diff；worktree 修复不能当作通用备份，重要改动仍应独立提交。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 正式发布",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Claude Code 2.1.339",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "immich4rc1-api",
+      "title": "Immich 4 第二个候选版移除旧 API 字段",
+      "titleId": "immich4rc1-api-title",
+      "paragraphs": [
+        {
+          "text": "4.0.0-rc.1 移除相册的 me 用户简写和已弃用的 deviceId、deviceAssetId，服务器拒绝空密码，发布说明也列出 PostgreSQL 19 相关修复。",
+          "variant": ""
+        },
+        {
+          "text": "用到这些字段的集成应先在测试环境验证；试用前备份数据库和图库，不必据此立即迁移现有正式实例。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 候选版",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Immich 4.0.0-rc.1",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "traefik-crossprovider-namespaces",
+      "title": "Traefik 修正 Kubernetes 的跨提供方命名空间限制",
+      "titleId": "traefik-crossprovider-namespaces-title",
+      "paragraphs": [
+        {
+          "text": "3.8.1 和 3.7.21 使命名空间限制中的显式空列表按文档拒绝全部跨提供方引用。修复覆盖 CRD、Ingress 和 Gateway。",
+          "variant": ""
+        },
+        {
+          "text": "升级前检查实际使用的跨提供方引用，防止新规则拒绝原本依赖的关联；这不是通用网络流量过滤。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 维护更新",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Traefik 3.8.1",
+          "url": "https://github.com/traefik/traefik/releases/tag/v3.8.1",
+          "icon": false
+        },
+        {
+          "label": "Traefik 3.7.21",
+          "url": "https://github.com/traefik/traefik/releases/tag/v3.7.21",
+          "icon": false
+        },
+        {
+          "label": "修复说明",
+          "url": "https://github.com/traefik/traefik/pull/14384",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "maui1120-xaml",
+      "title": ".NET MAUI 11.0.20 修复主题样式与 BlazorWebView",
+      "titleId": "maui1120-xaml-title",
+      "paragraphs": [
+        {
+          "text": "修复源生成的样式 setter 中 AppThemeBinding 可能让 Border 背景丢失的问题。iOS 和 Mac Catalyst 上的 BlazorWebView 会处理网页内容进程终止并重新加载。",
+          "variant": ""
+        },
+        {
+          "text": "遇到相应问题的应用，可用原场景复测主题切换和嵌入网页恢复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 维护更新",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": ".NET MAUI 11.0.20",
+          "url": "https://github.com/dotnet/maui/releases/tag/11.0.20",
+          "icon": false
+        },
+        {
+          "label": "上游修复说明",
+          "url": "https://github.com/dotnet/maui/pull/40215",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron46-ctrlc",
+      "title": "Electron 46 Beta 修复 Windows 的子进程 Ctrl+C",
+      "titleId": "electron46-ctrlc-title",
+      "paragraphs": [
+        {
+          "text": "修复 Windows 应用在脱离控制台启动后再创建控制台子进程时，子进程的 Ctrl+C 处理问题。",
+          "variant": ""
+        },
+        {
+          "text": "适用于上述启动路径。上游还向 44／45 分支回移，不能据此认定所有已发布的稳定版都包含修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · Beta",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Electron 46 Beta 1",
+          "url": "https://github.com/electron/electron/releases/tag/v46.0.0-beta.1",
+          "icon": false
+        },
+        {
+          "label": "上游合并记录",
+          "url": "https://github.com/electron/electron/pull/56199",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-x2d-support-nozzle",
+      "title": "OrcaSlicer 合并 X2D 主料与支撑界面的喷嘴分组修复",
+      "titleId": "orcaslicer-x2d-support-nozzle-title",
+      "paragraphs": [
+        {
+          "text": "原报告者用 Windows 便携测试版复验：省耗材模式下单 PLA 走左喷嘴，混合用料时 PLA 走左侧直驱，PETG 支撑界面走右侧 Bowden。",
+          "variant": ""
+        },
+        {
+          "text": "修复已挑入 2.5.4 草稿，尚非稳定版。验证的是切片预览和材料分组，不是实机打印，也不能据此判断喷嘴刮件是否解决。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 补充 · 已合并",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "OrcaSlicer 修复和切片回归",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/pull/18154",
+          "icon": false
+        },
+        {
+          "label": "2.5.4 草稿移入记录",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/pull/17984",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-vulkan-vision",
+      "title": "llama.cpp 为 Radeon 加快 Qwen4 图像编码",
+      "titleId": "llamacpp-vulkan-vision-title",
+      "paragraphs": [
+        {
+          "text": "b13017 上游测试用 Qwen4-35B-A3B、1,120×1,600 图像、1,750 图像 token 和 Q8_0 投影器。Radeon AI PRO R9700 的图像编码从 506.5 降至 264.1 毫秒，8060S 从 2,002.8 降至 1,105.7 毫秒。",
+          "variant": ""
+        },
+        {
+          "text": "数字只覆盖图像编码，不代表文本生成或整次响应的用时。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 补充 · 预发行",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "llama.cpp b13017",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13017",
+          "icon": false
+        },
+        {
+          "label": "上游实现与测量",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33800",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "rustdesk154-legacy-keys",
+      "title": "RustDesk 1.5.4 修复 Windows 远程主机的旧版键盘路径",
+      "titleId": "rustdesk154-legacy-keys-title",
+      "paragraphs": [
+        {
+          "text": "上游用 iPhone 工具栏连接 Windows 11，再在 Ubuntu VMware 客户机中复现。Num Lock 状态下，修复后方向键不再被识别为小键盘数字；桌面端默认 Map 模式不受影响。",
+          "variant": ""
+        },
+        {
+          "text": "EXE 和 MSI 安装时可选不让 RustDesk 自建防火墙规则；使用既有网络策略时注意核对该选项。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-05",
+      "dateLabel": "12月5日 · 补充 · 正式发布",
+      "eventDate": "2026-12-05",
+      "sourcePublishedAt": "2026-12-05",
+      "sources": [
+        {
+          "label": "RustDesk 1.5.4",
+          "url": "https://github.com/rustdesk/rustdesk/releases/tag/1.5.4",
+          "icon": false
+        },
+        {
+          "label": "键盘回归记录",
+          "url": "https://github.com/rustdesk/rustdesk/pull/17174",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-desktop-agent-remote",
+      "title": "Comfy Agent 登陆 Desktop，但助手聊天仍走在线服务",
+      "titleId": "comfy-desktop-agent-remote-title",
+      "paragraphs": [
+        {
+          "text": "ComfyUI 的本地节点仍在本地 GPU 运行，Comfy Agent 对话使用在线服务并消耗积分。选中的工作流上下文和附件可能发往服务。",
+          "variant": ""
+        },
+        {
+          "text": "聊天记录保存在本地，不代表助手推理离线。处理私密参考图前，可先看清哪些内容会发送。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 官方公告",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Comfy 官方公告",
+          "url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop",
+          "icon": false
+        },
+        {
+          "label": "Comfy Agent 数据说明",
+          "url": "https://docs.comfy.org/agent-tools/in-app-agent-data-privacy",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "godot48rc2-csharp",
+      "title": "Godot 4.8 RC 2 修复 C# 原生属性回退和旧基类兼容",
+      "titleId": "godot48rc2-csharp-title",
+      "paragraphs": [
+        {
+          "text": "C# 的 _Set() 返回 false 时可回退到原生 setter，也避免生成代码引用用 4.7 或更旧生成器构建的基类上不存在的方法。",
+          "variant": ""
+        },
+        {
+          "text": "受影响的 C# 项目可优先复测属性与基类调用。.NET 构建要求 .NET 10 或更新，并非 RC 2 新提高的门槛。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-04",
+      "dateLabel": "12月4日 · 补充 · 候选版",
+      "eventDate": "2026-12-04",
+      "sourcePublishedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "Godot 4.8 RC 2",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+          "icon": false
+        },
+        {
+          "label": "属性回退修复",
+          "url": "https://github.com/godotengine/godot/pull/125855",
+          "icon": false
+        },
+        {
+          "label": "旧基类兼容修复",
+          "url": "https://github.com/godotengine/godot/pull/126021",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "marktext024-sidebar-scan",
+      "title": "MarkText 0.24.0 减少大目录扫描时的侧栏传输量",
+      "titleId": "marktext024-sidebar-scan-title",
+      "paragraphs": [
+        {
+          "text": "上游用 Windows 11 和 Node 24.15 扫描 12,355 个 Markdown 文件，取五次中位数：耗时从 14.4 降到 12.9 秒，主进程到渲染进程的传输量从 81.8 降到 6.6 MB。",
+          "variant": ""
+        },
+        {
+          "text": "数据只衡量侧栏目录扫描，不等于应用启动或打开文档提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-01",
+      "dateLabel": "12月1日 · 补充 · 正式发布",
+      "eventDate": "2026-12-01",
+      "sourcePublishedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "MarkText 0.24.0",
+          "url": "https://github.com/marktext/marktext/releases/tag/v0.24.0",
+          "icon": false
+        },
+        {
+          "label": "上游基准",
+          "url": "https://github.com/marktext/marktext/pull/6078",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
