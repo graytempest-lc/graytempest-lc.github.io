@@ -1,0 +1,477 @@
+{
+  "id": "2026-12-09",
+  "editionDate": "2026-12-09",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月9日",
+  "description": "15条精选：.NET 与 Windows 10 安全更新、Bambu Studio 切片修复、vLLM 运行时切换。",
+  "editionLabel": "2026年12月9日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：13条在12月8日（UTC）发布或更新，补充2条12月7日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、安全更新、候选版和社区实测分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "dotnet-dec-servicing",
+      "title": ".NET 10.0.16 与 11.0.1 发布安全维护更新",
+      "category": ".NET"
+    },
+    {
+      "id": "windows10-kb5134642",
+      "title": "Windows 10 发布 12 月安全更新 KB5134642",
+      "category": "操作系统"
+    },
+    {
+      "id": "bambustudio-29265-sync",
+      "title": "Bambu Studio 2.9.2.65 修复同步耗材后的切片失败",
+      "category": "3D 打印"
+    },
+    {
+      "id": "vllm035-runtime",
+      "title": "vLLM 0.35 的发布镜像切到 Python 3.14",
+      "category": "推理服务"
+    }
+  ],
+  "items": [
+    {
+      "id": "dotnet-dec-servicing",
+      "title": ".NET 10.0.16 与 11.0.1 发布安全维护更新",
+      "titleId": "dotnet-dec-servicing-title",
+      "paragraphs": [
+        {
+          "text": "微软发布 .NET 10.0.16、11.0.1，相关 SDK 包括 10.0.405、10.0.116 和 11.0.101。依赖共享运行时的应用可通过更新运行时获得对应修复。",
+          "variant": ""
+        },
+        {
+          "text": "自包含和 Native AOT 应用应使用已修补的 SDK／运行时输入重新构建并部署；公告另列的受影响依赖包也需分别更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 安全更新",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": ".NET 10.0.16 说明",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md",
+          "icon": false
+        },
+        {
+          "label": ".NET 11.0.1 说明",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md",
+          "icon": false
+        },
+        {
+          "label": "部署文档",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/deploying/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "windows10-kb5134642",
+      "title": "Windows 10 发布 12 月安全更新 KB5134642",
+      "titleId": "windows10-kb5134642-title",
+      "paragraphs": [
+        {
+          "text": "Windows 10 22H2 扩展安全更新版升至 19045.7940，21H2 Enterprise LTSC 2021 和 IoT Enterprise LTSC 2021 升至 19044.7940。",
+          "variant": ""
+        },
+        {
+          "text": "商业 ESU 第二年的授权要求不等于个人 ESU 的适用条件；请按自己的系统版本和计划核对。系统补丁也不代表新增 .NET 10／11 支持。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 安全更新",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Windows 更新说明",
+          "url": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/12/kb5134642-windows-10-21h2-22h2-security-update",
+          "icon": false
+        },
+        {
+          "label": "个人 ESU 说明",
+          "url": "https://www.microsoft.com/zh-cn/windows/extended-security-updates",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bambustudio-29265-sync",
+      "title": "Bambu Studio 2.9.2.65 修复同步耗材后的切片失败",
+      "titleId": "bambustudio-29265-sync-title",
+      "paragraphs": [
+        {
+          "text": "新版修复同步耗材后切片失败、打印历史的打开模型入口，以及部分 Windows 11 环境的签名拦截。已报道合并的双喷嘴 AMS 容量修复也进入了这次发布的源码标签。",
+          "variant": ""
+        },
+        {
+          "text": "源码标签确认包含该改动，但还没有 X2D 实打或喷嘴刮件验证；这也不是 OrcaSlicer 的喷嘴分配修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Bambu Studio 2.9.2.65",
+          "url": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65",
+          "icon": false
+        },
+        {
+          "label": "合并提交与发布标签对比",
+          "url": "https://github.com/bambulab/BambuStudio/compare/2273faba1db5df289d62bb06884547c632bb9768...v02.09.02.65",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vllm035-runtime",
+      "title": "vLLM 0.35 的发布镜像切到 Python 3.14",
+      "titleId": "vllm035-runtime-title",
+      "paragraphs": [
+        {
+          "text": "默认 CUDA 版本变为 13.2.1，ROCm 镜像和 wheel 使用 10.1。版本说明还列出 Blackwell 和 MI355X 上的 Kimi K3.1 Pro 支持。",
+          "variant": ""
+        },
+        {
+          "text": "升级前检查自定义扩展与移除的选项；列出的型号支持不能推断出 MI308X 性能。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "vLLM 0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "syncthing220-folder-isolation",
+      "title": "Syncthing 2.2.0 正式版修补共享文件夹隔离",
+      "titleId": "syncthing220-folder-isolation-title",
+      "paragraphs": [
+        {
+          "text": "此版修补受信任对端可能读到属于另一共享文件夹的近期已传输数据块的问题。风险涉及已信任设备，不是任意互联网用户都能访问。",
+          "variant": ""
+        },
+        {
+          "text": "优先升级参与同步的设备，并检查彼此共享的文件夹和授权设备名单。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 安全更新",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Syncthing 2.2.0",
+          "url": "https://github.com/syncthing/syncthing/releases/tag/v2.2.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth0931-qwen4-mtp",
+      "title": "Unsloth 用新 GGUF 测得 Qwen4 多令牌预测提速",
+      "titleId": "unsloth0931-qwen4-mtp-title",
+      "paragraphs": [
+        {
+          "text": "0.1.931-beta 重发 GGUF。模型完全放在单张 NVIDIA 或 AMD ROCm GPU 时，可用三个草稿 token。厂商在 RTX 5090 测 UD-Q4_K_XL，旧版约 269.2、新版约 298.4 token/s。",
+          "variant": ""
+        },
+        {
+          "text": "同一新版 GGUF 的三个草稿相对两个草稿，在两台设备的短提示测试增加 3.1%–5.7%，16.5K 上下文测试差异在 4% 内。这不是 LM Studio 或其他显卡的通用结果。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · Beta",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Unsloth Beta 公告及基准",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler41721-preview-origin",
+      "title": "Wrangler 4.172.1 收紧远程预览的浏览器来源检查",
+      "titleId": "wrangler41721-preview-origin-title",
+      "paragraphs": [
+        {
+          "text": "远程预览会阻止来自其他来源的网页请求，不同 localhost 端口也算不同来源；普通 CLI 客户端仍受支持。",
+          "variant": ""
+        },
+        {
+          "text": "前端与预览分开用端口的项目可能需要同源的开发设置。这项变化针对预览，不是生产路由规则。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Wrangler 4.172.1",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "svelte-cloudflare10-config",
+      "title": "SvelteKit Cloudflare 适配器 10 改用 cloudflare.config.ts",
+      "titleId": "svelte-cloudflare10-config-title",
+      "paragraphs": [
+        {
+          "text": "新版本要求 SvelteKit 3.4 或更新，把配置移到 cloudflare.config.ts，用 persistState 和 remoteBindings 替代 platformProxy。",
+          "variant": ""
+        },
+        {
+          "text": "已经用该适配器的 Workers 项目升级时需要迁移配置；不影响所有 Wrangler 部署。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版 · 配置变更",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "适配器 10.0.0",
+          "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs%2Fadapter-cloudflare%4010.0.0",
+          "icon": false
+        },
+        {
+          "label": "配置迁移说明",
+          "url": "https://github.com/sveltejs/kit/pull/17707",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode246-native-media",
+      "title": "OpenCode 2.4.6 可通过 Gemini 原生接口读取音视频",
+      "titleId": "opencode246-native-media-title",
+      "paragraphs": [
+        {
+          "text": "read 支持把音视频交给 Gemini 原生生成和交互接口。服务方拒绝负载时，恢复流程可移除较早的内联媒体，以便交互继续。",
+          "variant": ""
+        },
+        {
+          "text": "这不是离线分析，也不代表所有模型供应商都支持。媒体可能发送给所选服务方；恢复后旧附件也未必仍在请求中。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "OpenCode 2.4.6",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot123-skill-budget",
+      "title": "Copilot CLI 会提示技能信息超出预算",
+      "titleId": "copilot123-skill-budget-title",
+      "paragraphs": [
+        {
+          "text": "1.0.123 在技能信息被截短或省略时显示 SKILL_CHAR_BUDGET 提示。程序化工具功能需要在 /settings 主动开启，并重启生效。",
+          "variant": ""
+        },
+        {
+          "text": "技能列表不完整时可以先看预算提示，不必把截断误判成安装失败。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Copilot CLI 1.0.123",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.123",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "grafana134-series-limit",
+      "title": "Grafana 13.4 可限制 Prometheus 查询返回的序列数",
+      "titleId": "grafana134-series-limit-title",
+      "paragraphs": [
+        {
+          "text": "[dataproxy] 下的 series_limit 默认设为 0，即不开启限制。启用后若序列数超标，查询会在构建数据帧前失败，不会静默截断。",
+          "variant": ""
+        },
+        {
+          "text": "对容易返回海量序列的查询，这可减少插件内存风险；超过限制的查询需要缩小范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Grafana 13.4.0",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.4.0",
+          "icon": false
+        },
+        {
+          "label": "配置和实现",
+          "url": "https://github.com/grafana/grafana/pull/137921",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus317-label-shards",
+      "title": "Prometheus 候选版可按标签值分片远程写入队列",
+      "titleId": "prometheus317-label-shards-title",
+      "paragraphs": [
+        {
+          "text": "3.17.0-rc.1 可显式启用 queue_config.shard_by_labels，按 job 等标签值匹配远程写入分片，而不只用内部序列引用。",
+          "variant": ""
+        },
+        {
+          "text": "这是候选版的可选功能。可在自己的标签分布和写入负载下复测压缩效果，再决定是否启用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 候选版 · 实验功能",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Prometheus 候选版",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0-rc.1",
+          "icon": false
+        },
+        {
+          "label": "实验实现与测量",
+          "url": "https://github.com/prometheus/prometheus/pull/20687",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vite842-startup-error",
+      "title": "Vite 8.4.2 在命令行启动错误顶部显示插件名",
+      "titleId": "vite842-startup-error-title",
+      "paragraphs": [
+        {
+          "text": "dev、build、preview 或 optimize 启动报错时，如果 Vite 能识别相关插件，错误开头会显示 Plugin。关闭 build.sourcemap 时，本机转换也会跳过相关映射工作。",
+          "variant": ""
+        },
+        {
+          "text": "出错时可以先定位责任插件。跳过映射工作不等于所有构建都能获得相同提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Vite 8.4.2",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.2",
+          "icon": false
+        },
+        {
+          "label": "启动错误显示改动",
+          "url": "https://github.com/vitejs/vite/pull/24309",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vidu-s3-avatar-editing",
+      "title": "Vidu S3 发布 Avatar 与 Editing 权重和推理代码",
+      "titleId": "vidu-s3-avatar-editing-title",
+      "paragraphs": [
+        {
+          "text": "Avatar 使用肖像、驱动音频和提示，Editing 使用源视频和编辑提示。权重采用 Community Model License。",
+          "variant": ""
+        },
+        {
+          "text": "官方 Linux 离线命令行列出四张 NVIDIA 卡，首次使用需约 70–150 GB 磁盘。配套 Studio 的预设配置使用八张 NVIDIA 卡，建议每张至少 32 GB 显存，并需 DashScope 密钥；不是 Windows 单卡方案。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 补充 · 权重与代码",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "官方代码与配置",
+          "url": "https://github.com/shengshu-ai/Vidu-S3",
+          "icon": false
+        },
+        {
+          "label": "Vidu S3 权重",
+          "url": "https://huggingface.co/GensPI/Vidu-S3",
+          "icon": false
+        },
+        {
+          "label": "模型论文",
+          "url": "https://arxiv.org/abs/2612.05429",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-b70-context-cache",
+      "title": "Arc Pro B70 社区测试区分长上下文首次读取和缓存续聊",
+      "titleId": "strata-b70-context-cache-title",
+      "paragraphs": [
+        {
+          "text": "社区开放 PR 记录一张 32 GB B70 在 Ubuntu／Strata SYCL 跑 Qwen4-35B-A3B UD-Q4_K_XL 和 MTP。约 108,909 token 历史首次读取 38.08 秒，近乎完整复用缓存时约 1.1–1.3 秒，均在生成前。",
+          "variant": ""
+        },
+        {
+          "text": "首次处理和复用缓存是两种条件，不能拿这两组数据直接比卡，也没有 Windows 或 MI308X 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 补充 · 社区实测",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "Strata 社区测试记录",
+          "url": "https://github.com/Niko1221/Strata/pull/8582",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
