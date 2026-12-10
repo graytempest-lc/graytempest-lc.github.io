@@ -1,0 +1,487 @@
+{
+  "id": "2026-12-10",
+  "editionDate": "2026-12-10",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月10日",
+  "description": "15条精选：Ideogram 4.6 Dev 开放图像编辑权重、ComfyUI 稀疏注意力、VS Code 多根代理工作区、Valkey 安全更新。",
+  "editionLabel": "2026年12月10日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：12条在12月9日（UTC）发布或更新，补充3条12月7日至8日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、实验功能、预发行和研究分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "ideogram-46-dev",
+      "title": "Ideogram 4.6 Dev 开放 9.3B 图像编辑权重",
+      "category": "本地 AI"
+    },
+    {
+      "id": "comfyui-048-spark",
+      "title": "ComfyUI 0.48.0 的稀疏注意力节点加入 Spark",
+      "category": "本地 AI"
+    },
+    {
+      "id": "vscode-1150-multiroot",
+      "title": "VS Code 1.150 的 Agents 窗口试验多根工作区",
+      "category": "开发工具"
+    },
+    {
+      "id": "valkey-dec-security",
+      "title": "Valkey 发布四条分支的安全维护更新",
+      "category": "安全与基础设施"
+    }
+  ],
+  "items": [
+    {
+      "id": "ideogram-46-dev",
+      "title": "Ideogram 4.6 Dev 开放 9.3B 图像编辑权重",
+      "titleId": "ideogram-46-dev-title",
+      "paragraphs": [
+        {
+          "text": "可在本地用文字指定要改的区域。官方称 FP8 或 NF4 量化版可在单张 24 GB 显卡运行。",
+          "variant": ""
+        },
+        {
+          "text": "权重使用独立授权条款，不是 Apache-2.0；托管版 Precise Edit 的成绩不能直接套用到本地模型。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 开放权重",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "官方模型介绍",
+          "url": "https://ideogram.ai/models/4.6-dev/",
+          "icon": false
+        },
+        {
+          "label": "模型卡",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfyui-048-spark",
+      "title": "ComfyUI 0.48.0 的稀疏注意力节点加入 Spark",
+      "titleId": "comfyui-048-spark-title",
+      "paragraphs": [
+        {
+          "text": "Model Sparse Attention 节点加入 Spark 选项，发行说明列出 NVIDIA 和 AMD 支持。",
+          "variant": ""
+        },
+        {
+          "text": "可在适用工作流中用同一输入比较显存、耗时与画面差异；不代表所有模型、显卡和系统都提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/18308",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vscode-1150-multiroot",
+      "title": "VS Code 1.150 的 Agents 窗口试验多根工作区",
+      "titleId": "vscode-1150-multiroot-title",
+      "paragraphs": [
+        {
+          "text": "一个本地会话可跨多个文件夹和 Git 仓库，并按仓库管理改动。项目指导文件只从默认目录加载。",
+          "variant": ""
+        },
+        {
+          "text": "目前不适用于远程主机、Dev Containers 或云会话；跨仓任务要留意指导文件的实际加载范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式版·实验功能",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://code.visualstudio.com/updates/v1_150",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex-0175-cloud-exec",
+      "title": "Codex CLI 0.175.0 为脚本增加云任务入口",
+      "titleId": "codex-0175-cloud-exec-title",
+      "paragraphs": [
+        {
+          "text": "codex exec --cloud 可非交互地发起或续接云任务并读取 JSON 流。同版 /diff 可从子目录显示整个工作树的改动。",
+          "variant": ""
+        },
+        {
+          "text": "此版移除旧的 codex cloud 和 codex apply 命令；新入口用于非交互云任务，不等同于 apply。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "valkey-dec-security",
+      "title": "Valkey 发布四条分支的安全维护更新",
+      "titleId": "valkey-dec-security-title",
+      "paragraphs": [
+        {
+          "text": "Valkey 发布 9.2.2、9.1.5、9.0.9 和 8.1.13，修复涉及 Sentinel 和脚本等组件。",
+          "variant": ""
+        },
+        {
+          "text": "自托管实例先按当前分支核对公告和升级要求，各维护分支的修复清单不完全相同。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 安全更新",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "9.2.2",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
+          "icon": false
+        },
+        {
+          "label": "9.1.5",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/9.1.5",
+          "icon": false
+        },
+        {
+          "label": "9.0.9",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/9.0.9",
+          "icon": false
+        },
+        {
+          "label": "8.1.13",
+          "url": "https://github.com/valkey-io/valkey/releases/tag/8.1.13",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-b13093-sycl",
+      "title": "llama.cpp 预发行版扩展 Intel SYCL 量化矩阵乘法支持",
+      "titleId": "llama-b13093-sycl-title",
+      "paragraphs": [
+        {
+          "text": "b13093 扩展量化分组矩阵乘法支持。贡献者用单张 Arc Pro B60 测 Qwen3.6-35B-A3B UD-IQ4_XS，64 token 生成从 60.5 升至 72.0 tok/s，512 token 提示词处理约快 4.5%。",
+          "variant": ""
+        },
+        {
+          "text": "这组数字只对应以上量化、算例与显卡，并非 B70 或 Windows 10 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 预发行",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "预发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13093",
+          "icon": false
+        },
+        {
+          "label": "测试记录",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32730",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "dotnet-extensions-111-decisions",
+      "title": ".NET Extensions 11.1.0 加入实验性 AI Decisions API",
+      "titleId": "dotnet-extensions-111-decisions-title",
+      "paragraphs": [
+        {
+          "text": "C# 应用可定义二选一、候选项单选或分级评分，并用依赖注入接入日志等中间件。",
+          "variant": ""
+        },
+        {
+          "text": "OpenAI 适配器走专用 Decisions 接口，不能假定普通兼容聊天接口可直接替换。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式版·实验 API",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/dotnet/extensions/releases/tag/v11.1.0",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/dotnet/extensions/pull/7957",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-250-mcp-pool",
+      "title": "OpenCode 2.5.0 可跨目录共享远程 MCP 连接",
+      "titleId": "opencode-250-mcp-pool-title",
+      "paragraphs": [
+        {
+          "text": "远程服务要求使用 MCP 2026-07-28 协议且配置匹配，才可在目录间共享连接；设为 pool: false 则每个目录单独连接。",
+          "variant": ""
+        },
+        {
+          "text": "减少重复连接的同时，这版也收紧插件准入；升级前核对现有 Git 或 URL 来源插件是否符合新规则。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/anomalyco/opencode/pull/68977",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21341-worktree",
+      "title": "Claude Code 修复桌面回退后离开原工作树的问题",
+      "titleId": "claude-code-21341-worktree-title",
+      "paragraphs": [
+        {
+          "text": "2.1.341 修复桌面端回退或编辑消息后跑出原 worktree 的问题，也修复 Windows 退出应用或回退后仍遗留命令的情况。",
+          "variant": ""
+        },
+        {
+          "text": "并行任务可优先回归编辑、回退及退出场景；这并不是所有路径都经过独立验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0298-extension",
+      "title": "Qwen Code 0.29.8 可按工作区选用扩展版本",
+      "titleId": "qwen-code-0298-extension-title",
+      "paragraphs": [
+        {
+          "text": "不同工作区可使用同一扩展的不同版本。扩展版本共享本地存储，全局安装仍在原目录。",
+          "variant": ""
+        },
+        {
+          "text": "需要兼容旧扩展的项目不必跟其他工作区一起升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18526",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "deno-299-source-map",
+      "title": "Deno 2.9.9 要求有权限才读取磁盘 source map",
+      "titleId": "deno-299-source-map-title",
+      "paragraphs": [
+        {
+          "text": "发行记录于 12 月 9 日发布，版本段标为 12 月 7 日。磁盘 source map 读取现在要求读权限，也修补了部分 Node 兼容文件操作的权限检查。",
+          "variant": ""
+        },
+        {
+          "text": "升级后若映射解析失败，先核对脚本是否获得了对应目录的读权限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 安全更新",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/denoland/deno/releases/tag/v2.9.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sentry-js-1125-flat-esm",
+      "title": "Sentry JS 11.25.0 默认给 Node 加载扁平 ESM 构建",
+      "titleId": "sentry-js-1125-flat-esm-title",
+      "paragraphs": [
+        {
+          "text": "维护者称，未打包的 Node ESM 应用导入 @sentry/node 时，加载文件数约从 700 降至 100。",
+          "variant": ""
+        },
+        {
+          "text": "这是加载的文件数量，不能换算成冷启动速度；浏览器、边缘运行时和 CommonJS 不走这一路径。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 正式发布",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/getsentry/sentry-javascript/releases/tag/11.25.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-cf-10-ga",
+      "title": "Cloudflare 的 cf CLI 1.0 正式发布",
+      "titleId": "cloudflare-cf-10-ga-title",
+      "paragraphs": [
+        {
+          "text": "cf build 生成标准产物目录，CI 可用 --prebuilt 部署同一份产物而不重建。",
+          "variant": ""
+        },
+        {
+          "text": "现有 Wrangler 项目不必立刻迁移；可先用 dry-run 核对计划变更。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 补充·正式发布",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-100-webapp",
+      "title": "Hermes Agent 1.0 改版桌面端与 Webapp",
+      "titleId": "hermes-100-webapp-title",
+      "paragraphs": [
+        {
+          "text": "网关可提供浏览器界面，群聊不必保持桌面窗口开启，不过网关和推理仍需在线。",
+          "variant": ""
+        },
+        {
+          "text": "Windows 10 可从源码安装或走 WSL2；官方 Store／MSIX 包要求 Windows 11 22H2 或以上。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 补充·正式发布",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+          "icon": false
+        },
+        {
+          "label": "平台说明",
+          "url": "https://hermesagent.com/docs/getting-started/platform-support",
+          "icon": false
+        },
+        {
+          "label": "Webapp文档",
+          "url": "https://hermesagent.com/docs/user-guide/desktop#opening-the-webapp-from-another-machine",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "code-any-shape",
+      "title": "Code Any Shape 把单张物体图变成可编辑几何程序",
+      "titleId": "code-any-shape-title",
+      "paragraphs": [
+        {
+          "text": "代码和 4B 模型权重已公开。输出程序可在 Blender 里重建几何并改尺寸。",
+          "variant": ""
+        },
+        {
+          "text": "适合试做可编辑的道具雏形。论文的 80.7% 是灰模基准上的几何匹配，不是成品准确率或打印成功率。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-07",
+      "dateLabel": "12月7日 · 补充·研究",
+      "eventDate": "2026-12-07",
+      "sourcePublishedAt": "2026-12-07",
+      "sources": [
+        {
+          "label": "论文",
+          "url": "https://arxiv.org/abs/2612.11712",
+          "icon": false
+        },
+        {
+          "label": "官方代码",
+          "url": "https://github.com/dyfcalid/code-any-shape",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
