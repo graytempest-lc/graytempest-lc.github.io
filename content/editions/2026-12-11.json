@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-11",
+  "editionDate": "2026-12-11",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月11日",
+  "description": "15条精选：Vidu S3 第三方量化、Godot 4.8 正式版、pnpm 安全维护与 X2D 离线固件。",
+  "editionLabel": "2026年12月11日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：12条在12月10日（UTC）发布或更新，补充3条12月8日至9日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，正式版、预览版、第三方量化和厂商样例分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "diffsynth-vidu-entropack",
+      "title": "DiffSynth-Studio 发布 Vidu S3 量化权重与缓存压缩示例",
+      "category": "本地 AI"
+    },
+    {
+      "id": "godot-48-stable",
+      "title": "Godot 4.8 正式发布，改进 2D 多边形编辑",
+      "category": "开发工具"
+    },
+    {
+      "id": "pnpm-dec-security-10-11",
+      "title": "pnpm 10 和 11 发布安全维护更新",
+      "category": "安全维护"
+    },
+    {
+      "id": "lmstudio-0431-build1",
+      "title": "LM Studio 修复引擎默认值覆盖模型思考设置",
+      "category": "本地 AI"
+    }
+  ],
+  "items": [
+    {
+      "id": "diffsynth-vidu-entropack",
+      "title": "DiffSynth-Studio 发布 Vidu S3 量化权重与缓存压缩示例",
+      "titleId": "diffsynth-vidu-entropack-title",
+      "paragraphs": [
+        {
+          "text": "第三方项目提供 EntroPack 量化权重与 KV 缓存压缩，称 10 秒 Avatar 和 Editing 示例可低至 12 GB 显存。",
+          "variant": ""
+        },
+        {
+          "text": "公开的 Mini Avatar 示例默认 vram_limit=24 并使用磁盘卸载。12 GB 是第三方项目报告，不是脚本默认值、原版 Studio 或 Windows 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 第三方量化",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发布记录",
+          "url": "https://github.com/modelscope/DiffSynth-Studio/commit/23ebbb7e58f65d97527204faa20c5f37ab2abe22",
+          "icon": false
+        },
+        {
+          "label": "权重页",
+          "url": "https://modelscope.cn/models/DiffSynth-Studio/Vidu-S3-EntroPack",
+          "icon": false
+        },
+        {
+          "label": "固定示例源码",
+          "url": "https://github.com/modelscope/DiffSynth-Studio/blob/23ebbb7e58f65d97527204faa20c5f37ab2abe22/examples/vidu_s3/model_inference_low_vram/Vidu-S3-Mini-Avatar-EntroPack.py",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "godot-48-stable",
+      "title": "Godot 4.8 正式发布，改进 2D 多边形编辑",
+      "titleId": "godot-48-stable-title",
+      "paragraphs": [
+        {
+          "text": "Godot 4.8 已发布稳定版，改进 2D 多边形编辑，游戏视图也可操作 CanvasItem。",
+          "variant": ""
+        },
+        {
+          "text": "现有项目升级前可先检查兼容变更，并在独立分支试跑导出。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "icon": false
+        },
+        {
+          "label": "更新清单",
+          "url": "https://github.com/godotengine/godot/blob/4.8-stable/CHANGELOG.md#2d",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm-dec-security-10-11",
+      "title": "pnpm 10 和 11 发布安全维护更新",
+      "titleId": "pnpm-dec-security-10-11-title",
+      "paragraphs": [
+        {
+          "text": "10.34.10 与 11.29.1 更新依赖，并清理包元数据输出里的终端控制字符。11 分支还修复了 hoisted 安装替换 node_modules 符号链接或目录联接时动到目标目录的问题。",
+          "variant": ""
+        },
+        {
+          "text": "CI 应按锁定的大版本核对升级；此次公告覆盖 10 和 11，不等于 12 分支同样受影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 安全维护",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "10.34.10",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v10.34.10",
+          "icon": false
+        },
+        {
+          "label": "11.29.1",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v11.29.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-b13145-deepseek41",
+      "title": "llama.cpp 优化 DeepSeek V4.1 的提示词处理",
+      "titleId": "llama-b13145-deepseek41-title",
+      "paragraphs": [
+        {
+          "text": "预发行版 b13145 优化 DeepSeek V4.1 的提示词处理，并接入 DSpark 模型支持。",
+          "variant": ""
+        },
+        {
+          "text": "长提示词读取与推测解码是不同阶段，应分别测量；不是所有 GGUF 的生成速度都提高。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 预发行",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "预发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33578",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler-41730-oidc",
+      "title": "Wrangler 新增可换取短期凭证的绑定",
+      "titleId": "wrangler-41730-oidc-title",
+      "paragraphs": [
+        {
+          "text": "4.173.0 新增 federated_credentials 绑定，利用 Worker OIDC 身份换取云服务或模型服务的短期凭证，公开列出 AWS、GCP、Anthropic 和 OpenAI。",
+          "variant": ""
+        },
+        {
+          "text": "可减少在应用中维护长期凭证，仍需在服务端配置角色和信任关系。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler@4.173.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-01932-remote",
+      "title": "Unsloth Beta 可在另一台设备执行工具",
+      "titleId": "unsloth-01932-remote-title",
+      "paragraphs": [
+        {
+          "text": "0.1.932 Beta 支持通过局域网或 HTTPS，把 Python、终端等工具交给另一台运行 Unsloth 的机器执行，长任务也可在后台继续。",
+          "variant": ""
+        },
+        {
+          "text": "远程执行的是工具，不代表模型自动迁移；连接前应确认另一台设备和对应权限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · Beta",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-21345-workflows",
+      "title": "Claude Code 可续跑失败或停止的工作流",
+      "titleId": "claude-code-21345-workflows-title",
+      "paragraphs": [
+        {
+          "text": "2.1.345 可从 /workflows 续跑失败或手动停止的工作流，已经结束的代理不会重跑。",
+          "variant": ""
+        },
+        {
+          "text": "中断后可少重做已完成阶段；这是工作流恢复，不是桌面工作树修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-frontend-1621-assets",
+      "title": "ComfyUI 前端修复查看器打开 3D 素材的问题",
+      "titleId": "comfy-frontend-1621-assets-title",
+      "paragraphs": [
+        {
+          "text": "前端 1.62.1 修复启用 Assets API 时查看器打不开 3D 素材的问题，并给媒体选择器增加连续缩略图缩放。",
+          "variant": ""
+        },
+        {
+          "text": "这是前端素材操作，不是推理后端或模型更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.62.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uv-01314-attestations",
+      "title": "uv 预览生成并上传 PyPI 发布证明",
+      "titleId": "uv-01314-attestations-title",
+      "paragraphs": [
+        {
+          "text": "0.13.14 可在 PyPI Trusted Publishing 下利用 pypi-attestations 预览功能生成并上传发布证明。",
+          "variant": ""
+        },
+        {
+          "text": "证明帮助核对包的发布来源，不等于审查包的内容或证明没有漏洞。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 预览功能",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.14",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ruff-0177-pep723",
+      "title": "Ruff 试验读取脚本内嵌配置",
+      "titleId": "ruff-0177-pep723-title",
+      "paragraphs": [
+        {
+          "text": "Ruff 0.17.7 预览支持读取 PEP 723 的脚本内嵌 [tool.ruff] 配置，显式命令参数优先。",
+          "variant": ""
+        },
+        {
+          "text": "适合不单独创建项目的 Python 脚本；这是预览行为，不是现有稳定默认。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 预览功能",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/astral-sh/ruff/releases/tag/0.17.7",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sentry-js-1126-exhaustive",
+      "title": "Sentry JS 可要求逐项声明数据采集选择",
+      "titleId": "sentry-js-1126-exhaustive-title",
+      "paragraphs": [
+        {
+          "text": "11.26.0 提供可选的 ExhaustiveDataCollection 类型。SDK 新增采集字段时，TypeScript 构建可报错，提醒团队补上明确选择。",
+          "variant": ""
+        },
+        {
+          "text": "这是构建期的复核手段，不会改变运行时的默认采集行为。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/getsentry/sentry-javascript/releases/tag/11.26.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-native-preview5",
+      "title": "OpenCode 的 Rust 客户端加入自更新",
+      "titleId": "opencode-native-preview5-title",
+      "paragraphs": [
+        {
+          "text": "opencode-native 0.1.0-preview.5 可核对 SHA256SUMS，并更新客户端及随附服务端。",
+          "variant": ""
+        },
+        {
+          "text": "项目只报告在 Linux x64 跑过这个预览版；存在 Windows 下载包不代表该平台已经验收。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 预览版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "预览发行说明",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "lmstudio-0431-build1",
+      "title": "LM Studio 修复引擎默认值覆盖模型思考设置",
+      "titleId": "lmstudio-0431-build1-title",
+      "paragraphs": [
+        {
+          "text": "0.4.31 Build 1 修复引擎默认值盖过模型自带思考设置，也改善 Qwen4 等含按需读取表的 GGUF 的默认 GPU 卸载。",
+          "variant": ""
+        },
+        {
+          "text": "MLX 工具调用修复仅限 Mac；新的卸载默认值不保证特定显存占用或速度。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 补充·正式版",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://lmstudio.ai/changelog/lmstudio/lmstudio-v0.4.31",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bambu-x2d-cn-offline-01030000",
+      "title": "拓竹中国官网上架 X2D 01.03.00.00 离线固件包",
+      "titleId": "bambu-x2d-cn-offline-01030000-title",
+      "paragraphs": [
+        {
+          "text": "可在另一台设备下载固件，用 U 盘按手册从 X2D 触屏的「固件 → 离线更新」更新，不用让打印机联网。",
+          "variant": ""
+        },
+        {
+          "text": "这是既有固件的离线包，不是新 OTA；官方未宣称修复喷嘴横移刮件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 补充·官网上架",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "中国官网下载",
+          "url": "https://bambulab.cn/zh-cn/support/firmware-download/x2d",
+          "icon": false
+        },
+        {
+          "label": "X2D手册",
+          "url": "https://csm.bblcdn.com/hub/7c58718aaa2e40edab56efb87419a96a.pdf#page=104",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0178-windows-arc",
+      "title": "Strata 为 Windows 的 Arc Pro B70／B65 增补引擎",
+      "titleId": "strata-0178-windows-arc-title",
+      "paragraphs": [
+        {
+          "text": "0.2.29 追加适用于两款 32 GB 卡的 0.1.78 引擎，Control 和引擎分两次更新。项目方在 B70、UD-Q4_K_XL、20K 上下文样例上多留出 1,298 MiB 显存。",
+          "variant": ""
+        },
+        {
+          "text": "12 月 8 日是 Windows 资产上传日期，不等于精确推送时间。这不是 Windows 10、LM Studio 或 ComfyUI 的实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日 · 补充·资产更新",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.29#engine-update-control-0178-intel-arc-on-windows",
+          "icon": false
+        },
+        {
+          "label": "资产记录",
+          "url": "https://api.github.com/repos/Niko1221/Strata/releases/tags/v0.2.29",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
