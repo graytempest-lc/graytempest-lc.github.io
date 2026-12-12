@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-12",
+  "editionDate": "2026-12-12",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月12日",
+  "description": "15条精选：GPT‑6.3 Astra 分批上线、Realita 单卡视频推理、Unsloth 双 T4 训练、Tailscale 维护更新。",
+  "editionLabel": "2026年12月12日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：13条在12月11日（UTC）发布或更新，补充2条12月10日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，分批上线、正式版、预发行和项目方实测分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "gpt-63-astra",
+      "title": "GPT‑6.3 Astra 开始分批上线 ChatGPT 与 Codex",
+      "category": "AI"
+    },
+    {
+      "id": "sensenova-realita-single-5090",
+      "title": "SenseNova-Realita 增加单张 RTX 5090 推理路径",
+      "category": "本地 AI"
+    },
+    {
+      "id": "unsloth-01933-gguf",
+      "title": "Unsloth Beta 用两张 T4 训练 Qwen4 GGUF",
+      "category": "本地 AI"
+    },
+    {
+      "id": "tailscale-11065",
+      "title": "Tailscale 修正连接器签名检查与 Windows 退出崩溃",
+      "category": "基础设施"
+    }
+  ],
+  "items": [
+    {
+      "id": "gpt-63-astra",
+      "title": "GPT‑6.3 Astra 开始分批上线 ChatGPT 与 Codex",
+      "titleId": "gpt-63-astra-title",
+      "paragraphs": [
+        {
+          "text": "OpenAI 开始分批上线 GPT‑6.3 Astra，模型可理解音频和视频，但不是音视频生成工具。Codex CLI 0.177.3 把它设为随附模型目录的默认项；另有 Bedrock 和 Vertex AI 渠道。",
+          "variant": ""
+        },
+        {
+          "text": "API 模型名为 gpt-6.3-astra，每百万 token 输入、缓存输入、输出仍分别为 8、0.40、40 美元；分批上线不代表每个账号已可用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 分批上线",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "icon": false
+        },
+        {
+          "label": "CLI发行说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sensenova-realita-single-5090",
+      "title": "SenseNova-Realita 增加单张 RTX 5090 推理路径",
+      "titleId": "sensenova-realita-single-5090-title",
+      "paragraphs": [
+        {
+          "text": "Realita 在 12 月 10 日开放推理，11 日新增 LightX2V FP8 路径，单张 32 GB RTX 5090 支持 RefA2V 和 RefA2VA。",
+          "variant": ""
+        },
+        {
+          "text": "项目方超过 24 fps 的基准分别使用 4 卡生成 544p 或 8 卡生成 768p，不是单卡、16 GB 或 Windows 10 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 推理路径",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "官方仓库",
+          "url": "https://github.com/OpenSenseNova/SenseNova-Realita",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-01933-gguf",
+      "title": "Unsloth Beta 用两张 T4 训练 Qwen4 GGUF",
+      "titleId": "unsloth-01933-gguf-title",
+      "paragraphs": [
+        {
+          "text": "0.1.933 Beta 可对 Qwen4-35B-A3B 的 UD-Q4_K_XL 量化版启用自动卸载，在 Kaggle 双 T4 环境训练。",
+          "variant": ""
+        },
+        {
+          "text": "在另一组 22 GB 显存测试里，项目报告步耗时从 12.6 降到 8.8 秒；这不是双 T4 算例的速度，也不能外推到任意显卡或 Windows。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · Beta",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.933-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "tailscale-11065",
+      "title": "Tailscale 修正连接器签名检查与 Windows 退出崩溃",
+      "titleId": "tailscale-11065-title",
+      "paragraphs": [
+        {
+          "text": "1.106.5 修复连接器角色的 Tailnet Lock 签名检查和 Windows 图形界面退出崩溃。",
+          "variant": ""
+        },
+        {
+          "text": "JSON 增加 LastProtocol，即使会话已结束，也可显示最近连接使用了 ML-KEM。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 维护更新",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "更新记录",
+          "url": "https://tailscale.com/changelog",
+          "icon": false
+        },
+        {
+          "label": "发行说明",
+          "url": "https://github.com/tailscale/tailscale/releases/tag/v1.106.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "astro-cloudflare-15",
+      "title": "Astro 的 Cloudflare 适配器 15 改用新版 Vite 插件",
+      "titleId": "astro-cloudflare-15-title",
+      "paragraphs": [
+        {
+          "text": "Cloudflare 适配器升级到 Vite 插件 v2，使用根目录 cloudflare.config.ts 和 cf 部署，移除 configPath 和对 Wrangler 的同级依赖。",
+          "variant": ""
+        },
+        {
+          "text": "现有适配器项目升级前应检查配置与发布流程；普通 Astro 静态站点不因此迁移。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/withastro/astro/releases/tag/%40astrojs/cloudflare%4015.0.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm13-alpha",
+      "title": "pnpm 13 首个 Alpha 默认启用全局虚拟存储",
+      "titleId": "pnpm13-alpha-title",
+      "paragraphs": [
+        {
+          "text": "v13 锁文件也是默认格式，旧 v9 锁会改写。跨项目的对等依赖不再继承；Windows 原生 .exe 启动文件可以原样传递筛选参数中的 ^。",
+          "variant": ""
+        },
+        {
+          "text": "这是有迁移变化的预发行，不是稳定版安全更新；宜在独立分支测试锁文件、跨包构建和 Windows 命令。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · Alpha",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "Alpha说明",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v13.0.0-alpha.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-vulkan-no-fp16",
+      "title": "llama.cpp 给缺少 FP16 的 Vulkan GPU 补上算子路径",
+      "titleId": "llama-vulkan-no-fp16-title",
+      "paragraphs": [
+        {
+          "text": "预发行 b13171 为没有 FP16 的 Vulkan GPU 增加 FP32 LIGHTNING_INDEXER 路径，贡献者在 RX 580 和 HD 530 上报告 264/264 个算子测试通过。",
+          "variant": ""
+        },
+        {
+          "text": "这是算子兼容性验证，不代表所有模型已能运行，也不是速度测试。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 预发行",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "预发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+          "icon": false
+        },
+        {
+          "label": "上游验证",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33937",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "transformers-5271",
+      "title": "Transformers 5.27.1 修正 Inkling2 量化和训练梯度累积",
+      "titleId": "transformers-5271-title",
+      "paragraphs": [
+        {
+          "text": "Inkling2 Loop 的 gate down_proj 不再量化；Trainer 也修复了 IterableDataset 与梯度累积同时使用时，梯度跨 epoch 遗留的问题。",
+          "variant": ""
+        },
+        {
+          "text": "升级后可复核量化配置和训练记录，不能据此推断所有模型精度提升。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 维护更新",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude346-context",
+      "title": "Claude Code 修复切目录后的项目上下文",
+      "titleId": "claude346-context-title",
+      "paragraphs": [
+        {
+          "text": "2.1.346 修复 /cd 后 AGENTS.md 与子目录钩子加载、Grep 漏掉 CRLF 内容，以及删除后台会话时误删仍在共享的工作树。",
+          "variant": ""
+        },
+        {
+          "text": "多个会话共享工作树或在子目录执行任务时，可重点回归这些路径。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-16119-bypass",
+      "title": "ComfyUI 前端维护版修复绕过节点时的排队错误",
+      "titleId": "comfy-16119-bypass-title",
+      "paragraphs": [
+        {
+          "text": "1.61.19 回补无输入的绕过节点跳过逻辑，避免排队时抛错；也恢复了旧存档值不是列表时的 Bounding Boxes 编辑器。",
+          "variant": ""
+        },
+        {
+          "text": "是前端维护分支修复，不是推理提速，也不代表所有 Desktop 安装已自动更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 维护更新",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.61.19",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "netbird-0851-private",
+      "title": "NetBird 自托管企业集成默认拒绝内部目的地",
+      "titleId": "netbird-0851-private-title",
+      "paragraphs": [
+        {
+          "text": "0.85.1 增加 ML-KEM 界面开关。自托管 Enterprise 的事件流、EDR 和身份提供商集成默认拒绝私有或内部目的地。",
+          "variant": ""
+        },
+        {
+          "text": "用内部接收端的企业部署应在升级前检查兼容性；这不是普通客户端或所有网络流量的变更。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/netbirdio/netbird/releases/tag/v0.85.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-3170-stable",
+      "title": "Prometheus 3.17 正式版调整 Kubernetes 负载均衡标签",
+      "titleId": "prometheus-3170-stable-title",
+      "paragraphs": [
+        {
+          "text": "更新安全相关依赖，并将 loadbalancer_ip 恢复为只反映 spec.loadBalancerIP；新标签 loadbalancer_ips 取自 status.loadBalancer.ingress。",
+          "variant": ""
+        },
+        {
+          "text": "基于这些标签自动发现目标的部署应复核重标记规则，尤其不要混用配置值和实际入口。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sentry1127-browser",
+      "title": "Sentry JS 改用监听器采集浏览器全局错误",
+      "titleId": "sentry1127-browser-title",
+      "paragraphs": [
+        {
+          "text": "11.27.0 改用事件监听器，不再覆盖 window.onerror；另支持 Nitro／Vite 集成及服务端 source map 上传。",
+          "variant": ""
+        },
+        {
+          "text": "已有自定义全局错误处理或前后端混合构建时，可检查错误是否仍按预期归集。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/getsentry/sentry-javascript/releases/tag/11.27.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-artifacts-ga",
+      "title": "Cloudflare Artifacts 向 Workers Free 正式开放",
+      "titleId": "cloudflare-artifacts-ga-title",
+      "paragraphs": [
+        {
+          "text": "提供 Git 存储、本地 clone 和 push、事件通知。浅分叉复制一个提交对应的文件。",
+          "variant": ""
+        },
+        {
+          "text": "免费额度为总存储 100 MB、单仓 32 MB，每天 1,000 次操作，适合先验证小仓库工作流。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 补充·正式开放",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-ideogram-turing",
+      "title": "ComfyUI 修复 Ideogram 4 在 NVIDIA CUDA 7.5 上的注意力崩溃",
+      "titleId": "comfy-ideogram-turing-title",
+      "paragraphs": [
+        {
+          "text": "0.48.1 为 NVIDIA CUDA 计算能力 7.5 的 GPU 改用备用后端，避开 Ideogram 4 注意力计算崩溃；0.48.2 保留保护。RTX 2080 Ti 属于 7.5。",
+          "variant": ""
+        },
+        {
+          "text": "这是特定硬件的兼容修复，不是提速，不证明 Windows 10 或特定显存容量可以完整跑通；合作伙伴节点也不是本地模型。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日 · 补充·兼容修复",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行记录",
+          "url": "https://docs.comfy.org/changelog",
+          "icon": false
+        },
+        {
+          "label": "修复记录",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/18347",
+          "icon": false
+        },
+        {
+          "label": "NVIDIA计算能力表",
+          "url": "https://developer.nvidia.com/cuda/gpus",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
