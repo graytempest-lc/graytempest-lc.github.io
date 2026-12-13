@@ -1,0 +1,427 @@
+{
+  "id": "2026-12-13",
+  "editionDate": "2026-12-13",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月13日",
+  "description": "15条精选：Hermes Agent 商店更新修复、Tauri Windows 修复、uv 发布和续传调整、Clef 2 开放权重。",
+  "editionLabel": "2026年12月13日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：9条在12月12日（UTC）发布，补充6条12月9日至11日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区，维护更新、正式版、预览版及已合并的源码改动分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "hermes103-store-gateway",
+      "title": "Hermes Agent 修复商店版更新时的网关占用",
+      "category": "本地 AI"
+    },
+    {
+      "id": "tauri2131-win-stack",
+      "title": "Tauri 2.13.1 修复 Windows 发布构建的栈溢出",
+      "category": "开发工具"
+    },
+    {
+      "id": "uv01315-host-etag",
+      "title": "uv 收紧发布时的主机例外，修复下载续传",
+      "category": "开发工具"
+    },
+    {
+      "id": "cloudflare-clef2",
+      "title": "Cloudflare 开放 Clef 2 权重并上线 Workers AI",
+      "category": "本地 AI"
+    }
+  ],
+  "items": [
+    {
+      "id": "hermes103-store-gateway",
+      "title": "Hermes Agent 修复商店版更新时的网关占用",
+      "titleId": "hermes103-store-gateway-title",
+      "paragraphs": [
+        {
+          "text": "1.0.3 调整 Windows 商店版更新流程，新版更新前会先停止后台网关。",
+          "variant": ""
+        },
+        {
+          "text": "旧版原地更新仍可能报 0x80073D02；这项改动只针对商店包的更新流程。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 维护更新",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "tauri2131-win-stack",
+      "title": "Tauri 2.13.1 修复 Windows 发布构建的栈溢出",
+      "titleId": "tauri2131-win-stack-title",
+      "paragraphs": [
+        {
+          "text": "修复 Windows 注册大量命令时，release 构建可能栈溢出的问题，以及后台线程读取焦点窗口可能死锁的问题。",
+          "variant": ""
+        },
+        {
+          "text": "命令较多的桌面应用升级后可优先验证发布构建及窗口焦点。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 维护更新",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uv01315-host-etag",
+      "title": "uv 收紧发布时的主机例外，修复下载续传",
+      "titleId": "uv01315-host-etag-title",
+      "paragraphs": [
+        {
+          "text": "0.13.15 将 uv publish 的不安全主机例外限制在匹配的主机。中断的 wheel 下载遇到不可靠的旧 ETag 改为重新下载。",
+          "variant": ""
+        },
+        {
+          "text": "弱 ETag 仍可用于缓存验证，但不用于续传。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 维护更新",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.15",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "singbox115-beta1",
+      "title": "sing-box 1.15 Beta 1 加入 IKEv2／IPsec",
+      "titleId": "singbox115-beta1-title",
+      "paragraphs": [
+        {
+          "text": "测试版增加 IKEv2／IPsec 客户端与服务端，MASQUE 客户端也增加静态隧道地址等选项。",
+          "variant": ""
+        },
+        {
+          "text": "现有部署先在测试环境核查配置和边缘设备兼容，不能把新选项当成旧配置的直接替换。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · Beta",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11133-messages",
+      "title": "LiteLLM 修补部分流式 Messages 的费用统计",
+      "titleId": "litellm11133-messages-title",
+      "paragraphs": [
+        {
+          "text": "1.113.3 修复部分流式 Messages 的输入及缓存计费遗漏。",
+          "variant": ""
+        },
+        {
+          "text": "用 pip 安装代理服务时需选 proxy extra，否则可能因缺少 meteorjson 而无法启动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 维护更新",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw1212-beta2-permissions",
+      "title": "OpenClaw 测试版修正运行时切换的权限处理",
+      "titleId": "openclaw1212-beta2-permissions-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.12 Beta 2 在已存权限选项不兼容时允许切换继续，但不自动提权。MCP 客户端只拿到已授予的工具。",
+          "variant": ""
+        },
+        {
+          "text": "升级后应验证原有权限规则和工具可见性，本版仍是测试版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · Beta",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "langgraph133-transcript",
+      "title": "LangGraph 修复同一会话线程的并发运行冲突",
+      "titleId": "langgraph133-transcript-title",
+      "paragraphs": [
+        {
+          "text": "1.3.3 修复同一个 TranscriptChannel 线程中两次并发运行不能都完成的问题，异步保存失败后也会停止运行。",
+          "variant": ""
+        },
+        {
+          "text": "v3 事件流被弃用但未移除，可提前检查依赖。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 维护更新",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise2026127-node-age",
+      "title": "mise 尽量按 Node 实际发布时间计算版本年龄",
+      "titleId": "mise2026127-node-age-title",
+      "paragraphs": [
+        {
+          "text": "mise 2026.12.7 优先按 Node 的实际发布时间，而不是首个构建日，判断是否满足最短版本年龄；同时改善 Windows 长命令行启动。",
+          "variant": ""
+        },
+        {
+          "text": "精确指定或锁定的版本不受这一年龄规则调整影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 正式版",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.7",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli1262-policy",
+      "title": "Copilot CLI 预览版在组织策略加载失败时停用自动批准",
+      "titleId": "copilot-cli1262-policy-title",
+      "paragraphs": [
+        {
+          "text": "1.0.126-2 遇到必需的组织策略首次加载失败时，不会自动批准工具。",
+          "variant": ""
+        },
+        {
+          "text": "另修复长参数名触发的会话压缩失败；仍是预览发布。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 预览版",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126-2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-clef2",
+      "title": "Cloudflare 开放 Clef 2 权重并上线 Workers AI",
+      "titleId": "cloudflare-clef2-title",
+      "paragraphs": [
+        {
+          "text": "Clef 2 权重采用 Apache 2.0，可在 Workers AI 使用；单次请求从最多 4 张图增至 32 张。",
+          "variant": ""
+        },
+        {
+          "text": "模型用于分类和工具选择；厂商报告的服务延迟不能代表本机运行速度。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日 · 补充·开放权重",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-minimaxh3-mlp-chunk",
+      "title": "ComfyUI 合并 MiniMax-H3 长序列 MLP 分块",
+      "titleId": "comfy-minimaxh3-mlp-chunk-title",
+      "paragraphs": [
+        {
+          "text": "超过 8192 token 时将序列分成两半处理。贡献者在 1344×768、124 帧的算例中，单块约 2.2 GB 的临时张量峰值约减半。",
+          "variant": ""
+        },
+        {
+          "text": "合并的是 MLP 源码改动，不能推成总显存减半或 16 GB 可以运行。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日（UTC） · 补充·已合并",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "合并记录",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/18298",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "docker29102-junction",
+      "title": "Docker Engine 修复 Windows 目录联接的路径判定",
+      "titleId": "docker29102-junction-title",
+      "paragraphs": [
+        {
+          "text": "29.10.2 修正 Windows junction 的受限路径判断并更新到 BuildKit 0.35.2。",
+          "variant": ""
+        },
+        {
+          "text": "自管构建节点可单独核对实际使用的 BuildKit 版本，不要假定 Engine 升级覆盖所有独立节点。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日（UTC） · 补充·维护更新",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/moby/moby/releases/tag/docker-v29.10.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "playwright166-retries",
+      "title": "Playwright 1.66 可按错误区分重试策略",
+      "titleId": "playwright166-retries-title",
+      "paragraphs": [
+        {
+          "text": "1.66 支持按错误决定重试次数，也能为不同项目启动各自的测试服务。",
+          "variant": ""
+        },
+        {
+          "text": "可让浏览器崩溃类错误和普通测试失败采用不同重试策略，避免一律重跑。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日（UTC） · 补充·正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cherry228-device-paths",
+      "title": "Cherry Studio 拆分设备中继与直连设置",
+      "titleId": "cherry228-device-paths-title",
+      "paragraphs": [
+        {
+          "text": "2.2.8 分别提供中继和局域网／VPN 直连开关，两种路径可同时启用。",
+          "variant": ""
+        },
+        {
+          "text": "能按网络情况选择接入方式，不代表被控设备关机后仍能访问。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日（UTC） · 补充·维护更新",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openvino202651-dflash",
+      "title": "OpenVINO 预览 CPU／GPU 上的 DFlash 2",
+      "titleId": "openvino202651-dflash-title",
+      "paragraphs": [
+        {
+          "text": "2026.5.1 在 CPU 和 GPU 上预览 DFlash 2，并修复特定 Intel NPU 上运行 Llama 3.2 3B INT4 的一个性能问题。",
+          "variant": ""
+        },
+        {
+          "text": "DFlash 2 预览不等同于 NPU 支持；特定模型的 NPU 修复也不能外推成所有负载提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日（UTC） · 补充·预览功能",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
