@@ -1,0 +1,432 @@
+{
+  "id": "2026-12-14",
+  "editionDate": "2026-12-14",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月14日",
+  "description": "15条精选：Krita AI Diffusion 适配 Krita 6、Qwen Code 独立工作树、Lemonade 视频候选版、Ladybird 安全更新。",
+  "editionLabel": "2026年12月14日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：9条在12月13日（UTC）发布或更新，补充6条12月8日至12日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区；正式版、候选版、已合并的源码改动和社区报告分别标注。"
+  ],
+  "overview": [
+    {
+      "id": "krita-ai201-krita6",
+      "title": "Krita AI Diffusion 2.0.1 适配 Krita 6",
+      "category": "视觉工具"
+    },
+    {
+      "id": "qwen-code030-worktrees",
+      "title": "Qwen Code 子会话可使用独立 Git 工作树",
+      "category": "开发工具"
+    },
+    {
+      "id": "lemonade2026514-candidate-video",
+      "title": "Lemonade 候选版扩充 INT8 视频模型目录",
+      "category": "本地 AI"
+    },
+    {
+      "id": "ladybird2026502-security",
+      "title": "Ladybird 更新 JavaScript 与图片解码的安全防护",
+      "category": "安全维护"
+    }
+  ],
+  "items": [
+    {
+      "id": "krita-ai201-krita6",
+      "title": "Krita AI Diffusion 2.0.1 适配 Krita 6",
+      "titleId": "krita-ai201-krita6-title",
+      "paragraphs": [
+        {
+          "text": "可预览送入工作流的上下文与目标区域，新增实时预览停靠栏和结果历史。",
+          "variant": ""
+        },
+        {
+          "text": "Qwen Image 2.1 和 MOSS 是可选的实验支持。与 1.x 相比，2.x 移除了 DirectML，依赖该后端的安装需先核对升级路径。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 正式版",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Acly/krita-ai-diffusion/releases/tag/v2.0.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code030-worktrees",
+      "title": "Qwen Code 子会话可使用独立 Git 工作树",
+      "titleId": "qwen-code030-worktrees-title",
+      "paragraphs": [
+        {
+          "text": "0.30.0 的本地子会话可从父会话已提交的 HEAD 建工作树，不会自动带入未提交的修改。这样可隔离文件改动，不是安全沙盒。",
+          "variant": ""
+        },
+        {
+          "text": "serve 可分多个 ACP 子进程处理会话，默认每个子进程分配 8 个会话，可调整。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 维护更新",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "lemonade2026514-candidate-video",
+      "title": "Lemonade 候选版扩充 INT8 视频模型目录",
+      "titleId": "lemonade2026514-candidate-video-title",
+      "paragraphs": [
+        {
+          "text": "2026.51.4 候选版的源码目录包括 H3-Video-Turbo INT8 和 Wan2.2 I2V Turbo INT8。后端提供信息时，API 可返回阶段、完成量和总量。",
+          "variant": ""
+        },
+        {
+          "text": "候选版不等于稳定发布；在目录里不等于任意硬件都能加载或在同一时间内生成。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 候选版",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "候选版记录",
+          "url": "https://github.com/lemonade-sdk/lemonade/releases/tag/candidate-v2026.51.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ladybird2026502-security",
+      "title": "Ladybird 更新 JavaScript 与图片解码的安全防护",
+      "titleId": "ladybird2026502-security-title",
+      "paragraphs": [
+        {
+          "text": "2026.50.2 修补了 JavaScript JIT 的内存安全问题和图片解码器的隔离问题。",
+          "variant": ""
+        },
+        {
+          "text": "使用受支持平台版本的用户应更新浏览器。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 安全更新",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-windows-openvino-sycl-ci",
+      "title": "llama.cpp 修复 Windows OpenVINO 与 SYCL 构建检查",
+      "titleId": "llama-windows-openvino-sycl-ci-title",
+      "paragraphs": [
+        {
+          "text": "调整 ccache 解包后，合并提交对应的 Windows OpenVINO 和 SYCL 持续集成检查通过。",
+          "variant": ""
+        },
+        {
+          "text": "这是构建链修复，不是运行时或吞吐量改进；未确认有新版 Windows 下载包。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 已合并",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "合并记录",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34599",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-16120-agent-restart",
+      "title": "ComfyUI 前端等本地助手重启后再发送新聊天",
+      "titleId": "comfy-16120-agent-restart-title",
+      "paragraphs": [
+        {
+          "text": "1.61.20 中，已连上的本地助手重启 ComfyUI 时，新聊天消息等重连后发送；首次连接未建立仍会立即报错。同版还修正了工作流保存文件名。",
+          "variant": ""
+        },
+        {
+          "text": "这些变更属于前端维护分支，并未更新推理后端。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 维护更新",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.61.20",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11134-cost-ledger",
+      "title": "LiteLLM 每次只由一个实例投递费用账本更新",
+      "titleId": "litellm11134-cost-ledger-title",
+      "paragraphs": [
+        {
+          "text": "1.113.4 每次只允许一个 Pod 投递费用账本更新。官方 FIPS 镜像现在始终启用 FIPS 模式，不再跟随旧开关。",
+          "variant": ""
+        },
+        {
+          "text": "多实例部署可复查账本记录与镜像设置；这不是上一版流式计费遗漏修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 维护更新",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "tauri3-alpha7-acl",
+      "title": "Tauri 3 Alpha 7 调整动态权限和远程 IPC 规则",
+      "titleId": "tauri3-alpha7-acl-title",
+      "paragraphs": [
+        {
+          "text": "dynamic-acl 不再默认启用；远程 IPC 权限改用 UrlScope 及默认通配匹配规则。",
+          "variant": ""
+        },
+        {
+          "text": "迁移测试版前应检查权限配置。此变更不涉及 Tauri 2 的维护更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · Alpha",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "Alpha说明",
+          "url": "https://github.com/tauri-apps/tauri/releases/tag/tauri-v3.0.0-alpha.7",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-compiler-memory-boundary",
+      "title": "ComfyUI 用户报告串联阶段时编译器分配滞留",
+      "titleId": "comfy-compiler-memory-boundary-title",
+      "paragraphs": [
+        {
+          "text": "一位用户在尚未公开的自定义节点里串联细化、解码和插帧，编译器分配持续到节点结束。其记录显示，清理阶段边界后编译器占用从 4,751 MB 降至 55 MB。",
+          "variant": ""
+        },
+        {
+          "text": "这不是总显存、核心项目修复或标准工作流基准。排查时可比较同一阶段串联与独立进程运行。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（UTC） · 社区报告",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "问题记录",
+          "url": "https://github.com/Comfy-Org/ComfyUI/issues/18388#issuecomment-7679252646",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wsl310-nat-dns",
+      "title": "WSL 3.1.0 预览版修复 NAT 退出和 DNS 竞态",
+      "titleId": "wsl310-nat-dns-title",
+      "paragraphs": [
+        {
+          "text": "修复 NAT 模式关闭时卡住、DNS 竞态和发行版名称无效时的崩溃。",
+          "variant": ""
+        },
+        {
+          "text": "适合受影响的测试环境验证，不等于扩大了 Windows 版本兼容范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日（UTC） · 补充·预览版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "预览发行说明",
+          "url": "https://github.com/microsoft/WSL/releases/tag/3.1.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openhands154-budget",
+      "title": "OpenHands 增加默认会话预算并改进自托管 GitLab 支持",
+      "titleId": "openhands154-budget-title",
+      "paragraphs": [
+        {
+          "text": "1.54.0 增加默认的单会话预算，处理合并请求、议题和链接时使用配置的自托管 GitLab 主机。",
+          "variant": ""
+        },
+        {
+          "text": "自托管项目可核对生成链接，并按团队实际任务调整预算。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（UTC） · 补充·正式版",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hfhub27-jobs-flags",
+      "title": "huggingface_hub 2.7 明确作业参数的归属",
+      "titleId": "hfhub27-jobs-flags-title",
+      "paragraphs": [
+        {
+          "text": "hf jobs run 中，镜像名之后的参数传给容器；hf 自身参数要放在镜像前，不认识的选项在该位置会报错。",
+          "variant": ""
+        },
+        {
+          "text": "Buckets 保留 POSIX 模式元数据，但下载不恢复权限，依赖文件权限的脚本仍需单独处理。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日（UTC） · 补充·正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.7.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mcp-ts250-content",
+      "title": "MCP TypeScript SDK 补上结构化结果的文本内容",
+      "titleId": "mcp-ts250-content-title",
+      "paragraphs": [
+        {
+          "text": "2.5.0 在结果省略 content 时，会把 structuredContent 序列化为文本补入；明确返回 content:[] 仍保留旧行为。",
+          "variant": ""
+        },
+        {
+          "text": "可以检查工具响应快照和旧客户端。OpenTelemetry 要显式启用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-08",
+      "dateLabel": "12月8日（UTC） · 补充·正式版",
+      "eventDate": "2026-12-08",
+      "sourcePublishedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "neovim013-q-cursors",
+      "title": "Neovim 0.13 改用 Q 创建多个光标",
+      "titleId": "neovim013-q-cursors-title",
+      "paragraphs": [
+        {
+          "text": "Q 不再重放最后录制的宏；远程 UI 默认拒绝服务端到客户端的 API 调用，但仍接收 UI 事件。",
+          "variant": ""
+        },
+        {
+          "text": "依赖 Q 重放宏或自定义远程 UI 的用户，升级前应核对映射与兼容性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日（UTC） · 补充·正式版",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://github.com/neovim/neovim/blob/v0.13.0/runtime/doc/news.txt",
+          "icon": false
+        },
+        {
+          "label": "正式发行",
+          "url": "https://github.com/neovim/neovim/releases/tag/v0.13.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "obsidian1161-search-yaml",
+      "title": "Obsidian 桌面早期版改善查找替换与 YAML 边界",
+      "titleId": "obsidian1161-search-yaml-title",
+      "paragraphs": [
+        {
+          "text": "1.16.1 在查找与替换间切换时保留查询和匹配，快速切换器菜单可搜索，并修复追加文本与 YAML 围栏粘连。",
+          "variant": ""
+        },
+        {
+          "text": "此版面向 Catalyst 早期访问，不是所有用户的稳定版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日 · 补充·早期访问",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "更新日志",
+          "url": "https://obsidian.md/changelog/2026-12-09-desktop-v1.16.1/",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
