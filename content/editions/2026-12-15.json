@@ -1,0 +1,437 @@
+{
+  "id": "2026-12-15",
+  "editionDate": "2026-12-15",
+  "status": "published",
+  "title": "计算机热点日报 · 2026年12月15日",
+  "description": "15条精选：Coolify 团队权限、llama.cpp Qwen 预填充、Copilot CLI Astra 选项、ComfyUI 截图导出。",
+  "editionLabel": "2026年12月15日 · 精选15条",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期15条：9条为12月14日至15日的新进展，补充6条12月9日至13日未报道的进展。已对照近7期去重。",
+    "刊载日按东八区；可核准发布时间的来源换算为北京时间，仅公开日期的来源按原文日期标注。"
+  ],
+  "overview": [
+    {
+      "id": "coolify4711-team-access",
+      "title": "Coolify 4.7.11 在团队权限变动后重新校验访问",
+      "category": "基础设施"
+    },
+    {
+      "id": "llama-b13298-prompt-rows",
+      "title": "llama.cpp 预发布版减少 Qwen3.5 预填充末层计算",
+      "category": "本地 AI"
+    },
+    {
+      "id": "copilot126-astra-summary",
+      "title": "Copilot CLI 正式版加入 Astra 选项与推理摘要设置",
+      "category": "开发工具"
+    },
+    {
+      "id": "comfy16121-export",
+      "title": "ComfyUI 前端避免跨域图片让整个工作流截图失败",
+      "category": "视觉工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "coolify4711-team-access",
+      "title": "Coolify 4.7.11 在团队权限变动后重新校验访问",
+      "titleId": "coolify4711-team-access-title",
+      "paragraphs": [
+        {
+          "text": "团队切换、成员降权或移除后重新校验页面及 API 权限，部署日志和接口也会隐藏敏感值。",
+          "variant": ""
+        },
+        {
+          "text": "重启不再覆盖已回滚的版本。自托管部署升级后可检查这些场景。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-14",
+      "dateLabel": "12月14日（北京时间） · 维护更新",
+      "eventDate": "2026-12-14",
+      "sourcePublishedAt": "2026-12-14",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/coollabsio/coolify/releases/tag/v4.7.11",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-b13298-prompt-rows",
+      "title": "llama.cpp 预发布版减少 Qwen3.5 预填充末层计算",
+      "titleId": "llama-b13298-prompt-rows-title",
+      "paragraphs": [
+        {
+          "text": "b13298 在 Qwen3.5 密集与 MoE 路径提前裁剪最后一层无需输出的行，不裁剪 KV 缓存。",
+          "variant": ""
+        },
+        {
+          "text": "启用 MTP 时不变；上游单卡测试的增益接近测量噪声，不宜据此预期提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 预发行",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13298",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34046",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot126-astra-summary",
+      "title": "Copilot CLI 正式版加入 Astra 选项与推理摘要设置",
+      "titleId": "copilot126-astra-summary-title",
+      "paragraphs": [
+        {
+          "text": "1.0.126 在有权限账号的模型选择器加入 Astra。reasoningSummary 可设自动、简洁、详细或关闭。",
+          "variant": ""
+        },
+        {
+          "text": "这是摘要显示偏好，不会设置模型的推理预算。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 正式版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy16121-export",
+      "title": "ComfyUI 前端避免跨域图片让整个工作流截图失败",
+      "titleId": "comfy16121-export-title",
+      "paragraphs": [
+        {
+          "text": "1.61.21 导出工作流截图时会略过无法安全绘制的跨域预览图，避免一张图让整个导出报错。",
+          "variant": ""
+        },
+        {
+          "text": "被跳过的图片不会出现在导出结果中。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 维护更新",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.61.21",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/pull/25501",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes104-config-lock",
+      "title": "Hermes Agent 为配置写入加入并发保护",
+      "titleId": "hermes104-config-lock-title",
+      "paragraphs": [
+        {
+          "text": "1.0.4 的配置写入加了进程间锁及并发检查；还可要求下载只走 HTTPS，避免使用明文 HTTP npm 镜像。",
+          "variant": ""
+        },
+        {
+          "text": "GitHub 于北京时间 12 月 14 日 23:00 发布，说明页标注 12 月 13 日。这次不是商店版更新流程修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-14",
+      "dateLabel": "12月14日（北京时间） · 维护更新",
+      "eventDate": "2026-12-14",
+      "sourcePublishedAt": "2026-12-14",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-pfp-ga",
+      "title": "Cloudflare 将可编程 UDP 过滤正式开放给 Magic Transit 客户",
+      "titleId": "cloudflare-pfp-ga-title",
+      "paragraphs": [
+        {
+          "text": "Programmable Flow Protection 可额外签约启用，用经校验的 C 程序过滤入站 UDP 流量，部署前可用 PCAP 回放验证。",
+          "variant": ""
+        },
+        {
+          "text": "需要对应服务，不是普通 Cloudflare 网站的免费 WAF。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-14",
+      "dateLabel": "12月14日 · 正式开放",
+      "eventDate": "2026-12-14",
+      "sourcePublishedAt": "2026-12-14",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys01033481-preview",
+      "title": "PowerToys 预览版修复 PowerRename 的高 DPI 裁切",
+      "titleId": "powertoys01033481-preview-title",
+      "paragraphs": [
+        {
+          "text": "0.103.3481.0 发行预览修复高 DPI 下的裁切，左栏可滚动，Esc 可关闭窗口。",
+          "variant": ""
+        },
+        {
+          "text": "Image Resizer 命令行也修复显式 false 被忽略的问题；这不是正式版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-14",
+      "dateLabel": "12月14日（北京时间） · 发行预览",
+      "eventDate": "2026-12-14",
+      "sourcePublishedAt": "2026-12-14",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3481",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ollama04023-mlx",
+      "title": "Ollama 候选版增加 Qwen 的 MLX Metal 内核",
+      "titleId": "ollama04023-mlx-title",
+      "paragraphs": [
+        {
+          "text": "0.40.23 RC0 在 Apple MLX 路径增加 Qwen MoE 专家相关内核，以及 Qwen4 和 Qwen3.8 Flash Next 的稀疏注意力内核。",
+          "variant": ""
+        },
+        {
+          "text": "适用范围是 Apple Metal，不是 Windows 或 CUDA 加速；本版仍是候选。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 候选版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "weathernext2-transformers",
+      "title": "新教程演示用 Transformers 运行 WeatherNext 2",
+      "titleId": "weathernext2-transformers-title",
+      "paragraphs": [
+        {
+          "text": "社区将 JAX 权重转为 PyTorch，教程演示单次和集合天气预报。",
+          "variant": ""
+        },
+        {
+          "text": "示例的 1° mini 权重可用单 GPU 或 CPU 运行，不代表 0.25° 高分辨率的成本，也不是新模型发布。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-14",
+      "dateLabel": "12月14日 · 教程",
+      "eventDate": "2026-12-14",
+      "sourcePublishedAt": "2026-12-14",
+      "sources": [
+        {
+          "label": "教程",
+          "url": "https://huggingface.co/blog/huggingface/forecasting-weather-with-transformers",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata0230-arc-sycl",
+      "title": "Strata 更新 Windows Arc SYCL 引擎",
+      "titleId": "strata0230-arc-sycl-title",
+      "paragraphs": [
+        {
+          "text": "0.2.30 带来 B70／B65 的 Windows SYCL 0.1.79。Arc 上 v3 装不进显存且系统内存够时，纯文本默认可将专家放在系统内存中。",
+          "variant": ""
+        },
+        {
+          "text": "读图仍用 q4-lite，v2 不自动换包；未确认 Windows 10。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-13",
+      "dateLabel": "12月13日（北京时间） · 补充·维护更新",
+      "eventDate": "2026-12-13",
+      "sourcePublishedAt": "2026-12-13",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.30",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "theia178-index-write",
+      "title": "Theia 1.78 保留暂时读不到的聊天索引和待保存改动",
+      "titleId": "theia178-index-write-title",
+      "paragraphs": [
+        {
+          "text": "暂时读取失败不会覆盖已有聊天索引；文件写入失败会保留待处理变更并报告错误。",
+          "variant": ""
+        },
+        {
+          "text": "避免把失败的写入误认为保存成功。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日（北京时间） · 补充·正式版",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "变更记录",
+          "url": "https://github.com/eclipse-theia/theia/blob/v1.78.0/CHANGELOG.md#1780---12112026",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pydantic281-pax-trust",
+      "title": "Pydantic AI 可让特定目录的指令不继承父目录信任",
+      "titleId": "pydantic281-pax-trust-title",
+      "paragraphs": [
+        {
+          "text": "2.81 的 Pax 可用 workspace.untrusted_paths 标出 vendor 或子模块等路径，使这些路径的指令不继承父目录信任。",
+          "variant": ""
+        },
+        {
+          "text": "这是指令信任规则，不是进程隔离；SQLite 历史新增 FTS5 索引检索。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-12",
+      "dateLabel": "12月12日（北京时间） · 补充·正式版",
+      "eventDate": "2026-12-12",
+      "sourcePublishedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "appflowy0153-linked-views",
+      "title": "AppFlowy 让关联数据库视图跟随源数据增删",
+      "titleId": "appflowy0153-linked-views-title",
+      "paragraphs": [
+        {
+          "text": "0.15.3 中，锚定的关联视图跟随源数据增删，并保留拖拽顺序。",
+          "variant": ""
+        },
+        {
+          "text": "需要服务端开启，参与同步的客户端也要支持。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-11",
+      "dateLabel": "12月11日（北京时间） · 补充·维护更新",
+      "eventDate": "2026-12-11",
+      "sourcePublishedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "trtllm14rc6-rtxpro",
+      "title": "TensorRT-LLM 新增单张 RTX PRO 6000 的 Qwen 部署目标",
+      "titleId": "trtllm14rc6-rtxpro-title",
+      "paragraphs": [
+        {
+          "text": "1.4.0 RC6 为 Qwen3.8-27B NVFP4 增加单张 RTX PRO 6000 Blackwell 的 Modeling V2 目标。",
+          "variant": ""
+        },
+        {
+          "text": "候选版的工作站卡目标不是消费卡实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-09",
+      "dateLabel": "12月9日（北京时间） · 补充·候选版",
+      "eventDate": "2026-12-09",
+      "sourcePublishedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "zed132-diff-switch",
+      "title": "Zed 可在单文件 diff 内切换暂存状态",
+      "titleId": "zed132-diff-switch-title",
+      "paragraphs": [
+        {
+          "text": "1.32.0 在单文件 diff 中切换暂存和未暂存改动时不需开启新标签，同版改善 MSIX 环境下的 PowerShell 终端检测。",
+          "variant": ""
+        },
+        {
+          "text": "频繁核对部分暂存改动时，可以在同一视图来回检查。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-10",
+      "dateLabel": "12月10日（北京时间） · 补充·正式版",
+      "eventDate": "2026-12-10",
+      "sourcePublishedAt": "2026-12-10",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
