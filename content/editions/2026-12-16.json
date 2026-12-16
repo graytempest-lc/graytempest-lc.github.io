@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-16",
+  "editionDate": "2026-12-16",
+  "status": "published",
+  "title": "计算机热点日报｜ComfyUI 扩大 Spark 显卡支持，Avalonia 修复文本框撤销",
+  "description": "ComfyUI Spark 显卡支持扩大、Avalonia 文本框撤销修复、Strata 的 Arc 主引擎新增图像输入等 15 条计算机热点。",
+  "editionLabel": "2026年12月16日 · 星期三",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条，均为本次检索窗口内的新进展。已对照近 7 期去重。",
+    "刊载日按东八区。可核准时间的 GitHub 发行记录换算为北京时间，只给出日期的来源沿用原文标注。"
+  ],
+  "overview": [
+    {
+      "id": "comfy049-spark-turing",
+      "title": "ComfyUI 扩大 Spark 稀疏注意力的显卡支持",
+      "category": "视觉工具"
+    },
+    {
+      "id": "avalonia1222-textbox",
+      "title": "Avalonia 12.2.2 修复文本框的撤销历史",
+      "category": "开发工具"
+    },
+    {
+      "id": "strata0232-qwen4",
+      "title": "Strata 统一 Qwen4 主引擎，Arc 路径可读图",
+      "category": "本地 AI"
+    },
+    {
+      "id": "codex0178-agents",
+      "title": "Codex CLI 在 Windows 试验从 Agents 打开云会话",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "comfy049-spark-turing",
+      "title": "ComfyUI 扩大 Spark 稀疏注意力的显卡支持",
+      "titleId": "comfy049-spark-turing-title",
+      "paragraphs": [
+        {
+          "text": "ComfyUI 0.49.0 在 Model Sparse Attention 节点把 Spark 路径扩展到 RTX 20 和 GTX 16 系列，并新增无缝平铺节点。",
+          "variant": ""
+        },
+        {
+          "text": "Spark 用一定的画质取舍换速度。先用同一工作流比较画质和耗时，不是所有工作流都会自动提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 正式版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "avalonia1222-textbox",
+      "title": "Avalonia 12.2.2 修复文本框的撤销历史",
+      "titleId": "avalonia1222-textbox-title",
+      "paragraphs": [
+        {
+          "text": "TextBox 在带延迟的双向绑定回写时不再清空撤销历史；Windows 的 DXGI 渲染节拍也改为跟随窗口所在屏幕。",
+          "variant": ""
+        },
+        {
+          "text": "Windows 最低构建号提高到 18362 仅适用于 WinUIComposition 后端；默认配置在更旧构建上回退到 DirectComposition。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 维护更新",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.2",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/AvaloniaUI/Avalonia/pull/23068",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata0232-qwen4",
+      "title": "Strata 统一 Qwen4 主引擎，Arc 路径可读图",
+      "titleId": "strata0232-qwen4-title",
+      "paragraphs": [
+        {
+          "text": "Strata 0.2.32 新增 Qwen4-35B-A3B 四档 K 量化；Arc、NVIDIA 和 Mac 的 Qwen4 统一到主引擎，Arc 主引擎新增图像输入支持。",
+          "variant": ""
+        },
+        {
+          "text": "AMD 仍保留 q4-lite，Intel Loop 暂不可用。此次更新不是 Windows 10 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.32",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex0178-agents",
+      "title": "Codex CLI 在 Windows 试验从 Agents 打开云会话",
+      "titleId": "codex0178-agents-title",
+      "paragraphs": [
+        {
+          "text": "Codex CLI 0.178.0 可在 Windows 用实验性 `/agents` 打开云会话；受支持的会话还可用 `/persistent` 切换模式，或用 Tab 引导当前回合。",
+          "variant": ""
+        },
+        {
+          "text": "这些功能存在会话和配置限制；前期报道的非交互云命令与本次入口并不相同。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth01935-deepseek",
+      "title": "Unsloth Beta 接入 DeepSeek-V4.1-Flash-1214 本地推理",
+      "titleId": "unsloth01935-deepseek-title",
+      "paragraphs": [
+        {
+          "text": "Unsloth 0.1.935-beta 新增该模型的本地推理支持，MoE 专家与 Engram 可自动卸载；DeepSeek 的模型公告标为 12 月 14 日。",
+          "variant": ""
+        },
+        {
+          "text": "能卸载不等于权重可全部放进消费卡显存；仍要按量化版本和上下文核算内存。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · Beta",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta",
+          "icon": false
+        },
+        {
+          "label": "模型公告",
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-b13355-cpu-attention",
+      "title": "llama.cpp 扩展 CPU 分块注意力的量化缓存支持",
+      "titleId": "llama-b13355-cpu-attention-title",
+      "paragraphs": [
+        {
+          "text": "b13355 让 CPU 分块 Flash Attention 的预填充支持量化及不同类型的 K/V；这些组合此前会回退。",
+          "variant": ""
+        },
+        {
+          "text": "作者在 Xeon 上测 Qwen3-8B Q4_K_M、4K 上下文（pp512@d4096）、Q8_0 KV，预填充由 10.3 增至 30.8 token/s。这不是解码速度，也不能外推到其他机器。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 预发行",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13355",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33664",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "immich4rc2-resumable",
+      "title": "Immich 4.0.0-rc.2 加入可恢复上传",
+      "titleId": "immich4rc2-resumable-title",
+      "paragraphs": [
+        {
+          "text": "Immich 4.0.0-rc.2 在服务端加入可恢复上传；搜索 API 移除 `albums` 和 `facets` 字段。",
+          "variant": ""
+        },
+        {
+          "text": "依赖这些返回字段的客户端应先在测试环境检查；候选版升级前备份数据库和图库。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 候选版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vscode1151-cloud-desktop",
+      "title": "VS Code 的云端 Copilot 会话可检查云桌面",
+      "titleId": "vscode1151-cloud-desktop-title",
+      "paragraphs": [
+        {
+          "text": "VS Code 1.151 支持在云端 Copilot 会话检查云环境里的桌面和浏览器，并转发预览端口；它不访问本机文件或应用。",
+          "variant": ""
+        },
+        {
+          "text": "Apple Silicon 上 macOS 26 及以上的免 Docker Dev Containers 仍是实验功能，与云桌面无关。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日 · 正式版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://code.visualstudio.com/updates/v1_151",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code0303-compact",
+      "title": "Qwen Code 可在重复工具调用被拒时压缩后重试",
+      "titleId": "qwen-code0303-compact-title",
+      "paragraphs": [
+        {
+          "text": "Qwen Code 0.30.3 在模型提供方拒绝重复工具调用时，即使没达到 token 阈值，也可压缩会话一次后重试。",
+          "variant": ""
+        },
+        {
+          "text": "会话中的 PR 卡片也可更新分支；重试不意味着提供方一定接受下一次请求。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude21348-mcp-reconnect",
+      "title": "Claude Code 修复掉线后 HTTP MCP 工具丢失",
+      "titleId": "claude21348-mcp-reconnect-title",
+      "paragraphs": [
+        {
+          "text": "Claude Code 2.1.348 修复短暂掉线导致 HTTP MCP 工具丢失，以及重开会话时误重启已停止的后台任务。",
+          "variant": ""
+        },
+        {
+          "text": "`claude -p` 在初始化配置损坏时不会默认从备份恢复；如需该行为必须显式开启。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11135-spend-queue",
+      "title": "LiteLLM 将 Python 请求的默认费用记录改回队列",
+      "titleId": "litellm11135-spend-queue-title",
+      "paragraphs": [
+        {
+          "text": "LiteLLM 1.113.5 的 Python 请求默认改回费用队列。希望所有请求继续走费用账本的部署应显式设 `use_spend_logs_ledger: true`。",
+          "variant": ""
+        },
+        {
+          "text": "同版也修复了部分虚拟密钥 401 和 PgBouncer 事务池的启动问题。升级时可对照实际费用记录路径。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 维护更新",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw20261212-tool-results",
+      "title": "OpenClaw 正式版在压缩重试时保留已完成的工具结果",
+      "titleId": "openclaw20261212-tool-results-title",
+      "paragraphs": [
+        {
+          "text": "OpenClaw 2026.12.12 正式版在压缩重试与并发写入时保留已完成的工具结果，繁忙的 ACP 会话重连后也可恢复结果。",
+          "variant": ""
+        },
+        {
+          "text": "这里是正式版的会话恢复修复，不是此前 Beta 2 的运行时切换权限改动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 正式版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12",
+          "icon": false
+        },
+        {
+          "label": "完整变更日志",
+          "url": "https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.12/CHANGELOG/2026.12.12.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot127-sourcelink",
+      "title": "Copilot CLI 修复沙箱内的 .NET SourceLink 构建",
+      "titleId": "copilot127-sourcelink-title",
+      "paragraphs": [
+        {
+          "text": "Copilot CLI 1.0.127 让沙箱内的 .NET SourceLink 构建不再依赖全局 Git 配置权限。",
+          "variant": ""
+        },
+        {
+          "text": "同版修复托管工具搜索加载 MCP 后上下文用量估算偏高；这是计量修正，不是模型上下文变大。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 正式版",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.127",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "tailscale11066-ipv4",
+      "title": "Tailscale 修复纯 IPv4 网络的连接组件报错",
+      "titleId": "tailscale11066-ipv4-title",
+      "paragraphs": [
+        {
+          "text": "Tailscale 1.106.6 修复仅有 IPv4 时 MagicSock 报错。官网变更日志此节标 12 月 14 日，GitHub 发行记录为 12 月 15 日。",
+          "variant": ""
+        },
+        {
+          "text": "遇到同类问题可在原来的网络环境复测；不要与上一版的 Windows 退出崩溃修复混为一条。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 维护更新",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/tailscale/tailscale/releases/tag/v1.106.6",
+          "icon": false
+        },
+        {
+          "label": "官方变更日志",
+          "url": "https://tailscale.com/changelog#dec-14-2026",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy1623-named-output",
+      "title": "ComfyUI 前端可连接命名输出并隐藏连线",
+      "titleId": "comfy1623-named-output-title",
+      "paragraphs": [
+        {
+          "text": "ComfyUI 前端 1.62.3 的插槽菜单可把输入接到命名输出并隐藏连线，减少复杂工作流中横穿画布的线条，节点依赖仍然存在。",
+          "variant": ""
+        },
+        {
+          "text": "同版把并发删除媒体资源的请求限制为 4；这些属于前端操作，不是推理提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.62.3",
+          "icon": false
+        },
+        {
+          "label": "上游改动",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/pull/24844",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
