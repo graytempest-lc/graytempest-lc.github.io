@@ -1,0 +1,437 @@
+{
+  "id": "2026-12-17",
+  "editionDate": "2026-12-17",
+  "status": "published",
+  "title": "计算机热点日报｜Immich 发布安全更新，llama.cpp 复用推理缓冲区",
+  "description": "Immich 修复上传安全问题、llama.cpp 复用 MoE 推理缓冲区、Kubernetes 1.38 发布等 15 条计算机热点。",
+  "editionLabel": "2026年12月17日 · 星期四",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期 15 条均为 12 月 16 日（UTC）发布的新进展，已对照近 7 期去重。",
+    "刊载日按东八区；可核准时间的 GitHub 发行记录换算为北京时间。"
+  ],
+  "overview": [
+    {
+      "id": "immich343-exiftool",
+      "title": "Immich 修复上传处理中的严重安全问题",
+      "category": "安全"
+    },
+    {
+      "id": "llama120-moe-buffers",
+      "title": "llama.cpp 1.2.0 复用 MoE 推理缓冲区",
+      "category": "本地 AI"
+    },
+    {
+      "id": "kubernetes138-websocket",
+      "title": "Kubernetes 1.38 将命令行流式连接的 WebSocket 转为正式功能",
+      "category": "基础设施"
+    },
+    {
+      "id": "pnpm1230-save-tool",
+      "title": "pnpm 12.30 可单独声明项目开发工具",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "immich343-exiftool",
+      "title": "Immich 修复上传处理中的严重安全问题",
+      "titleId": "immich343-exiftool-title",
+      "paragraphs": [
+        {
+          "text": "Immich 3.4.3 修复了上传处理环节涉及 ExifTool 的远程代码执行问题，维护方建议尽快升级。",
+          "variant": ""
+        },
+        {
+          "text": "4.0.0-rc.3 也已修复；稳定版用户留在 3.4.3 即可，无需为了补丁切到候选版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 安全更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/immich-app/immich/releases/tag/v3.4.3",
+          "icon": false
+        },
+        {
+          "label": "候选版发行说明",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0-rc.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama120-moe-buffers",
+      "title": "llama.cpp 1.2.0 复用 MoE 推理缓冲区",
+      "titleId": "llama120-moe-buffers-title",
+      "paragraphs": [
+        {
+          "text": "MoE 专家缓存可在解码阶段复用预填充的临时空间，草稿上下文也可与主模型共享计算缓冲。",
+          "variant": ""
+        },
+        {
+          "text": "同版支持 Cohere Transcribe 2.0；缓冲区复用不代表所有模型都提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "kubernetes138-websocket",
+      "title": "Kubernetes 1.38 将命令行流式连接的 WebSocket 转为正式功能",
+      "titleId": "kubernetes138-websocket-title",
+      "paragraphs": [
+        {
+          "text": "`exec`、`attach`、`cp` 和 `port-forward` 的 WebSocket 传输转为正式功能，旧的禁用环境变量已移除；kubectl 改用 OpenAPI v3，不再下载 v2。",
+          "variant": ""
+        },
+        {
+          "text": "升级前检查代理和脚本的兼容性。GitHub 发行时间换算为北京时间 12 月 17 日，官方博客标 12 月 16 日。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方公告",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+          "icon": false
+        },
+        {
+          "label": "发行说明",
+          "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm1230-save-tool",
+      "title": "pnpm 12.30 可单独声明项目开发工具",
+      "titleId": "pnpm1230-save-tool-title",
+      "paragraphs": [
+        {
+          "text": "`pnpm add --save-tool` 可记录开发工具。默认隔离链接方式只把命令放进 `.bin`，不会让项目直接导入工具包；hoisted 布局行为不同。",
+          "variant": ""
+        },
+        {
+          "text": "项目自身或本地依赖声明的可选依赖若无法解析，现在会报错；软件包注册表中的包仍可跳过这类可选依赖。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.30.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata0233-amd-qwen4",
+      "title": "Strata 扩大 AMD 主引擎的 Qwen4 支持",
+      "titleId": "strata0233-amd-qwen4-title",
+      "paragraphs": [
+        {
+          "text": "Strata 0.2.33 让受支持的 RX 6000、7900、9000、Radeon AI PRO R9700 和 Strix Halo 使用主引擎运行单并发的 Qwen4 `.strata` 档。",
+          "variant": ""
+        },
+        {
+          "text": "其他 AMD 设备或并发超过 1 仍走 q4-lite。DFlash2 菜单能解释为何不可用，但不等于已在所有设备上启用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.33",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uv01317-ca-store",
+      "title": "uv 0.13.17 可选择 TLS 信任根来源",
+      "titleId": "uv01317-ca-store-title",
+      "paragraphs": [
+        {
+          "text": "`--tls-ca-store` 可选内置证书、系统信任根或两者；PEP 832 的 `.venv` 重定向也不再需要预览开关。",
+          "variant": ""
+        },
+        {
+          "text": "依赖系统证书的环境可按需选择。GitHub 发行时间换算为 12 月 17 日，版本说明日期为 12 月 16 日。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "gh21080-security",
+      "title": "GitHub CLI 修复 Codespaces 文件复制和扩展更新问题",
+      "titleId": "gh21080-security-title",
+      "paragraphs": [
+        {
+          "text": "GitHub CLI 2.108.0 修复 Codespaces 文件复制的路径处理和脚本扩展更新隔离问题。",
+          "variant": ""
+        },
+        {
+          "text": "维护方建议升级。使用相关功能的终端、开发容器与 CI 应核对实际安装版本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 安全更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/cli/cli/releases/tag/v2.108.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude21349-mcp-events",
+      "title": "Claude Code 试验订阅 MCP 服务器事件",
+      "titleId": "claude21349-mcp-events-title",
+      "paragraphs": [
+        {
+          "text": "Claude Code 2.1.349 的 MCP 服务器事件订阅为自愿开启的 Beta，适用于 Pro、Max 和 Ultra；工具调用需要授权时会提示登录。",
+          "variant": ""
+        },
+        {
+          "text": "不是所有账号默认开启；与上一版的掉线恢复属于不同改动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版含 Beta",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes1006-relay-push",
+      "title": "Hermes Agent 修复中继模式下配对后不推送",
+      "titleId": "hermes1006-relay-push-title",
+      "paragraphs": [
+        {
+          "text": "Hermes Agent 1.0.6 修复 Hermes Cloud Team Gateway 使用 relay 模式时，手机虽配对成功却收不到推送的问题。",
+          "variant": ""
+        },
+        {
+          "text": "遇到该症状可在更新网关后重新配对验证；不等于 Windows 安装或其他连接模式已验收。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 维护更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "avalonia11324-text-wrap",
+      "title": "Avalonia 11.3.24 修正跨格式文本段的换行",
+      "titleId": "avalonia11324-text-wrap-title",
+      "paragraphs": [
+        {
+          "text": "Avalonia 11.3 维护版修复跨文本运行段时未正确识别换行机会的问题。",
+          "variant": ""
+        },
+        {
+          "text": "可用混合字形或样式的长文本复测换行；这是 11.3 分支，不是 12.2.2 的文本框撤销修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 维护更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/AvaloniaUI/Avalonia/releases/tag/11.3.24",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron4580-linux-crash",
+      "title": "Electron 45.8.0 修复 Linux 子进程崩溃报告缺失",
+      "titleId": "electron4580-linux-crash-title",
+      "paragraphs": [
+        {
+          "text": "修复 Linux 上经 `child_process.fork()` 创建的子进程崩溃时无法取得报告的问题，同时回移若干上游修复。",
+          "variant": ""
+        },
+        {
+          "text": "这项修复影响 Linux 上的崩溃报告，不是 Windows 崩溃修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 维护更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/electron/electron/releases/tag/v45.8.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "zed133-npm-permissions",
+      "title": "Zed 1.33 为自动 npm 操作增加实验权限规则",
+      "titleId": "zed133-npm-permissions-title",
+      "paragraphs": [
+        {
+          "text": "实验权限规则可控制自动下载 npm 包或执行 npm 命令；终端输出或选区也可在编辑器标签中打开。",
+          "variant": ""
+        },
+        {
+          "text": "需要限制自动 npm 操作的项目可先试验规则；不要把编辑器权限规则当成操作系统隔离。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版含实验功能",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "runner23391-windows-service",
+      "title": "GitHub Actions Runner 修复 Windows 服务安装",
+      "titleId": "runner23391-windows-service-title",
+      "paragraphs": [
+        {
+          "text": "Windows 自托管 Runner 2.339.1 运行 `config.cmd --runasservice` 时，不再因部分库缺少 net8.0 构建而抛出 `PlatformNotSupportedException`。",
+          "variant": ""
+        },
+        {
+          "text": "受影响的自托管节点可更新后验证服务注册与启动，不涉及 GitHub 托管 Runner。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 维护更新",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/actions/runner/releases/tag/v2.339.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler4175-observability",
+      "title": "Wrangler 默认给自动配置的新 Worker 开启观测",
+      "titleId": "wrangler4175-observability-title",
+      "paragraphs": [
+        {
+          "text": "Wrangler 4.175.0 在自动配置新 Worker 的可观测性时，默认开启日志、采样追踪和 Issues。",
+          "variant": ""
+        },
+        {
+          "text": "纯静态资源站点与已有 Worker 保留原配置。新项目可在部署前核对日志和采样设置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.175.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11140-stream-ttft",
+      "title": "LiteLLM 可在等不到首个流式输出时切换路由",
+      "titleId": "litellm11140-stream-ttft-title",
+      "paragraphs": [
+        {
+          "text": "LiteLLM 1.114.0 的 `stream_ttft_timeout` 可限制等到首个流式输出的时间，超时可触发备用路由。",
+          "variant": ""
+        },
+        {
+          "text": "另修复 Langfuse OTel v2 根记录未正确遮盖提示词和回复的问题；这是首段响应超时，不是整个流的总时限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 正式版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "发行说明",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
