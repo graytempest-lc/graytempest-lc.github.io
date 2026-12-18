@@ -1,0 +1,427 @@
+{
+  "id": "2026-12-18",
+  "editionDate": "2026-12-18",
+  "status": "published",
+  "title": "计算机热点日报｜Ollama 试跑 MolmoWeb2，systemd 263 调整隔离默认值",
+  "description": "Ollama 本地网页代理候选版、llama.cpp MoE 缓存自动配置、systemd 263 等 15 条计算机热点。",
+  "editionLabel": "2026年12月18日 · 星期五",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期 14 条来自过去 24 小时，另附 1 条近 7 天未报道的补充；已对照近 7 期去重。",
+    "刊载日及条目所示日期均按北京时间。"
+  ],
+  "overview": [
+    {
+      "id": "ollama-molmoweb2",
+      "title": "Ollama 候选版加入本地 MolmoWeb2",
+      "category": "本地 AI"
+    },
+    {
+      "id": "llama-moe-fit",
+      "title": "llama.cpp 可自动挑选 MoE 缓存参数",
+      "category": "本地 AI"
+    },
+    {
+      "id": "systemd263",
+      "title": "systemd 263 调整 vsock 隔离与只读挂载",
+      "category": "基础设施"
+    },
+    {
+      "id": "uv014-wheel-cache",
+      "title": "uv 0.14 改用按内容寻址的 wheel 缓存",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "ollama-molmoweb2",
+      "title": "Ollama 候选版加入本地 MolmoWeb2",
+      "titleId": "ollama-molmoweb2-title",
+      "paragraphs": [
+        {
+          "text": "0.40.24-rc0 支持 Ai2 的 2B、4B、9B 和 27B 网页代理模型，通过截图理解网页。",
+          "variant": ""
+        },
+        {
+          "text": "推理可在本地运行，但浏览器交互需 Ai2 的 Chrome 扩展；不是稳定版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 候选版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-moe-fit",
+      "title": "llama.cpp 可自动挑选 MoE 缓存参数",
+      "titleId": "llama-moe-fit-title",
+      "paragraphs": [
+        {
+          "text": "b13435 新增 --moe-cache-fit，依据可用显存、主存和 CPU 等条件选取未明确配置的缓存及批处理参数。",
+          "variant": ""
+        },
+        {
+          "text": "混合使用显存与主存时，可以先检查日志给出的可复现参数，再实测延迟和吞吐。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 构建更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "systemd263",
+      "title": "systemd 263 调整 vsock 隔离与只读挂载",
+      "titleId": "systemd263-title",
+      "paragraphs": [
+        {
+          "text": "在 Linux 7.0 及以后版本，AF_VSOCK 默认按网络命名空间隔离；ProtectSystem=strict 也修正了部分单元中 /run 未按预期只读的问题。",
+          "variant": ""
+        },
+        {
+          "text": "跨命名空间使用 vsock 或依赖写入 /run 的服务，升级前应复核配置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 稳定版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/systemd/systemd/releases/tag/v263",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "uv014-wheel-cache",
+      "title": "uv 0.14 改用按内容寻址的 wheel 缓存",
+      "titleId": "uv014-wheel-cache-title",
+      "paragraphs": [
+        {
+          "text": "新进入缓存的 wheel 按内容寻址，现有缓存仍可复用；含歧义重复路径的包现在会被拒绝。",
+          "variant": ""
+        },
+        {
+          "text": "大小写不敏感文件系统还会检查大小写冲突，自建 wheel 遇到安装拒绝时应检查包内文件名。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 稳定版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openwebui141",
+      "title": "Open WebUI 新增可保存的交互页面",
+      "titleId": "openwebui141-title",
+      "paragraphs": [
+        {
+          "text": "0.14.1 可保存 HTML 预览为资料库里的可复用内容，并支持共享画布与版本恢复。兼容模型还可直接接收音频或视频。",
+          "variant": ""
+        },
+        {
+          "text": "直接读取媒体取决于所选模型能力；多人共享内容时也会共享已保存的数据。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 版本更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llamaswap284",
+      "title": "llama-swap 默认不再向上游转发客户端凭据",
+      "titleId": "llamaswap284-title",
+      "paragraphs": [
+        {
+          "text": "v284 默认移除发往对等服务的客户端 Authorization 和 x-api-key，同时在模型列表中提供推理强度元数据。",
+          "variant": ""
+        },
+        {
+          "text": "依赖凭据透传的部署需复核每个上游的配置，避免把客户端令牌交给不需要它的服务。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 版本更新",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/mostlygeek/llama-swap/releases/tag/v284",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex179",
+      "title": "Codex CLI 增加会话专注模式并收紧权限重试",
+      "titleId": "codex179-title",
+      "paragraphs": [
+        {
+          "text": "0.179.0 可同时隐藏两侧栏而不丢失草稿；沙箱命令如需改为无沙箱重试，必须单独审批。",
+          "variant": ""
+        },
+        {
+          "text": "也修复了符号链接路径下的只读限制和云线程重连产生的重复或残缺回复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude352",
+      "title": "Claude Code 可一次审查堆叠分支",
+      "titleId": "claude352-title",
+      "paragraphs": [
+        {
+          "text": "2.1.352 的堆叠分支审查按分支归类审查结果，并新增按单个 MCP 工具参数匹配的拒绝或询问规则。",
+          "variant": ""
+        },
+        {
+          "text": "多级 PR 可以一起检查，也可以把敏感操作的规则缩小到特定参数。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler4176",
+      "title": "Wrangler 按辖区推送容器镜像",
+      "titleId": "wrangler4176-title",
+      "paragraphs": [
+        {
+          "text": "4.176.0 在默认调度策略下，将 Dockerfile 构建且设置辖区的容器镜像推送到对应的 EU、FedRAMP Moderate 或 US 托管仓库。",
+          "variant": ""
+        },
+        {
+          "text": "已有受影响项目下次部署会更换镜像引用，即使镜像内容没改也会滚动更新；未设辖区和预构建镜像不受影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ruff0178",
+      "title": "Ruff 更新 224 条规则的分类",
+      "titleId": "ruff0178-title",
+      "paragraphs": [
+        {
+          "text": "0.17.8 在预览模式中为 224 条规则补充分类，并默认启用其中一部分。",
+          "variant": ""
+        },
+        {
+          "text": "CI 已开启预览时，升级前先查看新增诊断，避免把规则变化误当成代码回归。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/astral-sh/ruff/releases/tag/0.17.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm12301",
+      "title": "pnpm 恢复 SHA-256 Git 依赖安装",
+      "titleId": "pnpm12301-title",
+      "paragraphs": [
+        {
+          "text": "12.30.1 修复 SHA-256 Git 依赖安装，并把 v13 锁文件的新运行时条目写为 tool:，读取时仍兼容两种写法。",
+          "variant": ""
+        },
+        {
+          "text": "跨版本共用锁文件的团队应检查自动生成的锁文件差异。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 维护版",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.30.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mcpts260",
+      "title": "MCP TypeScript SDK 试验事件订阅和任务轮询",
+      "titleId": "mcpts260-title",
+      "paragraphs": [
+        {
+          "text": "2.6.0 为事件订阅加入轮询、推送及 webhook 方式，并提供任务轮询和服务端 Skills 扩展。",
+          "variant": ""
+        },
+        {
+          "text": "开发者可试验异步任务和事件通知；这些不是稳定接口，客户端和服务端需确认兼容。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 实验功能",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "crush110",
+      "title": "Crush 默认遮盖工具输出中的可识别凭据",
+      "titleId": "crush110-title",
+      "paragraphs": [
+        {
+          "text": "1.1.0 默认在工具输出进入模型前遮盖可识别的凭据；编辑时可通过验证过的占位符保留原值。",
+          "variant": ""
+        },
+        {
+          "text": "对常见凭据模式多了一层保护，但不能保证识别未知格式或替代权限隔离。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.1.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "orca254-x2d",
+      "title": "OrcaSlicer 2.5.4 调整 X2D 专用支撑耗材分组",
+      "titleId": "orca254-x2d-title",
+      "paragraphs": [
+        {
+          "text": "只用于支撑或接触面的耗材现在会优先分到 X2D 的 Bowden 喷嘴，并修复了 Windows 上经打印机代理发送任务时的界面卡死。",
+          "variant": ""
+        },
+        {
+          "text": "不代表所有双喷嘴分组都已修复；换材后切换到下一个物件的抬升修复也不等于普通横移防刮。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-15",
+      "dateLabel": "12月15日（北京时间） · 近 7 天补充",
+      "eventDate": "2026-12-15",
+      "sourcePublishedAt": "2026-12-15",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwencode0306",
+      "title": "Qwen Code 独立展示子会话任务状态",
+      "titleId": "qwencode0306-title",
+      "paragraphs": [
+        {
+          "text": "0.30.6 将子会话活动按工作区和父会话分组，可以在确认后批量追问或停止，还增加按小时显示 token 和请求量。",
+          "variant": ""
+        },
+        {
+          "text": "同时跑多个子任务时，能先查看哪个仍在运行，再选择要干预的会话。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 版本更新",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
