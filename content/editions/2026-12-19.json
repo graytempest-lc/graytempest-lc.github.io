@@ -1,0 +1,437 @@
+{
+  "id": "2026-12-19",
+  "editionDate": "2026-12-19",
+  "status": "published",
+  "title": "计算机热点日报｜Bun 1.5 加入 AOT 编译，Immich 4.0 正式发布",
+  "description": "精选 15 条：Bun 提前编译、Strata AMD 推理引擎、Immich 迁移、PyTorch Metal 等。",
+  "editionLabel": "2026年12月19日 · 星期六",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期 13 条来自过去 24 小时，另附 2 条近 7 天未报道的补充；已对照近 7 期去重。",
+    "刊载日与条目所示日期按北京时间。"
+  ],
+  "overview": [
+    {
+      "id": "bun150",
+      "title": "Bun 1.5 可把 TypeScript 和 JavaScript 提前编译为机器码",
+      "category": "开发工具"
+    },
+    {
+      "id": "strata0234",
+      "title": "Strata 统一 AMD 上 Qwen4 的推理引擎",
+      "category": "本地 AI"
+    },
+    {
+      "id": "immich40",
+      "title": "Immich 4.0 正式发布，升级前先核对数据库迁移",
+      "category": "自托管"
+    },
+    {
+      "id": "pytorch216",
+      "title": "PyTorch 2.16 扩大 Metal 原生算子覆盖",
+      "category": "本地 AI"
+    }
+  ],
+  "items": [
+    {
+      "id": "bun150",
+      "title": "Bun 1.5 可把 TypeScript 和 JavaScript 提前编译为机器码",
+      "titleId": "bun150-title",
+      "paragraphs": [
+        {
+          "text": "新增 `bun compile`，可把应用与 npm 依赖编入原生可执行文件。",
+          "variant": ""
+        },
+        {
+          "text": "升级时检查 `Bun.serve()` 和构建的生产模式默认值，以及异步测试断言是否正确等待。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://bun.com/blog/bun-v1.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata0234",
+      "title": "Strata 统一 AMD 上 Qwen4 的推理引擎",
+      "titleId": "strata0234-title",
+      "paragraphs": [
+        {
+          "text": "0.2.34 移除 q4-lite；AMD 上 Qwen4-35B-A3B 的各个 `.strata` 档位和多请求都改走主引擎。",
+          "variant": ""
+        },
+        {
+          "text": "统一引擎不等于全面提速：维护者的对照中，RX 7900 XT 有并发吞吐下降的配置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 正式版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.34",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "immich40",
+      "title": "Immich 4.0 正式发布，升级前先核对数据库迁移",
+      "titleId": "immich40-title",
+      "paragraphs": [
+        {
+          "text": "新大版本包含破坏性变更，提供迁往 PostgreSQL 19 的路径；FUTO Backups 同期开放公测。",
+          "variant": ""
+        },
+        {
+          "text": "先备份数据库和照片库并逐项核对迁移指南，PostgreSQL 19 是可选升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 正式版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.0",
+          "icon": false
+        },
+        {
+          "label": "官方迁移指南",
+          "url": "https://immich.app/blog/v4-migration",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pytorch216",
+      "title": "PyTorch 2.16 扩大 Metal 原生算子覆盖",
+      "titleId": "pytorch216-title",
+      "paragraphs": [
+        {
+          "text": "Apple Silicon 的注意力、LSTM 和 FFT 增加原生 Metal 实现；服务端也新增预编译能力。",
+          "variant": ""
+        },
+        {
+          "text": "ROCm 不再构建 7.14 或 10.0 对应的 wheel；依赖旧版 TorchScript 导出接口的项目应先核对迁移。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 近 7 天补充",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://dev-discuss.pytorch.org/t/pytorch-2-16-0-general-availability/3689",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mlx033",
+      "title": "MLX 0.33 支持 JIT 自动激活重算",
+      "titleId": "mlx033-title",
+      "paragraphs": [
+        {
+          "text": "JIT 新增可选自动重算，以计算换训练中间结果占用的内存。",
+          "variant": ""
+        },
+        {
+          "text": "不再提供面向 macOS 14、Ubuntu 22.04 和 Python 3.10 的预编译包；升级前核对环境。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 正式版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth01937",
+      "title": "Unsloth Beta 在训练界面加入 GRPO 和 LoRA+ 设置",
+      "titleId": "unsloth01937-title",
+      "paragraphs": [
+        {
+          "text": "0.1.937 Beta 支持用自备提示在 Train 页面配置文本模型 GRPO，高级设置增加 LoRA+ 与 PiSSA。",
+          "variant": ""
+        },
+        {
+          "text": "这是训练入口更新，不代表同一模型或设置能装进任意显存。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · Beta",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.937-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openwebui0143",
+      "title": "Open WebUI 减少大画布操作阻塞",
+      "titleId": "openwebui0143-title",
+      "paragraphs": [
+        {
+          "text": "0.14.3 改善批量增删画布元素时的并行处理，并对单次工具操作设置处理时间和元素数量上限。",
+          "variant": ""
+        },
+        {
+          "text": "大量元素可分批调整，避免一口气提交超出上限的操作。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 维护版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "windows-pqc-transition",
+      "title": "微软公布 Windows 后量子迁移指引",
+      "titleId": "windows-pqc-transition-title",
+      "paragraphs": [
+        {
+          "text": "微软梳理 Windows 11 24H2 及以后版本、Windows Server 2025 上已有的后量子算法和 TLS 1.3 支持。",
+          "variant": ""
+        },
+        {
+          "text": "企业可先测试混合密钥交换及现有服务兼容性；这是迁移指引，不是全系统默认切换。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 官方指引",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://blogs.windows.com/windowsexperience/2026/12/18/moving-to-post-quantum-cryptography-with-windows/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli129",
+      "title": "Copilot CLI 支持保存仓库级目录访问授权",
+      "titleId": "copilot-cli129-title",
+      "paragraphs": [
+        {
+          "text": "1.0.129 的已授目录访问可按仓库保存和撤销；可信工作区可读取项目的 `.copilot` 技能和 MCP 配置。",
+          "variant": ""
+        },
+        {
+          "text": "升级后可以检查哪些额外目录仍被授权，不必每次重复授予。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude353",
+      "title": "Claude Code 正式支持从 MCP 服务器加载 Skills",
+      "titleId": "claude353-title",
+      "paragraphs": [
+        {
+          "text": "2.1.353 将 MCP 提供的 Skills 转为正式功能，为非交互 JSON 输出加入 `earlier_results`。",
+          "variant": ""
+        },
+        {
+          "text": "自动化调用可读取后台工作开启新轮次之前的结果；不要把客户端支持当成所有服务端默认启用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mcp-python240",
+      "title": "MCP Python SDK 2.4 加入 OAuth 客户端与中间件",
+      "titleId": "mcp-python240-title",
+      "paragraphs": [
+        {
+          "text": "SDK 可负责获取、保存和刷新客户端令牌，并新增客户端中间件。",
+          "variant": ""
+        },
+        {
+          "text": "新增 Python 3.15 支持，停止支持 3.10；升级前核对运行时和本地认证实现。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11141",
+      "title": "LiteLLM 收紧 MCP 服务的出站 URL 校验",
+      "titleId": "litellm11141-title",
+      "paragraphs": [
+        {
+          "text": "1.114.1 对 MCP OAuth 和 OpenAPI 工具调用加强出站校验。",
+          "variant": ""
+        },
+        {
+          "text": "使用内网身份服务的部署应复核允许列表，配置最终的 OAuth 令牌或注册地址。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 维护版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw1218b1",
+      "title": "OpenClaw Beta 修复一次性提醒重启后丢失",
+      "titleId": "openclaw1218b1-title",
+      "paragraphs": [
+        {
+          "text": "在重试投递期间重启，一次性提醒仍可保留；服务商限流时等待限流窗口重置。",
+          "variant": ""
+        },
+        {
+          "text": "面向依赖定时通知的部署；目前仍是候选测试渠道，不能当成已经普及的稳定修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · Beta",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron4582",
+      "title": "Electron 45.8.2 更新内置 Chromium",
+      "titleId": "electron4582-title",
+      "paragraphs": [
+        {
+          "text": "Electron 45.8.2 捆绑 Chromium 156.0.8078.159。",
+          "variant": ""
+        },
+        {
+          "text": "桌面应用要验证实际随包发行的 Electron 版本，更新系统 Chrome 不会替换应用内置运行时。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-18",
+      "dateLabel": "12月18日（北京时间） · 维护版",
+      "eventDate": "2026-12-18",
+      "sourcePublishedAt": "2026-12-18",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/electron/electron/releases/tag/v45.8.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "php-dec-security",
+      "title": "PHP 五条受支持分支同时发布安全补丁",
+      "titleId": "php-dec-security-title",
+      "paragraphs": [
+        {
+          "text": "PHP 发布 8.2.37、8.3.38、8.4.29、8.5.14 和 8.6.1。",
+          "variant": ""
+        },
+        {
+          "text": "建议在当前分支更新到对应维护版，并核对实际运行的容器或服务器版本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（北京时间） · 近 7 天补充",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
