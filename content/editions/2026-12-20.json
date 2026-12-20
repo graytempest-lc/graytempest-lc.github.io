@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-20",
+  "editionDate": "2026-12-20",
+  "status": "published",
+  "title": "计算机热点日报｜Glimmer 视频抽帧修复，Windows Terminal 更新",
+  "description": "精选 15 条：本地多模态、Windows Terminal、Nushell、systemd 与 3D 分件。",
+  "editionLabel": "2026年12月20日 · 星期日",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期 13 条来自过去 24 小时，另附 2 条近 7 天未报道的补充；已对照近 7 期去重。",
+    "刊载与可核对的发布时间按北京时间；仅公开日期的条目沿用官方日期。"
+  ],
+  "overview": [
+    {
+      "id": "glimmer-llama13526",
+      "title": "llama.cpp 补齐 Glimmer 1.5 视频末帧抽样",
+      "category": "本地 AI"
+    },
+    {
+      "id": "terminal1253521",
+      "title": "Windows Terminal 修复部分默认控制台高 CPU",
+      "category": "Windows"
+    },
+    {
+      "id": "nushell0118",
+      "title": "Nushell 让单次读取的 `$in` 支持流式处理",
+      "category": "开发工具"
+    },
+    {
+      "id": "systemd2608",
+      "title": "systemd 260.8 回补容器关机与 DNS 修复",
+      "category": "基础设施"
+    }
+  ],
+  "items": [
+    {
+      "id": "glimmer-llama13526",
+      "title": "llama.cpp 补齐 Glimmer 1.5 视频末帧抽样",
+      "titleId": "glimmer-llama13526-title",
+      "paragraphs": [
+        {
+          "text": "b13526 预览构建包含此前的末帧抽样修复；也纳入一项在 Arc Pro B70／Vulkan 上验证的图像异常修复。",
+          "variant": ""
+        },
+        {
+          "text": "30B 模型需搭配 1.5 的视觉投影器。仍是抽帧，而非逐帧；不等于 Ollama 或 LM Studio 已带同一修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 预览版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+          "icon": false
+        },
+        {
+          "label": "模型卡",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+          "icon": false
+        },
+        {
+          "label": "抽帧修复",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35170",
+          "icon": false
+        },
+        {
+          "label": "Vulkan 修复",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35195",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "terminal1253521",
+      "title": "Windows Terminal 修复部分默认控制台高 CPU",
+      "titleId": "terminal1253521-title",
+      "paragraphs": [
+        {
+          "text": "1.25.3521.0 修复默认控制台宿主的部分高 CPU 问题，也修正 AltGr 输入和终端渲染相关安全问题。",
+          "variant": ""
+        },
+        {
+          "text": "使用国际键盘布局或把 Terminal 设为默认宿主，可优先检查这一维护版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/microsoft/terminal/releases/tag/v1.25.3521.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "nushell0118",
+      "title": "Nushell 让单次读取的 `$in` 支持流式处理",
+      "titleId": "nushell0118-title",
+      "paragraphs": [
+        {
+          "text": "0.118.0 在 `$in` 只用一次时可保留管道流式处理；CSV/TSV 默认字段改为字符串。",
+          "variant": ""
+        },
+        {
+          "text": "持续日志过滤不用等管道结束；对表格做数值排序或聚合的旧脚本应显式转换类型，或按需用 `--infer`。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/nushell/nushell/releases/tag/0.118.0",
+          "icon": false
+        },
+        {
+          "label": "详细说明",
+          "url": "https://github.com/nushell/nushell.github.io/blob/main/blog/2026-12-19-nushell_v0_118_0.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "systemd2608",
+      "title": "systemd 260.8 回补容器关机与 DNS 修复",
+      "titleId": "systemd2608-title",
+      "paragraphs": [
+        {
+          "text": "260.8 修正容器关机时的退出路径，并让 resolved 在无效配置或 DNS 去重场景中保留适用的回退或默认路由 DNS。",
+          "variant": ""
+        },
+        {
+          "text": "仍在 260 分支的容器镜像可检验关机和解析行为，不必把这些修复与 263 的变更混为一谈。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/systemd/systemd/compare/v260.7...v260.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise20261214",
+      "title": "mise 可借用 Git 凭据助手访问私有工具源",
+      "titleId": "mise20261214-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.14 让私有下载源按主机复用已有 Git 凭据助手，也可向 uv 传递适用的私有索引凭据。",
+          "variant": ""
+        },
+        {
+          "text": "团队可以减少在 `~/.netrc` 单独维护凭据，仍应只对可信主机配置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.14",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "starship1281",
+      "title": "Starship 1.28.1 发布提示符安全更新",
+      "titleId": "starship1281-title",
+      "paragraphs": [
+        {
+          "text": "新版本处理两项安全公告，并在 Windows 清理标准输入输出句柄的继承。",
+          "variant": ""
+        },
+        {
+          "text": "启用了 Erlang 或 Elixir 提示符模块的环境宜优先更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/starship/starship/releases/tag/v1.28.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code0308",
+      "title": "Qwen Code 增加可选的 Spring Boot 集成",
+      "titleId": "qwen-code0308-title",
+      "paragraphs": [
+        {
+          "text": "0.30.8 提供 Managed Agent Starter；只有显式启用才接管集成，使用外部管理的数据库时启动只校验结构，不执行建表。",
+          "variant": ""
+        },
+        {
+          "text": "已有 Java 服务可按自己的迁移流程管理数据库，不必让组件在启动时隐式改表。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "next166c27",
+      "title": "Next.js 金丝雀版收紧图像优化器像素上限",
+      "titleId": "next166c27-title",
+      "paragraphs": [
+        {
+          "text": "16.6.0-canary.27 把默认像素上限降为 8192×8192 对应的总像素数，AVIF 上限为其四分之一。",
+          "variant": ""
+        },
+        {
+          "text": "依赖超大原图的项目宜在预览环境检查是否需要预缩放；这一行为还不是稳定版承诺。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 金丝雀版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.27",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "syncthing221rc1",
+      "title": "Syncthing 候选版修正跨平台文件名与权限处理",
+      "titleId": "syncthing221rc1-title",
+      "paragraphs": [
+        {
+          "text": "2.2.1-rc.1 统一带点大写 I 的 NFC/NFD 文件名折叠，并修正 Windows 的 `Lchown` 行为。",
+          "variant": ""
+        },
+        {
+          "text": "混用 Windows、Linux 或含国际字符的同步目录时，先用测试目录验证再升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 候选版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/syncthing/syncthing/releases/tag/v2.2.1-rc.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm11142",
+      "title": "LiteLLM 将两项实验性成本功能改为显式开启",
+      "titleId": "litellm11142-title",
+      "paragraphs": [
+        {
+          "text": "1.114.2 默认关闭实验性开销对账和提示词缓存告警，继续使用需开启对应变量。",
+          "variant": ""
+        },
+        {
+          "text": "如监控依赖这两项，升级时核对开关；也修复了带每模型限额的新建客户请求返回 422 的回归。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw1218b2",
+      "title": "OpenClaw 测试版减少重启恢复时的重复写入",
+      "titleId": "openclaw1218b2-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.18-beta.2 修复计划任务重启恢复时重复执行已成功写入的问题，也修正 WebChat 排队卡住或重复发送。",
+          "variant": ""
+        },
+        {
+          "text": "适合有断点恢复需求的测试环境；不能据此假定所有外部动作都已具备幂等性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 测试版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ha2026123",
+      "title": "Home Assistant 12 月维护版修复设备与媒体集成",
+      "titleId": "ha2026123-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.3 修正被忽略的 Plex 服务器导致账户设置失败、Synology DSM 二步验证流程重开崩溃等回归。",
+          "variant": ""
+        },
+        {
+          "text": "有这些设备的自托管用户可定向复测，其他集成功能不应一概视为改变。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/home-assistant/core/releases/tag/2026.12.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth01939",
+      "title": "Unsloth Beta 为显存不足的 MoE LoRA 提供 BF16 路径",
+      "titleId": "unsloth01939-title",
+      "paragraphs": [
+        {
+          "text": "0.1.939-beta 的 MoE 专家 LoRA 在 FP32 适配器放不下时改用 BF16；GRPO 还改进了最终答案提取和带空消息的数据处理。",
+          "variant": ""
+        },
+        {
+          "text": "这与此前新增训练入口不同；适配器能否放下不等于整个训练能装入显存。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 测试版",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.939-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "localai530",
+      "title": "LocalAI 5.3.0 默认回收分布式节点的闲置模型副本",
+      "titleId": "localai530-title",
+      "paragraphs": [
+        {
+          "text": "分布式节点默认可在磁盘可用空间低于 10% 时回收升级后新暂存的闲置模型副本；前端保留原件，按需重传。",
+          "variant": ""
+        },
+        {
+          "text": "单机清理仍需开启；并行 MTP 有配置限制，5090 的提示词处理数据不能外推为解码提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版 · 近7日补充",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.3.0",
+          "icon": false
+        },
+        {
+          "label": "存储回收说明",
+          "url": "https://localai.io/docs/administration/storage-reclaim/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-hi3d-split",
+      "title": "ComfyUI 的 Hi3D 合作节点可为角色模型分件",
+      "titleId": "comfy-hi3d-split-title",
+      "paragraphs": [
+        {
+          "text": "0.49.2 加入 Hi3D 分件服务，角色模式可加接头，输出一个包含独立网格的 GLB。",
+          "variant": ""
+        },
+        {
+          "text": "要上传源模型并使用联网合作节点；不是切片文件，打印前仍要检查尺寸、壁厚及接头间隙。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（官方日期） · 合作节点 · 近7日补充",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://docs.comfy.org/changelog#v0-49-2",
+          "icon": false
+        },
+        {
+          "label": "分件实现",
+          "url": "https://github.com/Comfy-Org/ComfyUI/blob/v0.49.3/comfy_api_nodes/nodes_hi3d.py#L430-L500",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
