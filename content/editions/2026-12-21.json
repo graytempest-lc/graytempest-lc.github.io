@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-21",
+  "editionDate": "2026-12-21",
+  "status": "published",
+  "title": "计算机热点日报｜HandBrake 加入去色带，OpenCode 更新媒体浏览",
+  "description": "精选 15 条：视频编码、Mistral 5 Nano、桌面媒体浏览、Linux LTS 和本地 SQL。",
+  "editionLabel": "2026年12月21日 · 星期一",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期 11 条来自过去 24 小时，另附 4 条近 7 天未报道的补充；已对照近 7 期去重。",
+    "刊载与可核对的发布时间按北京时间；仅有官方日期的条目沿用该日期。"
+  ],
+  "overview": [
+    {
+      "id": "handbrake112",
+      "title": "HandBrake 1.12 加入 BM3D 降噪与去色带",
+      "category": "影音"
+    },
+    {
+      "id": "strata0236-nano",
+      "title": "Strata 0.2.36 改进 Mistral 5 Nano 的本地长上下文",
+      "category": "本地 AI"
+    },
+    {
+      "id": "opencode266-media",
+      "title": "OpenCode 桌面媒体面板可连续滚动",
+      "category": "开发工具"
+    },
+    {
+      "id": "linux61870",
+      "title": "Linux 6.18.70 LTS 回退两处网络改动",
+      "category": "操作系统"
+    }
+  ],
+  "items": [
+    {
+      "id": "handbrake112",
+      "title": "HandBrake 1.12 加入 BM3D 降噪与去色带",
+      "titleId": "handbrake112-title",
+      "paragraphs": [
+        {
+          "text": "新版加入 BM3D 与 Deband；Blackwell 新增 H.264 10-bit NVENC，AMD VCN 硬解仍为实验功能。",
+          "variant": ""
+        },
+        {
+          "text": "Windows 版需要 .NET Desktop Runtime 10。升级前先清空编码队列、备份预设；降噪不是超分。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata0236-nano",
+      "title": "Strata 0.2.36 改进 Mistral 5 Nano 的本地长上下文",
+      "titleId": "strata0236-nano-title",
+      "paragraphs": [
+        {
+          "text": "新版本重点改进 NemoChonk Nano（约 95B 总参数）的长上下文和推理；同一发布页另列 CUDA/HIP 引擎热修。",
+          "variant": ""
+        },
+        {
+          "text": "维护者的 128K 测试使用特定量化包及单会话，不能外推到所有硬件；本轮并未更新 Qwen4 等其他引擎。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.36",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode266-media",
+      "title": "OpenCode 桌面媒体面板可连续滚动",
+      "titleId": "opencode266-media-title",
+      "paragraphs": [
+        {
+          "text": "2.6.6 把媒体面板改成连续滚动，每批取 48 项，仅为视区附近的行加载缩略图，回滚复用已加载页面。",
+          "variant": ""
+        },
+        {
+          "text": "面板仍需开启实验设置和服务端功能。上游的 937 文件开发构建检查不代表总内存有上限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版 · 实验面板",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/anomalyco/opencode/pull/73639",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "linux61870",
+      "title": "Linux 6.18.70 LTS 回退两处网络改动",
+      "titleId": "linux61870-title",
+      "paragraphs": [
+        {
+          "text": "维护版撤回该分支上的两处网络改动以处理报告的回归，涉及套接字过滤器和 TUN。",
+          "variant": ""
+        },
+        {
+          "text": "在 6.18 LTS 分支遇到近期网络回归，可先检查发行版是否已经回补。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://www.kernel.org/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes1008",
+      "title": "Hermes Agent 1.0.8 可错开定时任务启动",
+      "titleId": "hermes1008-title",
+      "paragraphs": [
+        {
+          "text": "定时任务可选择错峰启动，Webhook 可为单次运行排队不同事件；项目也可在多个代理间共享。",
+          "variant": ""
+        },
+        {
+          "text": "适合多个任务挤在同一时间的部署。发布说明列出了带失败豁免的测试，不宜直接替换生产环境验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama13559-quark",
+      "title": "llama.cpp 预览版接入 Quark 小模型",
+      "titleId": "llama13559-quark-title",
+      "paragraphs": [
+        {
+          "text": "b13559 新增 165M 参数 Quark 架构支持，混合局部滑窗、短卷积和少量全局注意力。",
+          "variant": ""
+        },
+        {
+          "text": "这是架构兼容更新；部分长上下文权重可转换，不代表普通设备实际可用百万上下文。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 预览版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34041",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen0309-aot",
+      "title": "Qwen Code 修正 AOT 包的 JavaScript worker 启动",
+      "titleId": "qwen0309-aot-title",
+      "paragraphs": [
+        {
+          "text": "0.30.9 让 AOT 安装优先使用随包的解释器启动 JavaScript worker，CLI 重启仍回到编译后的程序。",
+          "variant": ""
+        },
+        {
+          "text": "缺解释器会明确报错，不再递归启动；使用独立安装包的环境可优先复测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "next-canary28-oom",
+      "title": "Next.js 金丝雀版尝试恢复静态构建 worker",
+      "titleId": "next-canary28-oom-title",
+      "paragraphs": [
+        {
+          "text": "16.6.0-canary.28 在 Linux 子进程 worker 且启用实验性自适应静态生成时，尝试重试疑似被 OOM 终止的任务。",
+          "variant": ""
+        },
+        {
+          "text": "重试有上限，不能代替构建内存配置；未开启实验选项不改变行为。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 金丝雀版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.28",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/vercel/next.js/pull/103450",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "systemd25912-timer",
+      "title": "systemd 259.12 保留待触发的一次性定时器",
+      "titleId": "systemd25912-timer-title",
+      "paragraphs": [
+        {
+          "text": "259 分支回补了重载或重启后保留待触发一次性定时器的修复。",
+          "variant": ""
+        },
+        {
+          "text": "仍在该分支且依赖一次性任务的部署，可在发布升级前后复测定时行为。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/systemd/systemd/compare/v259.11...v259.12",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "senpi1220-fallback",
+      "title": "Senpi RPC 可限定哪些失败允许换模型",
+      "titleId": "senpi1220-fallback-title",
+      "paragraphs": [
+        {
+          "text": "v2026.12.20-6 允许嵌入客户端以失败原因约束已有跨模型回退。省略保持原行为，空列表禁止换模型。",
+          "variant": ""
+        },
+        {
+          "text": "同模型重试不受影响；客户端应先检查相应能力声明。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "dateLabel": "12月20日（北京时间） · 正式版",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/code-yeongyu/senpi/releases/tag/v2026.12.20-6",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/code-yeongyu/senpi/pull/9070",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "usage770-config",
+      "title": "Usage 7.7.0 按目录距离查找多种配置文件",
+      "titleId": "usage770-config-title",
+      "paragraphs": [
+        {
+          "text": "Rust 的 usage-config 可在一次向上遍历中查找多个配置文件名，较近目录优先。",
+          "variant": ""
+        },
+        {
+          "text": "依赖多种配置名的 CLI 可避免父目录配置意外压过当前项目配置；新 API 为兼容性增补。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/jdx/usage/releases/tag/v7.7.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "typescript71",
+      "title": "TypeScript 7.1 正式支持 ES2026 目标与库声明",
+      "titleId": "typescript71-title",
+      "paragraphs": [
+        {
+          "text": "`--target` 和 `--lib` 可使用稳定的 `es2026`，包含 `Math.sumPrecise()`、`Iterator.concat()` 等声明。",
+          "variant": ""
+        },
+        {
+          "text": "类型声明不会给旧运行时补齐 API；部署前仍要核对 Node 或浏览器兼容性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-17",
+      "dateLabel": "12月17日（官方日期） · 正式版 · 近7日补充",
+      "eventDate": "2026-12-17",
+      "sourcePublishedAt": "2026-12-17",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "nanazip70",
+      "title": "NanaZip 7.0 可只读查看 GGUF 与 SafeTensors",
+      "titleId": "nanazip70-title",
+      "paragraphs": [
+        {
+          "text": "2612.1 加入 GGUF、SafeTensors 和多种文件系统镜像的只读处理，还支持提取 .NET 单文件应用的压缩内容。",
+          "variant": ""
+        },
+        {
+          "text": "适合查看文件结构，不是模型转换或推理工具。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "dateLabel": "12月19日（北京时间） · 正式版 · 近7日补充",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/M2Team/NanaZip/releases/tag/7.0.1935.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "duckdb-dux-preview",
+      "title": "DuckDB 预览桌面工具 dux，可在本地用自然语言查表",
+      "titleId": "duckdb-dux-preview-title",
+      "paragraphs": [
+        {
+          "text": "macOS 和 Windows 预览版把 DuckDB、SQL 编辑器和经 llama.cpp 运行的 Qwen 3.5 放在同一应用。",
+          "variant": ""
+        },
+        {
+          "text": "模型需要先下载，查询在本机执行；可以先用小样本核对生成 SQL 和结果。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（官方日期） · 预览版 · 近7日补充",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://duckdb.org/2026/12/16/dux-preview",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bubbletea241-notify",
+      "title": "Bubble Tea 允许终端应用发桌面通知",
+      "titleId": "bubbletea241-notify-title",
+      "paragraphs": [
+        {
+          "text": "2.4.1 提供通知接口，适合提醒构建或长任务完成；会按终端能力选择协议。",
+          "variant": ""
+        },
+        {
+          "text": "不支持的终端会静默跳过；在 tmux 中要核对透传，不应把通知当唯一完成信号。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-16",
+      "dateLabel": "12月16日（北京时间） · 正式版 · 近7日补充",
+      "eventDate": "2026-12-16",
+      "sourcePublishedAt": "2026-12-16",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/charmbracelet/bubbletea/releases/tag/v2.4.1",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
