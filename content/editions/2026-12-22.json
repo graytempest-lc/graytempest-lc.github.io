@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-22",
+  "editionDate": "2026-12-22",
+  "status": "published",
+  "title": "计算机热点日报｜Claude 5.6 发布，OpenWrt 修补管理界面",
+  "description": "精选 15 条：Claude 5.6、OpenWrt 安全更新、Qwen4 本地推理、Git 新命令与 RAW 创作工具。",
+  "editionLabel": "2026年12月22日 · 星期二",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条，已对照近 7 期去重。",
+    "已知的发布时间按北京时间标注；来源只标日期时沿用官方日期。"
+  ],
+  "overview": [
+    {
+      "id": "claude-5-6",
+      "title": "Claude Opus 与 Sonnet 升至 5.6",
+      "category": "AI 与开发"
+    },
+    {
+      "id": "openwrt-25-12-7",
+      "title": "OpenWrt 25.12.7 修补管理界面",
+      "category": "网络安全"
+    },
+    {
+      "id": "strata-0-2-37",
+      "title": "Strata 更新 Qwen4 推理引擎",
+      "category": "本地 AI"
+    },
+    {
+      "id": "git-2-98",
+      "title": "Git 2.98 加入历史提交压缩子命令",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "claude-5-6",
+      "title": "Claude Opus 与 Sonnet 升至 5.6",
+      "titleId": "claude-5-6-title",
+      "paragraphs": [
+        {
+          "text": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6。Claude Code 2.1.354 在多数套餐和提供商默认使用对应新版，两者均提供 100 万 token 上下文。",
+          "variant": ""
+        },
+        {
+          "text": "5.5 保存的推理强度和自动压缩窗口不会继承；企业需管理员先启用，部分云入口也未同步。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · Claude Code 更新",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openwrt-25-12-7",
+      "title": "OpenWrt 25.12.7 修补管理界面",
+      "titleId": "openwrt-25-12-7-title",
+      "paragraphs": [
+        {
+          "text": "稳定维护版修复 uHTTPd 管理界面的严重漏洞，并更新 dnsmasq、odhcpd 等组件。",
+          "variant": ""
+        },
+        {
+          "text": "默认防火墙阻止从 WAN 访问管理界面，但内部可达不等于没有风险。先备份配置，再选与设备匹配的升级镜像。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://openwrt.org/releases/25.12/changelog-25.12.7",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0-2-37",
+      "title": "Strata 更新 Qwen4 推理引擎",
+      "titleId": "strata-0-2-37-title",
+      "paragraphs": [
+        {
+          "text": "0.2.37 更新 Qwen4-35B-A3B 引擎，针对 CUDA、HIP、Arc SYCL 和 Metal 调整预填充、长上下文和并发。",
+          "variant": ""
+        },
+        {
+          "text": "项目报告的 2080 Ti 数据来自 Linux、11 GB 卡及 Compact-v3；Windows、其他量化和模型不能照搬，NemoChonk 等其他引擎未变。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.37",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "git-2-98",
+      "title": "Git 2.98 加入历史提交压缩子命令",
+      "titleId": "git-2-98-title",
+      "paragraphs": [
+        {
+          "text": "Git 2.98.0 为实验性的 git history 增加 squash 子命令，可把一段提交合为一个，再重放其后续提交。",
+          "variant": ""
+        },
+        {
+          "text": "压缩会改写提交历史，适合在尚未共享的分支试用；不要把它当成普通合并。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-moe-warmup",
+      "title": "llama.cpp 在启动时预热 MoE 专家缓存",
+      "titleId": "llama-moe-warmup-title",
+      "paragraphs": [
+        {
+          "text": "b13563 预览版在首个推理图之前预填已启用的 MoE 专家缓存；后续 b13584 仍包含这项变更。",
+          "variant": ""
+        },
+        {
+          "text": "专家缓存本身默认关闭。预热把部分等待移到启动，可能缩短首个长提示处理时间，不等于提高持续生成速度。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 预览版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13563",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/b13563/tools/server/README.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfy-frontend-1-63",
+      "title": "ComfyUI 前端修复旧工作流和子图载入",
+      "titleId": "comfy-frontend-1-63-title",
+      "paragraphs": [
+        {
+          "text": "前端 1.63.0 恢复已保存的旧版子图连线，兼容插入工作流时遗留的空插槽序号，并修复重新打开草稿数据库连接。",
+          "variant": ""
+        },
+        {
+          "text": "经常复用旧图的用户可以用有嵌套子图的副本做开关测试；这是前端版本，不代表 Desktop 或后端已经跟进。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.63.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "darktable-5-8",
+      "title": "darktable 5.8 加入胶片色调映射与 RAW 接口",
+      "titleId": "darktable-5-8-title",
+      "paragraphs": [
+        {
+          "text": "新版模拟胶片曝光、显影到扫描的过程；darktable-mcp 可读取 RAW 模块参数并在临时副本生成预览或统计，不改源图。",
+          "variant": ""
+        },
+        {
+          "text": "升级前先备份图库和配置；新版写入的遮罩格式不能由 5.6 或更早版本读取。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+          "icon": false
+        },
+        {
+          "label": "官方发布记录",
+          "url": "https://github.com/darktable-org/darktable/releases/tag/release-5.8.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-0-1-940",
+      "title": "Unsloth Beta 可调自动上下文压缩",
+      "titleId": "unsloth-0-1-940-title",
+      "paragraphs": [
+        {
+          "text": "0.1.940 Beta 为当前对话或指定模型保存自动压缩阈值，并改进 GGUF 对话在工具调用或推理占满上下文时的恢复。",
+          "variant": ""
+        },
+        {
+          "text": "适合用长对话测试是否少中断；压缩仍会改写上下文，不保证旧细节都保留。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · Beta",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "kubectl-kuberc-stable",
+      "title": "Kubernetes 1.38 的 kubectl 偏好设置转稳定",
+      "titleId": "kubectl-kuberc-stable-title",
+      "paragraphs": [
+        {
+          "text": "官方说明 kuberc 已转稳定，可为 kubectl 定义别名和旗标默认值，并限制允许执行的凭据插件。",
+          "variant": ""
+        },
+        {
+          "text": "交互式删除属于可主动配置的安全默认值，不是升级后所有既有脚本都会自动变成交互式。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（官方日期） · 官方说明",
+      "eventDate": null,
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "astro-7-5-3",
+      "title": "Astro 修复生产构建漏样式和部署缓存",
+      "titleId": "astro-7-5-3-title",
+      "paragraphs": [
+        {
+          "text": "7.5.3 修复内容集合与 client:only 同时用到同一组件时漏掉生产 CSS、静态构建输出没用到的图片，以及部署查询参数变化后导入块沿用旧哈希。",
+          "variant": ""
+        },
+        {
+          "text": "有这类组合的站点应检查生产产物；哈希变更针对会改变客户端导入的部署参数。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/withastro/astro/releases/tag/astro%407.5.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-native-nix",
+      "title": "mise 实验性支持不装系统 Nix 的开发环境",
+      "titleId": "mise-native-nix-title",
+      "paragraphs": [
+        {
+          "text": "mise 2026.12.15 加入实验性 nix 后端，支持本地 flake 开发环境和锁定的软件包，不依赖系统 Nix 守护进程。",
+          "variant": ""
+        },
+        {
+          "text": "它使用独立的包存储，适合先在一个开发项目试用，不能当作系统 Nix 的无差别替代。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "dateLabel": "12月22日（北京时间） · 正式版 · 实验功能",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.15",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-global-rate-limiting",
+      "title": "Cloudflare 全球限流进入早期访问",
+      "titleId": "cloudflare-global-rate-limiting-title",
+      "paragraphs": [
+        {
+          "text": "高级限流可按 API 密钥或会话等标识在多个接入点汇总请求计数，不再只看各个接入点。",
+          "variant": ""
+        },
+        {
+          "text": "早期访问需联系客户团队。IP 维度规则不参与；异步同步也意味着突发流量下并非严格硬上限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（官方日期） · 早期访问",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://blog.cloudflare.com/global-rate-limiting",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vite-8-4-5",
+      "title": "Vite 修复 Windows 重复扫描入口",
+      "titleId": "vite-8-4-5-title",
+      "paragraphs": [
+        {
+          "text": "8.4.5 修复 Windows 项目中入口文件的重复扫描、样式热更新丢失不带值的查询标记，并为开发模式的动态导入变量插件开启源映射。",
+          "variant": ""
+        },
+        {
+          "text": "碰到相关热更新或定位问题，可用原项目复测，无需改动生产环境浏览器目标。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "apache-arrow-27",
+      "title": "Apache Arrow 27 调整 Parquet 行组缓冲",
+      "titleId": "apache-arrow-27-title",
+      "paragraphs": [
+        {
+          "text": "C++ Parquet 读取器在解码后释放预缓冲的行组数据，并修复嵌套列的分块子数组拼接。",
+          "variant": ""
+        },
+        {
+          "text": "经常读取大型 Parquet 或嵌套列的流程适合用自己的数据复测内存与输出；不是通用提速承诺。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 正式版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/apache/arrow/releases/tag/apache-arrow-27.0.0",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/apache/arrow/blob/apache-arrow-27.0.0/CHANGELOG.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "copilot-cli-flex",
+      "title": "Copilot CLI 预览支持非交互 Flex 请求",
+      "titleId": "copilot-cli-flex-title",
+      "paragraphs": [
+        {
+          "text": "1.0.130-0 在非交互提示模式为受支持的模型增加低价 Flex 层，可设置超时，并选择是否回退到标准层。",
+          "variant": ""
+        },
+        {
+          "text": "这是预览功能。批量任务可以权衡等待成本；如果设了标准层回退，不能把所有请求都按 Flex 计价。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "dateLabel": "12月21日（北京时间） · 预览版",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.130-0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
