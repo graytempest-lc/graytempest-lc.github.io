@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-23",
+  "editionDate": "2026-12-23",
+  "status": "published",
+  "title": "计算机热点日报｜SGLang 更新推测解码，PowerToys 重做性能监视器",
+  "description": "精选 15 条：SGLang、Vulkan FP8 KV、Muse Glimmer、本地开发工具及安全维护。",
+  "editionLabel": "2026年12月23日 · 星期三",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条，均为过去 24 小时的公开发布记录，已对照近 7 期去重。",
+    "刊载与发布日按北京时间；预览版和上游测试结果单独标注。"
+  ],
+  "overview": [
+    {
+      "id": "sglang-1-0-1",
+      "title": "SGLang 1.0.1 增加 Qwen4 的混合推测解码",
+      "category": "本地 AI"
+    },
+    {
+      "id": "llama-vulkan-fp8-kv",
+      "title": "llama.cpp 为 Vulkan 增加 FP8 KV Flash Attention",
+      "category": "本地 AI"
+    },
+    {
+      "id": "opentofu-security-20261222",
+      "title": "OpenTofu 两条维护分支发布安全补丁",
+      "category": "网络安全"
+    },
+    {
+      "id": "powertoys-0-103",
+      "title": "PowerToys 0.103 重做性能监视器",
+      "category": "Windows"
+    }
+  ],
+  "items": [
+    {
+      "id": "sglang-1-0-1",
+      "title": "SGLang 1.0.1 增加 Qwen4 的混合推测解码",
+      "titleId": "sglang-1-0-1-title",
+      "paragraphs": [
+        {
+          "text": "新版支持 Qwen4-35B-A3B，并加入将原生 MTP 首 token 预测与 DFlash2 后续块预测结合的 DMTP 路径，还调整了各平台 Docker 镜像仓库。",
+          "variant": ""
+        },
+        {
+          "text": "DMTP 需要相配套的草稿权重与后端。支持模型不代表所有 GPU 或上下文都能得到相同提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T05:08:06Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/sgl-project/sglang/pull/55468",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-vulkan-fp8-kv",
+      "title": "llama.cpp 为 Vulkan 增加 FP8 KV Flash Attention",
+      "titleId": "llama-vulkan-fp8-kv-title",
+      "paragraphs": [
+        {
+          "text": "b13636 预览版允许 Vulkan Flash Attention 使用 FP8 KV 缓存；支持原生 FP8 矩阵运算的设备走加速路径，其余设备转换成 FP16 计算。",
+          "variant": ""
+        },
+        {
+          "text": "上游 Radeon AI PRO R9700 长上下文测试有收益，但 FP8 会引入精度损失；不同 GPU、模型与前端运行时并不保证等效。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T19:54:02Z",
+      "dateLabel": "12月23日（北京时间） · 预览版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13636",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35377",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0-2-38",
+      "title": "Strata 接入 Muse Glimmer 1.5 30B",
+      "titleId": "strata-0-2-38-title",
+      "paragraphs": [
+        {
+          "text": "0.2.38 增加面向 NVIDIA、AMD、Intel Arc 和 Apple Silicon 的 Glimmer 1.5 推理引擎，集成 DFlash-2 草稿、图像输入及推理强度选项。",
+          "variant": ""
+        },
+        {
+          "text": "上游 Arc Pro B70（32 GB）UD-Q4_K_XL 测试给出普通解码约 30 tok/s、普通对话及代码带草稿约 80 tok/s；不是独立实测，也不同于结构化输出或并发吞吐。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T08:24:13Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.38",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opentofu-security-20261222",
+      "title": "OpenTofu 两条维护分支发布安全补丁",
+      "titleId": "opentofu-security-20261222-title",
+      "paragraphs": [
+        {
+          "text": "1.13.13 与 1.12.15 修补第三方模块安装涉及的文件信息泄露风险。",
+          "variant": ""
+        },
+        {
+          "text": "使用这些分支的团队应升级到对应修复版，审查模块来源与 CI 凭据隔离。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T15:08:45Z",
+      "dateLabel": "12月22日（北京时间） · 安全更新",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/opentofu/opentofu/releases/tag/v1.13.13",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/opentofu/opentofu/releases/tag/v1.12.15",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys-0-103",
+      "title": "PowerToys 0.103 重做性能监视器",
+      "titleId": "powertoys-0-103-title",
+      "paragraphs": [
+        {
+          "text": "0.103.3551 改善启动与稳定性，重做 CPU、内存、GPU、磁盘等性能监视卡片，并加入 Command Palette 托盘菜单和 WinUI 3 工作区编辑器。",
+          "variant": ""
+        },
+        {
+          "text": "工作区新增命令行启动接口；维护者提示 Microsoft Store 渠道暂可能延迟显示此次更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T08:01:18Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3551",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "windows-terminal-avx",
+      "title": "Windows Terminal 维护版修正 AVX 兼容回归",
+      "titleId": "windows-terminal-avx-title",
+      "paragraphs": [
+        {
+          "text": "正式版 1.25.3551 与预览版 1.26.3552 回退 MSVC 14.51 以修复 AVX 指令集问题，还修补设置界面及链接悬停。",
+          "variant": ""
+        },
+        {
+          "text": "较旧 CPU 若近期无法启动 Terminal，可优先测试对应渠道的修复版本，无需更改硬件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T18:00:18Z",
+      "dateLabel": "12月23日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/microsoft/terminal/releases/tag/v1.25.3551.0",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/microsoft/terminal/releases/tag/v1.26.3552.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-2-6-7-export",
+      "title": "OpenCode 可完整导出 Markdown 会话",
+      "titleId": "opencode-2-6-7-export-title",
+      "paragraphs": [
+        {
+          "text": "Desktop 和 Web 新增 Markdown 导出选项，保留既有 JSON 路径；Desktop 文件面板也能直接预览本地 HTML。",
+          "variant": ""
+        },
+        {
+          "text": "适合搬运开发记录或审阅生成页面；完整会话导出可能包含工具输出，分享前应先审查内容。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T10:06:34Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/anomalyco/opencode/pull/74448",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0-31",
+      "title": "Qwen Code 0.31 增加托管 MySQL 与全文检索",
+      "titleId": "qwen-code-0-31-title",
+      "paragraphs": [
+        {
+          "text": "托管服务可选 MySQL 8+，内嵌 H2 仍为默认；新增会话全文搜索和 SSE 读空闲恢复。AUTO 模式读取工作区外文件现在需要手动确认。",
+          "variant": ""
+        },
+        {
+          "text": "现有单机无需迁移数据库；非交互执行依赖工作区外路径的脚本须复测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T05:29:12Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "wrangler-c3-retirement",
+      "title": "Wrangler 4.177 停用旧版新项目脚手架",
+      "titleId": "wrangler-c3-retirement-title",
+      "paragraphs": [
+        {
+          "text": "Create Cloudflare 3.0 不再生成项目；Wrangler 新建初始化入口改为提示迁移至 Cloudflare CLI 的 cf init，框架应用按对应官方指南创建。",
+          "variant": ""
+        },
+        {
+          "text": "旧 wrangler init --from-dash 导入已有 Worker 的兼容路径仍在；自动创建新项目的脚本需要更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T14:44:20Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.177.0",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "deno-2-9-10",
+      "title": "Deno 2.9.10 发布与打包统一走 JSR CLI",
+      "titleId": "deno-2-9-10-title",
+      "paragraphs": [
+        {
+          "text": "新版让 deno publish 和 deno pack 调用 JSR CLI，另修复 HTTP、Node 兼容层及缓存锁文件键稳定性问题。",
+          "variant": ""
+        },
+        {
+          "text": "用 Deno 发布库的项目宜先在副本或 CI 中检查打包产物，已有锁文件不应随意重建。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T15:00:04Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/denoland/deno/releases/tag/v2.9.10",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ladybird-ext-202652",
+      "title": "Ladybird 增加扩展侧栏并完善 SVG 动画",
+      "titleId": "ladybird-ext-202652-title",
+      "paragraphs": [
+        {
+          "text": "2026.52.0 增加可调整尺寸的扩展侧栏、HTTP 认证提示与表单建议；Web 兼容性方面支持 SVG 标记和 animateTransform 动画。",
+          "variant": ""
+        },
+        {
+          "text": "适合作为另一种浏览器引擎的前端测试对象；扩展在隐私窗口仍默认禁止运行，不代表所有站点或扩展已兼容。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T18:59:08Z",
+      "dateLabel": "12月23日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "talos-tpm-lock",
+      "title": "Talos 1.14.9 等待启动卷就绪再启动容器",
+      "titleId": "talos-tpm-lock-title",
+      "paragraphs": [
+        {
+          "text": "容器运行时及 kubelet 改为在 TPM 锁定阶段完成后启动，同时等待 STATE、EPHEMERAL 及 TPM 加密卷就绪；无 TPM 节点也应用这一等待逻辑。",
+          "variant": ""
+        },
+        {
+          "text": "如果卷配置找不到目标磁盘，节点会持续等待并记录告警。升级前检查卷配置和节点恢复方案。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T12:34:30Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/siderolabs/talos/releases/tag/v1.14.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-side-chat",
+      "title": "OpenClaw Beta 增加旁路对话及定时任务批量控制",
+      "titleId": "openclaw-side-chat-title",
+      "paragraphs": [
+        {
+          "text": "新版试验侧边对话，保留主对话历史与摘要；可对当前对话的自动化任务一并暂停或恢复，并在恢复前查看涉及的任务。",
+          "variant": ""
+        },
+        {
+          "text": "仍是 Beta；暂停范围是当前对话关联任务，不能据此假设整台 Gateway 都已停止。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T16:56:09Z",
+      "dateLabel": "12月23日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pydantic-ai-2-84",
+      "title": "Pydantic AI 2.84 记录运行中被撤下的工具",
+      "titleId": "pydantic-ai-2-84-title",
+      "paragraphs": [
+        {
+          "text": "新版将工具撤下记录到会话历史，通知模型并拒绝对已撤下工具的调用，压缩上下文后也保留应有的不可用状态。",
+          "variant": ""
+        },
+        {
+          "text": "维护者提醒升级前结束受影响的 Hatchet 耐久任务和 Prefect 流程；旧的持续执行工作流需做恢复测试。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T23:46:34Z",
+      "dateLabel": "12月23日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0",
+          "icon": false
+        },
+        {
+          "label": "官方技术说明",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/16804",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "langfuse-audit-export",
+      "title": "Langfuse 4.103 可将组织审计日志导出到对象存储",
+      "titleId": "langfuse-audit-export-title",
+      "paragraphs": [
+        {
+          "text": "新增组织级审计日志对象存储导出，包括界面与公共 API；同版还改进代码评估器的会话能力。",
+          "variant": ""
+        },
+        {
+          "text": "实际数据留存、存储访问和套餐适用范围仍取决于部署配置，不是默认自动开启全部日志出口。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-22T14:15:22Z",
+      "dateLabel": "12月22日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/langfuse/langfuse/releases/tag/v4.103.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
