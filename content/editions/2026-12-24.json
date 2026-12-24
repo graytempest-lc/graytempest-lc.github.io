@@ -1,0 +1,472 @@
+{
+  "id": "2026-12-24",
+  "editionDate": "2026-12-24",
+  "status": "published",
+  "title": "计算机热点日报｜ComfyUI 改善 AMD 网格处理，Codex 新增推理档位参数",
+  "description": "精选 15 条：ComfyUI、Strata、Unsloth、Hermes、Codex、Windows 工具与基础设施维护。",
+  "editionLabel": "2026年12月24日 · 星期四",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：13 条为本轮过去 24 小时发布或官方当日更新，另补充 12 月 20 日和 22 日的两条未报内容。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；仅提供日期的来源保留官方日期。厂商测试与预览版本单独标注。"
+  ],
+  "overview": [
+    {
+      "id": "comfyui-0-50",
+      "title": "ComfyUI 0.50 改善 AMD 网格处理与显存占用",
+      "category": "图像与3D"
+    },
+    {
+      "id": "strata-0-2-41",
+      "title": "Strata 更新 DeepSeek V4.1 Flash 的 Intel Arc 推理",
+      "category": "本地 AI"
+    },
+    {
+      "id": "codex-0-180",
+      "title": "Codex CLI 0.180 可直接设置推理档位",
+      "category": "开发工具"
+    },
+    {
+      "id": "nvidia-dory2-4b",
+      "title": "NVIDIA 发布可按循环次数调计算量的 Dory2.0 4B",
+      "category": "AI 研究"
+    }
+  ],
+  "items": [
+    {
+      "id": "comfyui-0-50",
+      "title": "ComfyUI 0.50 改善 AMD 网格处理与显存占用",
+      "titleId": "comfyui-0-50-title",
+      "paragraphs": [
+        {
+          "text": "后端正式发布 0.50.0，ROCm 下的重网格和减面可使用 comfy-kitchen HIP 算子，solid 重网格释放不再使用的 GPU 数据，另加入实验性 ForecastCache 节点。",
+          "variant": ""
+        },
+        {
+          "text": "上游以 gfx1200 测试 1024 分辨率、22.9 万面的 solid 重网格从 63.6 秒缩短至 8.6 秒；是特定节点和网格的测试，不是所有生成任务的提速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T23:44:35Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+          "icon": false
+        },
+        {
+          "label": "HIP 技术说明",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/17581",
+          "icon": false
+        },
+        {
+          "label": "显存改动",
+          "url": "https://github.com/Comfy-Org/ComfyUI/pull/18506",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0-2-41",
+      "title": "Strata 更新 DeepSeek V4.1 Flash 的 Intel Arc 推理",
+      "titleId": "strata-0-2-41-title",
+      "paragraphs": [
+        {
+          "text": "0.2.39 接入 DeepSeek-V4.1-Flash-1214；0.2.41 进一步更新跨平台引擎，修正 Qwen4 引擎分发停留在旧版本的问题。",
+          "variant": ""
+        },
+        {
+          "text": "维护者在 Arc Pro B70 的 1.25 量化测试中，普通解码由 7.2 到 9.1 tok/s，DSpark-3 由 10.6 到 14.6 tok/s。仅代表该引擎、硬件和配置，不等同于其他运行时或量化。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T20:07:16Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.41",
+          "icon": false
+        },
+        {
+          "label": "此前模型接入",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.39",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-0-1-941",
+      "title": "Unsloth Beta 修复 LoRA 导出和多 GPU 训练问题",
+      "titleId": "unsloth-0-1-941-title",
+      "paragraphs": [
+        {
+          "text": "新版训练修补 CPU 环境导出 LoRA 时可能得到未训练模型，以及多卡 FSDP2 训练时文本顺序错误的问题；Gemma 4 12B 的视觉层微调也得到修正。",
+          "variant": ""
+        },
+        {
+          "text": "曾受这些问题影响的模型需重新核对导出权重或重训；新侧栏与 Git 功能属于桌面体验，不能据此推断所有训练都有性能提升。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T14:12:48Z",
+      "dateLabel": "12月23日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.941-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-1-1",
+      "title": "Hermes Agent 1.1 发布 Python 插件 SDK Beta",
+      "titleId": "hermes-1-1-title",
+      "paragraphs": [
+        {
+          "text": "1.1.0 汇总此前补丁，并增加 Python 插件 SDK、离线插件测试宿主及更细粒度的工具授权。长对话可提前在后台准备压缩摘要，以减少等待。",
+          "variant": ""
+        },
+        {
+          "text": "插件开发可独立测试逻辑；更新后检查插件自动更新、语言服务器和新增提醒建议等默认配置。官方压缩耗时仅适用于摘要已经准备好的情形。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T20:36:48Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "codex-0-180",
+      "title": "Codex CLI 0.180 可直接设置推理档位",
+      "titleId": "codex-0-180-title",
+      "paragraphs": [
+        {
+          "text": "非交互 exec 和 review 新增 --effort；本地 exec 还可设置服务档位、审批审核者、网页搜索和记忆读取，长时间 MCP 任务可以显示进度。",
+          "variant": ""
+        },
+        {
+          "text": "脚本可更明确地指定每次运行配置，但模型是否支持某档位仍由实际账户和运行时决定。Windows 外部编辑器的 Enter、Backspace 回归也得到修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T01:47:07Z",
+      "dateLabel": "12月23日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-code-20261223",
+      "title": "Kimi Code 增加子智能体模型选择规则",
+      "titleId": "kimi-code-20261223-title",
+      "paragraphs": [
+        {
+          "text": "12 月 23 日桌面端 1.8.0 增加候选模型与任务选择规则；CLI 2.11.0 扩展子智能体模型池及独立推理档位，并支持从标准输入或 UTF-8 文件读取非交互提示词。",
+          "variant": ""
+        },
+        {
+          "text": "编程团队可按任务分配模型。K3.2 Flash 已在 Kimi 产品上线，通用 API 和开放权重仍待发布；新 CLI 功能不代表本地部署了模型。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月23日（官方日期） · 正式版",
+      "sources": [
+        {
+          "label": "官方变更记录",
+          "url": "https://www.kimi.com/code/docs/kimi-code/whats-new.html",
+          "icon": false
+        },
+        {
+          "label": "12月22日模型公告",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys-0-104-preview",
+      "title": "PowerToys 0.104 预览改善窗口操作与启动",
+      "titleId": "powertoys-0-104-preview-title",
+      "paragraphs": [
+        {
+          "text": "首个开发预览加入触屏及触控板移动窗口手势、Peek 中的资源管理器选择同步，以及 PowerRename 的句首大写选项。",
+          "variant": ""
+        },
+        {
+          "text": "维护者修复 Runner 探测 PATH 中不可达网络目录时约 20 秒的启动卡顿。它是测试预览，而非稳定更新或所有电脑都会节省 20 秒。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T13:39:38Z",
+      "dateLabel": "12月23日（北京时间） · 开发预览",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.104.3561",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-2026-12-19-stable",
+      "title": "OpenClaw 正式版改善升级回滚与中文记忆检索",
+      "titleId": "openclaw-2026-12-19-stable-title",
+      "paragraphs": [
+        {
+          "text": "12 月 23 日发布的 v2026.12.19 保留升级回滚后重试导入所需的会话文件，并改善短词（包括中文）和多词记忆检索。",
+          "variant": ""
+        },
+        {
+          "text": "自托管升级仍先备份会话数据；此前的提醒恢复改动不等同于这次会话迁移和检索修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T23:44:06Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.19",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sing-box-1-15-beta-5",
+      "title": "sing-box 测试版增加 MASQUE 按用户路由授权",
+      "titleId": "sing-box-1-15-beta-5-title",
+      "paragraphs": [
+        {
+          "text": "1.15.0 Beta 5 可限制每个 MASQUE 服务端用户允许通告的 IP 前缀，默认不接受客户端通告的路由，同时调整 WireGuard 与 Tailscale 多端点配置。",
+          "variant": ""
+        },
+        {
+          "text": "有路由授权依赖的部署可在测试环境验证最小权限；WireGuard 旧 allowed_ips 配置计划在 1.17 移除，正式服务不要直接替换为 Beta。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T10:08:42Z",
+      "dateLabel": "12月23日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "talos-1-15",
+      "title": "Talos 1.15 为新集群更新证书密钥类型",
+      "titleId": "talos-1-15-title",
+      "paragraphs": [
+        {
+          "text": "正式版包含 Kubernetes 1.38.0，并将新生成的主要证书颁发机构默认调整为 ECDSA P-384，Talos API PKI 可选 ML-DSA。现存集群不会自动换 CA。",
+          "variant": ""
+        },
+        {
+          "text": "启用后量子证书前要核对 TLS 1.3、客户端和云初始化配置容量；etcd 与 Kubernetes 并未随 Talos API 一起支持该选项。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T13:56:08Z",
+      "dateLabel": "12月23日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "linux-7-3-11-6-18-71",
+      "title": "Linux 7.3.11 与 6.18.71 LTS 发布维护更新",
+      "titleId": "linux-7-3-11-6-18-71-title",
+      "paragraphs": [
+        {
+          "text": "两条稳定维护线在 12 月 23 日发布新内核。7.3.11 的变更记录包括设备散热控制、调度与网络稳定性等修复。",
+          "variant": ""
+        },
+        {
+          "text": "使用发行版内核或长期维护线的用户可关注对应安全维护包，并在涉及驱动、容器网络的环境中先做回归；无需为获取补丁直接换到 7.4。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月23日（官方日期） · 维护版",
+      "sources": [
+        {
+          "label": "7.3.11 变更记录",
+          "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.11",
+          "icon": false
+        },
+        {
+          "label": "6.18.71 变更记录",
+          "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.71",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-2026-12-16",
+      "title": "mise 可在项目任务结束后自动停止服务",
+      "titleId": "mise-2026-12-16-title",
+      "paragraphs": [
+        {
+          "text": "新版本允许任务启动的后台服务在运行结束时随之停止，也可限制任务只使用项目声明的工具。依赖提供器支持跳过自动安装或执行检查命令。",
+          "variant": ""
+        },
+        {
+          "text": "有数据库或测试服务器的项目可减少遗留进程和全局工具版本污染；既有共享服务不会因另一个任务结束而无条件关闭。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T18:13:07Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.16",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm-1-108-35",
+      "title": "LiteLLM LTS 修复 Claude Code 守卫和数据库兼容问题",
+      "titleId": "litellm-1-108-35-title",
+      "paragraphs": [
+        {
+          "text": "1.108.35 修正 Claude Code 请求触发守卫时的 400 错误和部分支出日志缺失；随包引入的 PgBouncer 1.26.2 不再接受空密码。",
+          "variant": ""
+        },
+        {
+          "text": "启用了支出日志收集 sidecar 与内置 PgBouncer 的部署应检查数据库凭据配置，默认未启用该功能的部署不受此项配置变更影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T23:07:24Z",
+      "dateLabel": "12月24日（北京时间） · LTS 维护版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.35",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-dory2-4b",
+      "title": "NVIDIA 发布可按循环次数调计算量的 Dory2.0 4B",
+      "titleId": "nvidia-dory2-4b-title",
+      "paragraphs": [
+        {
+          "text": "12 月 22 日发布的研究模型通过重复计算共享中间层，在不增加权重参数的情况下调节每个 token 的计算量。提供 BF16、NVFP4 与 GGUF，支持最高 256K 上下文。",
+          "variant": ""
+        },
+        {
+          "text": "增加循环会提高计算开销，也可能减少生成长度，应该看完成任务的实际时间与正确率。模型卡注明 vLLM、llama.cpp 支持仍在审核或待正式发布，主要支持英文，不能假定现有桌面运行时直接可用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月22日（官方日期） · 近7日补充 · 研究模型",
+      "sources": [
+        {
+          "label": "NVIDIA 模型卡",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+          "icon": false
+        },
+        {
+          "label": "llama.cpp 支持进度",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32766",
+          "icon": false
+        },
+        {
+          "label": "vLLM 支持进度",
+          "url": "https://github.com/vllm-project/vllm/pull/69214",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "theanimescripter-3-2",
+      "title": "TheAnimeScripter 3.2 正式加入动画视频超分 SMoVSR",
+      "titleId": "theanimescripter-3-2-title",
+      "paragraphs": [
+        {
+          "text": "12 月 20 日发布的新版本加入面向动画压缩瑕疵的 2× 时序超分模型 SMoVSR，并提供 Windows CLI 和桌面安装包。模型利用相邻帧恢复细节。",
+          "variant": ""
+        },
+        {
+          "text": "只做超分时自动切镜选项不会生效，建议按已确认的镜头边界分段，不要因此开启补帧。普通视频导出可能把可变帧率转换为恒定帧率；画质与显存需求仍需用实际素材验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-20",
+      "eventDate": "2026-12-20",
+      "sourcePublishedAt": "2026-12-20T14:24:42Z",
+      "dateLabel": "12月20日（北京时间） · 近7日补充 · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/NevermindNilas/TheAnimeScripter/releases/tag/v3.2.0",
+          "icon": false
+        },
+        {
+          "label": "切镜参数校验",
+          "url": "https://github.com/NevermindNilas/TheAnimeScripter/blob/v3.2.0/src/cli/validator.py#L911-L923",
+          "icon": false
+        },
+        {
+          "label": "帧率读取",
+          "url": "https://github.com/NevermindNilas/TheAnimeScripter/blob/v3.2.0/src/io/getVideoMetadata.py#L90-L135",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
