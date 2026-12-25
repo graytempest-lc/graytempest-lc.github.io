@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-25",
+  "editionDate": "2026-12-25",
+  "status": "published",
+  "title": "计算机热点日报｜Hy4.1 flash 开放权重，Rust 1.101 改进发布工具链",
+  "description": "精选 15 条：Hy4.1 flash、Arc Vulkan 推理、Rust、编程代理和本地 AI 工具。",
+  "editionLabel": "2026年12月25日 · 星期五",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：13 条为本轮过去 24 小时发布或官方当日更新，另补充 12 月 19 日和 23 日两条未报内容。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；仅提供日期的来源保留官方日期。厂商测试与预览版本单独标注。"
+  ],
+  "overview": [
+    {
+      "id": "hy41-flash",
+      "title": "腾讯开放 Hy4.1 flash 权重：12B 激活不等于 12B 模型",
+      "category": "模型发布"
+    },
+    {
+      "id": "llama-xe2-int8",
+      "title": "llama.cpp 为 Intel Xe2 增加 Vulkan INT8 矩阵乘法",
+      "category": "本地 AI"
+    },
+    {
+      "id": "rust-1-101",
+      "title": "Rust 1.101 改用包内锁文件安装工具，支持构建路径裁剪",
+      "category": "开发工具"
+    },
+    {
+      "id": "mise-2026-12-17",
+      "title": "mise 收紧项目默认信任并扩展工具安装来源",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "hy41-flash",
+      "title": "腾讯开放 Hy4.1 flash 权重：12B 激活不等于 12B 模型",
+      "titleId": "hy41-flash-title",
+      "paragraphs": [
+        {
+          "text": "腾讯发布约 220B 总参数、每 token 激活约 12B 的 Hy4.1 flash，支持文本与图像输入、文本输出，标称上下文上限 1M。官方仓库已链接 AngelSlim 的 GGUF 量化集合。",
+          "variant": ""
+        },
+        {
+          "text": "最小 IQ2-AH 文件约 125.73 GiB，Q4_K_M 约 156.79 GiB；不含额外运行开销，不能由激活参数推断普通 22–32 GB 显卡全量驻留。INT4 官方服务示例为八路张量并行，不是所有配置的最低要求。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月24日 · 开放权重",
+      "sources": [
+        {
+          "label": "腾讯官方仓库",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "icon": false
+        },
+        {
+          "label": "量化模型说明",
+          "url": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0-2-42",
+      "title": "Strata 0.2.42 支持五档 NemoChonk 95B 官方量化",
+      "titleId": "strata-0-2-42-title",
+      "paragraphs": [
+        {
+          "text": "本地推理工具 Strata 更新引擎至 0.1.94，支持 NemoChonk-Nano-95B-A7B 的五种 GSQ-RCO GGUF，改善专家缓存放置，支持多种 GPU 后端。",
+          "variant": ""
+        },
+        {
+          "text": "维护者在 RTX 5070 Ti 16 GB、64K 上下文、26.21 GiB IQ2_XXS 量化下报告普通解码 146.3、DMTP-5 176.5 tok/s；涉及 CPU 辅助和缓存，并非模型全进显存或独立实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-24T20:43:27Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.42",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-xe2-int8",
+      "title": "llama.cpp 为 Intel Xe2 增加 Vulkan INT8 矩阵乘法",
+      "titleId": "llama-xe2-int8-title",
+      "paragraphs": [
+        {
+          "text": "b13687 将此前主要用于 RDNA3/4 的 INT8 合作矩阵乘法扩展到 Intel Xe2；同日 b13681 也修正了主模型与 DFlash 草稿模型分居不同 GPU 时的提示词预填充路径。",
+          "variant": ""
+        },
+        {
+          "text": "PR 作者在 Arc Pro B70、Mesa 开发版 Vulkan、Qwen3.8-27B Q4_K_M、2048 token 预填充测得 938→1036 tok/s，约 10%。不是生成速度、Windows 驱动或所有模型的性能保证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T12:48:01Z",
+      "dateLabel": "12月24日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13687",
+          "icon": false
+        },
+        {
+          "label": "Arc 性能测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35560",
+          "icon": false
+        },
+        {
+          "label": "DFlash 修正",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35642",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ollama-0-40-26",
+      "title": "Ollama 0.40.26 改善 Muse Glimmer 工具调用",
+      "titleId": "ollama-0-40-26-title",
+      "paragraphs": [
+        {
+          "text": "Ollama 改善 Muse Glimmer 1.0/1.5 的工具调用，优化 OpenAI 兼容 Responses API 长回复流式传输，并修正历史工具调用空参数导致的报错。",
+          "variant": ""
+        },
+        {
+          "text": "MLX 后端在客户端修改回复后保留提示词缓存，面向 Claude Code 等代理的长对话可减少重复工作；不是所有后端的统一速度提升。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T04:43:37Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "rust-1-101",
+      "title": "Rust 1.101 改用包内锁文件安装工具，支持构建路径裁剪",
+      "titleId": "rust-1-101-title",
+      "paragraphs": [
+        {
+          "text": "Cargo install 默认使用发布包附带的锁文件，没有锁文件时仍按常规解析依赖；稳定版支持 profile.trim-paths，可重映射编译产物中的绝对源码路径，但默认关闭。",
+          "variant": ""
+        },
+        {
+          "text": "发布程序时应检查最终包：调试映射文件 .trim-paths.json 可能含原始绝对路径，链接器也可能额外写入路径。该功能不是混淆或完整可复现构建保证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T14:03:34Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/rust-lang/rust/releases/tag/1.101.0",
+          "icon": false
+        },
+        {
+          "label": "Cargo 文档",
+          "url": "https://doc.rust-lang.org/cargo/reference/profiles.html#trim-paths",
+          "icon": false
+        },
+        {
+          "label": "Rust 发行说明",
+          "url": "https://doc.rust-lang.org/releases.html#version-11010-2026-12-24",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0-31-1",
+      "title": "Qwen Code 0.31.1 加入独立工作节点网关",
+      "titleId": "qwen-code-0-31-1-title",
+      "paragraphs": [
+        {
+          "text": "编程代理 Qwen Code 增加独立 worker gateway、Personal NAT Worker 运行时及客户端，并提供按需开启的本地托管网关；Web Shell 同时改善连接恢复。",
+          "variant": ""
+        },
+        {
+          "text": "这是 Qwen Code 自身的远程工作节点机制，需要相应运行时和配对配置，不等于任意其他助手都能接入服务器。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T08:30:07Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "crush-1-2",
+      "title": "终端编程助手 Crush 1.2 增加 ACP 编辑器接入",
+      "titleId": "crush-1-2-title",
+      "paragraphs": [
+        {
+          "text": "Crush 1.2.0 支持 Agent Client Protocol（ACP），可在支持该协议的 Zed、JetBrains 等编辑器里使用其常规会话、工具和授权；维护者还缩减了系统提示词。",
+          "variant": ""
+        },
+        {
+          "text": "适合希望在终端与编辑器间复用代理工作流的开发者。需按编辑器配置协议入口，不能据提示词缩减推断整轮费用减半。同日 1.2.1 仅追加主题。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T13:12:28Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0",
+          "icon": false
+        },
+        {
+          "label": "后续维护版",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-1-1-1",
+      "title": "Hermes Agent 1.1.1 修复移动端连接网关的登录问题",
+      "titleId": "hermes-1-1-1-title",
+      "paragraphs": [
+        {
+          "text": "Hermes Agent 1.1.1 修正 Hermes Mobile 对 1.1.0 网关的登录问题，发布说明称桌面客户端、CLI、Docker 等渠道同步收录 45 项合并变更。",
+          "variant": ""
+        },
+        {
+          "text": "使用移动客户端连接自托管网关的用户可优先核对版本；本次补丁并非新的插件 SDK 大版本，完整变更说明将随 1.2.0 发布。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-24T20:49:16Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vite-8-4-6",
+      "title": "Vite 8.4.6 修正资源内联和 Windows CSS 路径处理",
+      "titleId": "vite-8-4-6-title",
+      "paragraphs": [
+        {
+          "text": "前端构建工具修复资源 URL 缓存及入口资源内联判断，改进 Windows 下 CSS 同目录相对路径处理，并修正页面晚连接时漏掉热更新的问题。",
+          "variant": ""
+        },
+        {
+          "text": "有自定义资源内联、Windows 路径或热更新的项目，可用实际开发与生产构建回归；不是所有前端应用的普遍加速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T05:12:18Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-2026-12-17",
+      "title": "mise 收紧项目默认信任并扩展工具安装来源",
+      "titleId": "mise-2026-12-17-title",
+      "paragraphs": [
+        {
+          "text": "开发环境管理器 mise 不再让部分脚本/Make 调用静默信任项目，未信任项目中的特定 Git 工具引用也需要明确认可；同时试验从 GitHub Actions 成功构建产物安装工具。",
+          "variant": ""
+        },
+        {
+          "text": "自动化构建需明确管理项目来源与信任，核对 CI 配置。工作流产物安装仍属实验功能并需要相应访问授权。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-24T22:37:48Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.17",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-2026-12-20",
+      "title": "OpenClaw 改善网关重启恢复和限流续跑",
+      "titleId": "openclaw-2026-12-20-title",
+      "paragraphs": [
+        {
+          "text": "自托管助手框架 OpenClaw 2026.12.20 改善网关重启后排队消息及等待命令结果的恢复；限流中断时可带着原始请求和已完成工具结果重试。",
+          "variant": ""
+        },
+        {
+          "text": "长时间任务减少不必要的重复执行；恢复时仍需遵守原权限限制。切换 extended-stable 前新增数据库兼容性检查，无法确认安全时应备份后再决定降级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T13:03:28Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.20",
+          "icon": false
+        },
+        {
+          "label": "版本变更日志",
+          "url": "https://github.com/openclaw/openclaw/blob/v2026.12.20/CHANGELOG/2026.12.20.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "langfuse-4-105",
+      "title": "Langfuse 4.105 支持按对话轮次聚合代理调用",
+      "titleId": "langfuse-4-105-title",
+      "paragraphs": [
+        {
+          "text": "LLM 可观测性平台 Langfuse 将 Claude Code 和 Codex 经 AI Gateway 发出的请求按轮次归组，MCP 调用单独计数；支持会话记录评估任务并关联评审 trace。",
+          "variant": ""
+        },
+        {
+          "text": "开发者更容易区分模型调用、工具调用及一轮会话的评估结果；仅针对经过该平台的实际接入链路，不会自动追踪未接入的本地代理。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T10:26:34Z",
+      "dateLabel": "12月24日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/langfuse/langfuse/releases/tag/v4.105.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron-46-beta8",
+      "title": "Electron 46 Beta 8 加固自定义资源服务边界",
+      "titleId": "electron-46-beta8-title",
+      "paragraphs": [
+        {
+          "text": "跨平台桌面应用框架 Electron 46.0.0-beta.8 修正 protocol.registerSource() 在 ASAR 资源路径处理中的边界问题；发布说明列出 44、45 分支的回移补丁。",
+          "variant": ""
+        },
+        {
+          "text": "使用该 API 的应用开发者应检查实际运行的 Electron 版本与对应稳定分支发布说明；不要把 Beta 或已合入回移补丁当作正式版已经发布。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-24T22:17:25Z",
+      "dateLabel": "12月25日（北京时间） · 测试版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/electron/electron/releases/tag/v46.0.0-beta.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "godot-4-9-dev1",
+      "title": "Godot 4.9 首个开发快照默认开启新项目独立渲染线程",
+      "titleId": "godot-4-9-dev1-title",
+      "paragraphs": [
+        {
+          "text": "游戏引擎 Godot 4.9 dev 1 对新项目默认启用独立渲染线程，让渲染工作和下一帧部分 CPU 任务并行；加入多节点碰撞吸附和菜单搜索高亮。",
+          "variant": ""
+        },
+        {
+          "text": "CPU 瓶颈项目可能受益，但仍有已知线程问题。旧项目不必直接迁移，先在副本回归帧时间和稳定性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月23日 · 开发快照 · 近7日补充",
+      "sources": [
+        {
+          "label": "Godot 官方公告",
+          "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "lmstudio-0-4-32",
+      "title": "LM Studio 0.4.32 改善 GGUF 默认参数及连接稳定性",
+      "titleId": "lmstudio-0-4-32-title",
+      "paragraphs": [
+        {
+          "text": "本地模型客户端 LM Studio 0.4.32 的 Build 1 可继承 GGUF 模型提供的采样默认值，Build 2 修正 Muse Glimmer 1.5 commentary 解析，Build 3 提升 LM Link 临时网络中断时的连接稳定性。",
+          "variant": ""
+        },
+        {
+          "text": "升级前后做性能对比时，记录真实加载的模型、上下文、采样和引擎设置，避免把默认值变化误认为模型质量或推理速度的变化。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-19",
+      "eventDate": "2026-12-19",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月19日 · Build 3 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方更新日志",
+          "url": "https://lmstudio.ai/changelog/lmstudio/lmstudio-v0.4.32",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
