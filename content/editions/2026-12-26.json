@@ -1,0 +1,467 @@
+{
+  "id": "2026-12-26",
+  "editionDate": "2026-12-26",
+  "status": "published",
+  "title": "计算机热点日报｜Arc 长上下文解码加速，vLLM 0.36 支持 Qwen4 MoE",
+  "description": "精选 15 条：Arc SYCL、vLLM、Strata、开发工具，以及 Bambu Studio 旧版下载截止提醒。",
+  "editionLabel": "2026年12月26日 · 星期六",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：11 条为本轮过去 24 小时发布的新进展，另补充 12 月 21 日至 24 日四条未报内容。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；厂商与维护者测试、候选版和预览版单独标注。Bambu Studio 的旧版官方安装包下载将于 12 月 28 日停止。"
+  ],
+  "overview": [
+    {
+      "id": "llama-xe2-sycl-decode",
+      "title": "llama.cpp 为 Arc B70 增加长上下文 SYCL 解码加速",
+      "category": "本地 AI"
+    },
+    {
+      "id": "vllm-0-36",
+      "title": "vLLM 0.36 正式支持跨三家 GPU 的 Qwen4 MoE",
+      "category": "推理服务"
+    },
+    {
+      "id": "pnpm-12-31",
+      "title": "pnpm 12.31 支持只凭锁文件按项目预取依赖",
+      "category": "开发工具"
+    },
+    {
+      "id": "bambu-old-download",
+      "title": "Bambu Studio 将于 12 月 28 日撤下 2.8.4 及更早版本下载",
+      "category": "3D 打印"
+    }
+  ],
+  "items": [
+    {
+      "id": "llama-xe2-sycl-decode",
+      "title": "llama.cpp 为 Arc B70 增加长上下文 SYCL 解码加速",
+      "titleId": "llama-xe2-sycl-decode-title",
+      "paragraphs": [
+        {
+          "text": "b13708 预览构建为 Xe2 的 Flash Attention 增加 F16 KV 和 Q8_0 KV 两条可选解码路径，默认关闭，只在符合条件的注意力形状下启用。",
+          "variant": ""
+        },
+        {
+          "text": "上游 PR 在 Arc Pro B70、Qwen3.8-27B UD-Q4_K_XL、相同 Q8_0 KV、约 131K 上下文下测得 18.24→20.08 tok/s（+10.1%），4K 仅 +1.5%。不是前一期 Vulkan 预填充测试，也未验证 Windows 10 或 LM Studio。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T00:45:32Z",
+      "dateLabel": "12月25日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13708",
+          "icon": false
+        },
+        {
+          "label": "上游测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32486",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vllm-0-36",
+      "title": "vLLM 0.36 正式支持跨三家 GPU 的 Qwen4 MoE",
+      "titleId": "vllm-0-36-title",
+      "paragraphs": [
+        {
+          "text": "高吞吐模型服务引擎 vLLM 0.36.0 收录 Qwen4 MoE 的 NVIDIA CUDA、AMD ROCm 和 Intel XPU 路径，增加 Molmo3 多模态支持、Intel XPU_ATTN 后端及 Hopper 的原生 FP8 KV 注意力。",
+          "variant": ""
+        },
+        {
+          "text": "发行包分别提供 CUDA、ROCm、XPU 和 CPU 镜像；具体量化、显卡及驱动仍要按后端匹配，不等于消费级 Windows 环境直接可用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T10:21:27Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0-2-43-44",
+      "title": "Strata 接入 Hy4.1 Flash，95B 推理默认启用采样草稿",
+      "titleId": "strata-0-2-43-44-title",
+      "paragraphs": [
+        {
+          "text": "Strata 0.2.43 增加腾讯 Hy4.1 Flash GGUF 的四平台适配，跨显存、内存及 NVMe 流式加载 Engram；0.2.44 则为 NemoChonk 95B 的默认采样聊天开启 DMTP-5 草稿解码，并新增 Linux Intel Arc SYCL 支持。",
+          "variant": ""
+        },
+        {
+          "text": "维护者的 Hy4.1 Flash 测试中 RTX 5070 12GB 在 8K 上下文为 11.7→14.7 tok/s，仍需大型权重、配套草稿及主机资源。并非 220B 全量显存驻留；不同负载也可能回退。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-25T19:16:59Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "Hy4.1 适配",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.43",
+          "icon": false
+        },
+        {
+          "label": "95B 更新",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.44",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-2026-12-21",
+      "title": "OpenClaw 正式版加强远程设备调度和授权校验",
+      "titleId": "openclaw-2026-12-21-title",
+      "paragraphs": [
+        {
+          "text": "自托管助手框架 OpenClaw 2026.12.21 可把对话交给已配对设备或云工作节点，并让 Shell 执行授权与实际运行程序绑定；同步增加暂停某个对话全部自动化的入口。",
+          "variant": ""
+        },
+        {
+          "text": "被移除的账号或失去权限的角色不能继续发起对应定时任务。使用 OpenShell 的部署须先检查提供程序与新版宿主 API 兼容性，不宜直接换版本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-25T23:17:27Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
+          "icon": false
+        },
+        {
+          "label": "详细日志",
+          "url": "https://github.com/openclaw/openclaw/blob/v2026.12.21/CHANGELOG/2026.12.21.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pnpm-12-31",
+      "title": "pnpm 12.31 支持只凭锁文件按项目预取依赖",
+      "titleId": "pnpm-12-31-title",
+      "paragraphs": [
+        {
+          "text": "JavaScript 包管理器 pnpm 12.31.0 让共享锁文件的 workspace 可在只复制锁文件时按路径或依赖图筛选 fetch；新增 permissions check，可让未批准的依赖权限在 CI 中报错。",
+          "variant": ""
+        },
+        {
+          "text": "适合优化 Docker 分层构建。新版还限制向非本机纯 HTTP registry 发送 URL 内凭据，调整新版本等待期检查并降低安装峰值内存；自建 registry 应使用 HTTPS。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T01:17:48Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.31.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-bun-aot",
+      "title": "Qwen Code Bun AOT 预览增加 Linux ARM64 和 macOS ARM64",
+      "titleId": "qwen-code-bun-aot-title",
+      "paragraphs": [
+        {
+          "text": "独立的 Bun AOT 0.31.1 预览包扩展到 Linux x64、Linux ARM64（glibc）和签名公证的 macOS ARM64，更新功能走单独的预览发布通道。",
+          "variant": ""
+        },
+        {
+          "text": "发布方报告 Linux PGO 优化降低进程 RSS 约 18–22%；未提供 Windows 预览包，也不替代现有 npm 或 Node.js 独立包。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-25T16:06:42Z",
+      "dateLabel": "12月26日（北京时间） · 独立预览",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-worker",
+      "title": "claude-mem 修复长任务记录卡死及 Windows 工作者堆积",
+      "titleId": "claude-mem-worker-title",
+      "paragraphs": [
+        {
+          "text": "编程代理记忆扩展 claude-mem 17.20.6–17.20.8 减少每个事件启动 Git 的次数，为长轮次事件归档增加索引，并在终止卡住的 worker 后立即启动替代进程。",
+          "variant": ""
+        },
+        {
+          "text": "维护者在 7 万行的单轮测试中报告单事件查询 155→0.16 ms；属于归档查询而非模型生成提速。新版索引会在首次保存事件时创建。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-25T21:55:22Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "工作者恢复",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.8",
+          "icon": false
+        },
+        {
+          "label": "长轮次索引",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.7",
+          "icon": false
+        },
+        {
+          "label": "Windows 修复",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.6",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-2026-12-18",
+      "title": "mise 可按依赖来源生成升级 PR",
+      "titleId": "mise-2026-12-18-title",
+      "paragraphs": [
+        {
+          "text": "开发环境管理器 mise 2026.12.18 扩展实验性的 upgrade --pr，无额外分组配置时为各依赖来源建立独立 PR，并在 Cargo 和 npm 安全修复时允许跳过通常的版本等待期。",
+          "variant": ""
+        },
+        {
+          "text": "新增 mise nix lock/update 可管理公有输入的 flake.lock 而不安装 Nix。自动升级仍需审阅 PR，原有工作流切换前要核对权限、分组及旧 PR。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T10:46:39Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.18",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm-1-115-1",
+      "title": "LiteLLM 修复 Claude 5.6 多步工具调用签名错误",
+      "titleId": "litellm-1-115-1-title",
+      "paragraphs": [
+        {
+          "text": "模型 API 网关 LiteLLM 1.115.1 与 1.114.3 修复 Claude 在文本后再次思考并调用工具时的签名错误，覆盖 Anthropic、Bedrock 和部分 Responses API 多步调用场景。",
+          "variant": ""
+        },
+        {
+          "text": "同时恢复 pip 安装包缺失的管理界面资源。此前 LTS 已报道的 PgBouncer 空密码限制也适用于相应启用费用日志 sidecar 的新版部署。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T02:10:08Z",
+      "dateLabel": "12月25日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "1.115.1",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1",
+          "icon": false
+        },
+        {
+          "label": "1.114.3",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "vue-3-6-rc21",
+      "title": "Vue 3.6 RC21 增加不含 Vapor 的服务端运行时构建",
+      "titleId": "vue-3-6-rc21-title",
+      "paragraphs": [
+        {
+          "text": "Vue 3.6 新候选版加入不含 Vapor 的服务器端 runtime build，修复 Vapor 与虚拟 DOM 插槽过渡、KeepAlive 内容恢复以及 Suspense 中模板 ref 的设置时机。",
+          "variant": ""
+        },
+        {
+          "text": "采用 SSR、动态插槽或组件缓存的前端可重点做挂载、离开和 hydration 回归；这是 RC，不是正式稳定版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T08:05:44Z",
+      "dateLabel": "12月25日（北京时间） · 候选版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/vuejs/core/releases/tag/v3.6.0-rc.21",
+          "icon": false
+        },
+        {
+          "label": "该版本日志",
+          "url": "https://github.com/vuejs/core/blob/v3.6.0-rc.21/CHANGELOG.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys-0-104-3581",
+      "title": "PowerToys 开发预览修复快捷键和工作区设置",
+      "titleId": "powertoys-0-104-3581-title",
+      "paragraphs": [
+        {
+          "text": "Windows 增强工具 PowerToys 0.104.3581 开发预览改善 Keyboard Manager 的程序已运行处理选项，修复 PowerToys Run 在插件已卸载时查询历史失败，以及工作区管理员启动选项无法取消的问题。",
+          "variant": ""
+        },
+        {
+          "text": "还修复设置启动时的重载竞争和 Light Switch 窗口退出崩溃；仍为早期测试构建，并非稳定更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-25T16:52:44Z",
+      "dateLabel": "12月26日（北京时间） · 开发预览",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.104.3581",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "bambu-old-download",
+      "title": "Bambu Studio 将于 12 月 28 日撤下 2.8.4 及更早版本下载",
+      "titleId": "bambu-old-download-title",
+      "paragraphs": [
+        {
+          "text": "12 月 21 日拓竹团队公告，因持续中的专利诉讼，自 12 月 28 日起 GitHub Releases、Bambu Wiki 等官方渠道不再提供 Bambu Studio 2.8.4 及更早版本的下载。",
+          "variant": ""
+        },
+        {
+          "text": "已安装软件不会被删除或强制升级，源码仍公开。需要保留已验证的旧版用于重装者，可在截止前自行备份对应官方安装包、可编辑 3MF 和预设；安装包本身不保证离线局域网插件可独立恢复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21T12:22:35Z",
+      "dateLabel": "12月21日（北京时间） · 公告 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方公告及 FAQ",
+          "url": "https://github.com/bambulab/BambuStudio/issues/13814",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "immich-4-0-1",
+      "title": "Immich 4.0.1 明确 VectorChord 最低版本提高到 0.4",
+      "titleId": "immich-4-0-1-title",
+      "paragraphs": [
+        {
+          "text": "自托管相册 Immich 于 12 月 22 日（北京时间）发布 4.0.1，补充重大兼容变化：v4 不再支持 VectorChord 0.3，要求至少 0.4。另修复插件升级及部分大图、色彩处理问题。",
+          "variant": ""
+        },
+        {
+          "text": "从旧版升级前应确认数据库扩展和 PostgreSQL 镜像标签，备份数据库及媒体，并按官方 v4 迁移指南操作；不能仅凭容器启动判断索引迁移完成。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-21T18:21:58Z",
+      "dateLabel": "12月22日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/immich-app/immich/releases/tag/v4.0.1",
+          "icon": false
+        },
+        {
+          "label": "迁移指南",
+          "url": "https://immich.app/blog/v4-migration",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "freshrss-1-31-1",
+      "title": "FreshRSS 1.31.1 可订阅纯文本文件变更",
+      "titleId": "freshrss-1-31-1-title",
+      "paragraphs": [
+        {
+          "text": "自托管 RSS 阅读器 FreshRSS 12 月 24 日发布 1.31.1，可将纯文本文件作为订阅源并跟踪与前次内容的差异；降低部分 API、订阅刷新及 JSON 导入的内存占用。",
+          "variant": ""
+        },
+        {
+          "text": "同时包含网络抓取安全修复和 PHP 8.4+ SQLite 兼容修正。低配置服务器仍应观察真实内存峰值，不能直接推断容量。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T13:58:25Z",
+      "dateLabel": "12月24日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/FreshRSS/FreshRSS/releases/tag/1.31.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "netbird-0-86",
+      "title": "NetBird 0.86 将出口节点纳入访问策略",
+      "titleId": "netbird-0-86-title",
+      "paragraphs": [
+        {
+          "text": "基于 WireGuard 的组网工具 NetBird 12 月 24 日发布 0.86，出口节点成为独立管理资源，可通过访问策略限定使用者，并配置多个路由节点与故障切换。",
+          "variant": ""
+        },
+        {
+          "text": "目前新出口节点通过 API 管理，旧 0.0.0.0/0 路由不会自动转换。自托管部署升级时另注意 Traefik 安全修复和现有镜像不会自动更新。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T10:39:13Z",
+      "dateLabel": "12月24日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/netbirdio/netbird/releases/tag/v0.86.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
