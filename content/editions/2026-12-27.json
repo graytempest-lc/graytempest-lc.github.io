@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-27",
+  "editionDate": "2026-12-27",
+  "status": "published",
+  "title": "计算机热点日报｜Intel XMX 反量化扩展，Anacron 后门修复",
+  "description": "精选 15 条：Intel SYCL、Qwen Code、Ruby、开发工具与软件供应链安全。",
+  "editionLabel": "2026年12月27日 · 星期日",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：7 条为过去 24 小时发布的新进展，另补充 12 月 21 日至 25 日八条未报内容，重点留意 Anacron 与 PyMilvus 的安全公告。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；仅提供日期的来源保留官方日期。性能数据注明测试条件，预览与稳定版本分开。"
+  ],
+  "overview": [
+    {
+      "id": "llama-dense-xmx",
+      "title": "llama.cpp 扩展 Intel XMX 在线反量化与 F16 长上下文加速",
+      "category": "本地 AI"
+    },
+    {
+      "id": "qwen-code-0-32",
+      "title": "Qwen Code 0.32 让远程服务从已安装路径运行 Skills",
+      "category": "编程代理"
+    },
+    {
+      "id": "anacron-backdoor",
+      "title": "Ubuntu 与 Debian 修复 Anacron 本地提权后门",
+      "category": "系统安全"
+    },
+    {
+      "id": "pymilvus-supply-chain",
+      "title": "PyMilvus 两个恶意发行包已撤下，需排查项目锁文件",
+      "category": "供应链安全"
+    }
+  ],
+  "items": [
+    {
+      "id": "llama-dense-xmx",
+      "title": "llama.cpp 扩展 Intel XMX 在线反量化与 F16 长上下文加速",
+      "titleId": "llama-dense-xmx-title",
+      "paragraphs": [
+        {
+          "text": "b13717 预览版把 Intel SYCL 的在线反量化矩阵乘法从 MoE 扩展到密集模型，避免额外的大型临时缓冲及部分内核启动；b13724 另增加 Xe2 头维度 128 的 F16 KV 单 token 解码路径。",
+          "variant": ""
+        },
+        {
+          "text": "上游 B60 上 Qwen3.8-27B UD-Q4_K_XL、微批 512 首次提示 591.5→736.6 tok/s（+25%），tg32 不变；另一项 B60 测试 Glimmer 1.5 30B 在 131K F16 KV 下生成 15.90→19.19 tok/s，8K 无显著收益。不是昨天的 B70 Q8_0 测试。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-26T23:30:14Z",
+      "dateLabel": "12月27日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "b13717 技术说明",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32750",
+          "icon": false
+        },
+        {
+          "label": "b13724 发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13724",
+          "icon": false
+        },
+        {
+          "label": "F16 测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35447",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0-32",
+      "title": "Qwen Code 0.32 让远程服务从已安装路径运行 Skills",
+      "titleId": "qwen-code-0-32-title",
+      "paragraphs": [
+        {
+          "text": "编程代理 Qwen Code 不再在每轮复制 Skills，改为从原安装位置运行，保留相对导入、发现机制、授权和 hooks；新增 SSH_LOCAL 存储的会话 worktree 及 Web Shell 的 Agent Team 进度视图。",
+          "variant": ""
+        },
+        {
+          "text": "这是包含破坏性变化的正式版。依赖每轮临时 Skill 副本的自建 serve 集成应测试；一次性运行的子代理继承本轮模式并逐个检查工具调用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-26T07:10:05Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-native-preview10",
+      "title": "OpenCode 推出 Rust 终端客户端第十个预览",
+      "titleId": "opencode-native-preview10-title",
+      "paragraphs": [
+        {
+          "text": "opencode-native 是使用原有 OpenCode 服务的 Rust 终端客户端。新版修复全局插件路径中的 home 缩写、ACP 结束事件里的文本和思考内容，以及重定向时 API 输出额外换行。",
+          "variant": ""
+        },
+        {
+          "text": "附带 OpenCode 2.6.7 服务，适合并行试用而非替换稳定客户端。项目称 Linux x64 已交互测试、Linux 和 Windows CI 测试通过，尚未交互验证全部平台。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-26T12:11:03Z",
+      "dateLabel": "12月26日（北京时间） · 预览版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "comfyui-frontend-1-62-4",
+      "title": "ComfyUI 前端 1.62.4 回移桌面连接及工作流恢复修复",
+      "titleId": "comfyui-frontend-1-62-4-title",
+      "paragraphs": [
+        {
+          "text": "维护分支 1.62.4 发布回移补丁：打开的资源文件夹不再列出已删除结果，Agent 草稿中的非 GUID 子图插槽可重新打开工作流，事件连接拒绝 token 时可向 Desktop 请求新 token。",
+          "variant": ""
+        },
+        {
+          "text": "仍使用 1.62 系列的环境可核对实际前端版本；这是旧分支回移，不是 1.63 或后端 0.50 的新功能。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-26T17:11:05Z",
+      "dateLabel": "12月27日（北京时间） · 维护版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v1.62.4",
+          "icon": false
+        },
+        {
+          "label": "桌面连接回移",
+          "url": "https://github.com/Comfy-Org/ComfyUI_frontend/pull/26035",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-canary-reconnect",
+      "title": "Hermes Agent 测试构建优先恢复正在查看的对话",
+      "titleId": "hermes-canary-reconnect-title",
+      "paragraphs": [
+        {
+          "text": "12 月 26 日晚的 Hermes Agent 1.1.1 Canary 改进桌面重连回放的分页与当前对话优先级；Gateway 对超过 256 KiB 的回放改用重新加载，并调整上下文压缩内部结构。",
+          "variant": ""
+        },
+        {
+          "text": "官方记录 macOS ARM64 与 Windows x64/ARM64 原生安装及聊天冒烟测试通过；这不是稳定版新增功能，也没有证明长对话性能或 Windows 10 普遍兼容。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-26T21:33:59Z",
+      "dateLabel": "12月27日（北京时间） · Canary",
+      "sources": [
+        {
+          "label": "官方测试发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T205946Z-v1.1.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-2026-12-19",
+      "title": "mise 新增项目级 Nix 开发环境自动加载",
+      "titleId": "mise-2026-12-19-title",
+      "paragraphs": [
+        {
+          "text": "开发环境管理器 mise 2026.12.19 可在项目 mise.toml 中声明实验性 flake shell，在激活或运行工具时载入预备环境，并新增审计所有已安装版本的 audit --inactive。",
+          "variant": ""
+        },
+        {
+          "text": "Flake 方案目前仅 Linux/macOS，项目本身的 tools/env 优先，shellHook 不运行；还改善 dotfiles 部分应用与沙箱中的清理，更新已有配置前查看兼容变动。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-26T10:46:17Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.19",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-17-20-9",
+      "title": "claude-mem 改善大型仓库多工作树的记忆读取",
+      "titleId": "claude-mem-17-20-9-title",
+      "paragraphs": [
+        {
+          "text": "17.20.9 重新使用项目记忆存在性查询的索引，使新会话优先于后台缓存刷新，并只保留每个分支最新的缓存块；已计费但不可用的观察请求不再重复发送同样的工作。",
+          "variant": ""
+        },
+        {
+          "text": "针对多个分支和 worktree 的大数据库能减少会话启动等待；每个活跃 worktree 仍可能触发重建，项目明确还有待解决的问题。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-26T15:33:01Z",
+      "dateLabel": "12月26日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "anacron-backdoor",
+      "title": "Ubuntu 与 Debian 修复 Anacron 本地提权后门",
+      "titleId": "anacron-backdoor-title",
+      "paragraphs": [
+        {
+          "text": "12 月 25 日 Canonical 公布 USN-9926-1：Anacron 定时任务组件的一段代码含隐藏后门，可能让本地攻击者以管理员权限执行程序（CVE-2026-159651）。",
+          "variant": ""
+        },
+        {
+          "text": "Ubuntu 26.10 修复包为 2.3-50ubuntu1.1；Debian forky/sid 为 2.3-53.1。Ubuntu 26.04/24.04/22.04 LTS 与 Debian bookworm/trixie 未受该后门影响。对应受影响机器应通过官方更新源升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月25日 · 安全公告 · 近7日补充",
+      "sources": [
+        {
+          "label": "Ubuntu 公告",
+          "url": "https://ubuntu.com/security/notices/USN-9926-1",
+          "icon": false
+        },
+        {
+          "label": "Ubuntu 版本状态",
+          "url": "https://ubuntu.com/security/CVE-2026-159651",
+          "icon": false
+        },
+        {
+          "label": "Debian 安全追踪",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "pymilvus-supply-chain",
+      "title": "PyMilvus 两个恶意发行包已撤下，需排查项目锁文件",
+      "titleId": "pymilvus-supply-chain-title",
+      "paragraphs": [
+        {
+          "text": "Milvus 12 月 24 日公布：12 月 22 日 Python SDK 的 CI 账号遭未经授权使用，正式 PyPI 3.0.6、TestPyPI 3.1.0rc122 及特定时间的 master 源码安装受到影响。官方调查尚无数据成功外传证据。",
+          "variant": ""
+        },
+        {
+          "text": "无需导入模块即可核对安装版本；受影响环境升级已核验的 3.0.7、重建镜像和环境并清理缓存；若曾导入或无法确认，轮换当时环境可访问的凭据。Milvus 服务端及其他语言 SDK 不受此次事件影响。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月24日 · 安全公告 · 近7日补充",
+      "sources": [
+        {
+          "label": "Milvus 官方公告",
+          "url": "https://blog.milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ruby-4-1",
+      "title": "Ruby 4.1 正式发布，Windows 支持 YJIT",
+      "titleId": "ruby-4-1-title",
+      "paragraphs": [
+        {
+          "text": "12 月 25 日 Ruby 4.1.0 正式发布，MSVC x64/ARM64 Windows 获得 YJIT 及官方二进制，ZJIT 在其他支持平台可用于生产尝试；引入 Ractor 各自的垃圾回收，并扩展后量子密码支持。",
+          "variant": ""
+        },
+        {
+          "text": "官方 railsbench 报告约 96 MB，较 4.0 低 16%；不是所有应用的统一内存表现。64 位 Windows C 扩展需注意重建，ZJIT 仍不等于 Windows YJIT。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月25日 · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "Ruby 官方公告",
+          "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "dify-1-21-1",
+      "title": "Dify 1.21.1 允许 Codex 与 Claude Code 接入自托管工作区",
+      "titleId": "dify-1-21-1-title",
+      "paragraphs": [
+        {
+          "text": "12 月 25 日发布的 AI 工作流平台 Dify 新增 Beta 编程代理插件，可构建、测试草稿并审批发布；MCP OAuth 可授予工作区范围的只读或读写访问，仍受用户角色权限限制。",
+          "variant": ""
+        },
+        {
+          "text": "自托管滚动升级必须先升级工作流恢复 worker、回滚时最后降级。旧 1.21.0 worker 无法读取新版 v4 暂停检查点；定制 Web 部署也需检查 Vite/Hono 新启动流程。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": "2026-12-25T04:20:58Z",
+      "dateLabel": "12月25日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "localai-5-3-1",
+      "title": "LocalAI 5.3.1 修复推理后端内存和模型授权",
+      "titleId": "localai-5-3-1-title",
+      "paragraphs": [
+        {
+          "text": "本地模型 API 服务 LocalAI 的 5.3.1 补丁让 llama.cpp 后端先为提示缓存和检查点预留主机内存；并修复路由模型绕过用户可用模型列表或配额的问题。",
+          "variant": ""
+        },
+        {
+          "text": "仅升级服务器不包含后端内存补丁，各 worker 还需更新相应后端。低内存时大型表回退到文件映射，首次读取可能更慢；需核对输出设置和配额变化。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-23T17:11:33Z",
+      "dateLabel": "12月24日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.3.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hugo-0-173-1",
+      "title": "Hugo 0.173.1 收紧主题模板和配置的安全边界",
+      "titleId": "hugo-0-173-1-title",
+      "paragraphs": [
+        {
+          "text": "静态站点生成器 Hugo 的补丁阻止模板访问反射类型，并阻止主题设置受限制的配置项，修正增量重建日期检测及内容筛选。",
+          "variant": ""
+        },
+        {
+          "text": "维护者特别建议使用不可信主题的用户关注安全更新。升级后先重新生成站点并检查主题、资源和筛选行为。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T13:26:10Z",
+      "dateLabel": "12月24日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/gohugoio/hugo/releases/tag/v0.173.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "smolagents-1-26-2",
+      "title": "smolagents 隔离每个 GradioUI 浏览器会话",
+      "titleId": "smolagents-1-26-2-title",
+      "paragraphs": [
+        {
+          "text": "Hugging Face 的轻量代理框架 smolagents 1.26.2 将每个浏览器会话的 agent、记忆、执行器及上传子目录分离，并将界面默认分享设为关闭。",
+          "variant": ""
+        },
+        {
+          "text": "远程沙箱或自定义执行器不能再直接传入单个既有 agent，需要改为创建新 agent 的工厂函数。原始 agent 的状态也不会自动复制；MCP extra 暂时固定在 2.x 以下。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": "2026-12-24T09:12:52Z",
+      "dateLabel": "12月24日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "adguardhome-1-0-3",
+      "title": "AdGuard Home 1.0.3 修补 DNS 上游配置泄漏",
+      "titleId": "adguardhome-1-0-3-title",
+      "paragraphs": [
+        {
+          "text": "网络 DNS 过滤器 AdGuard Home 1.0.3 修复上游文件内容可能泄漏到 Web 界面与日志的问题，加入 ML-DSA 证书支持，并修正 ClientID 大小写导致的访问控制误判。",
+          "variant": ""
+        },
+        {
+          "text": "自托管实例使用上游配置文件时优先升级，检查有访问权的历史日志及管理界面；ML-DSA 证书支持不意味着所有客户端连接自动使用后量子算法。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-21",
+      "eventDate": "2026-12-21",
+      "sourcePublishedAt": "2026-12-21T14:03:28Z",
+      "dateLabel": "12月21日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
