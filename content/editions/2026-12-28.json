@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-28",
+  "editionDate": "2026-12-28",
+  "status": "published",
+  "title": "计算机热点日报｜HBM4E 提前量产，llama.cpp BF16 与低比特解码",
+  "description": "精选 15 条：HBM4E、llama.cpp、Ling 3.3、编程工具、同步与供应链安全。",
+  "editionLabel": "2026年12月28日 · 星期一",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：8 条过去 24 小时发布的新进展，另有 12 月 27 日官方日期的 HBM4E 量产公告；补充 12 月 21 日至 26 日六条未报内容。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；仅提供日期的来源保留官方日期。性能数据注明测试条件，预览与稳定版本分开。"
+  ],
+  "overview": [
+    {
+      "id": "sk-hynix-hbm4e",
+      "title": "SK 海力士提前量产 32GB HBM4E",
+      "category": "芯片硬件"
+    },
+    {
+      "id": "llama-bf16-iq",
+      "title": "llama.cpp 新增可选 BF16 激活和 Vulkan 低比特解码优化",
+      "category": "本地 AI"
+    },
+    {
+      "id": "claude-mem-endless",
+      "title": "claude-mem 17.21 增加长会话工具结果压缩",
+      "category": "编程代理"
+    },
+    {
+      "id": "adoptium-supply-chain",
+      "title": "Adoptium 调查构建与发布基础设施安全事件",
+      "category": "供应链安全"
+    }
+  ],
+  "items": [
+    {
+      "id": "sk-hynix-hbm4e",
+      "title": "SK 海力士提前量产 32GB HBM4E",
+      "titleId": "sk-hynix-hbm4e-title",
+      "paragraphs": [
+        {
+          "text": "SK 海力士 12 月 27 日宣布，8 层 32GB HBM4E 开始量产。采用 1c DRAM、12nm 基底芯片和改进 MR-MUF 封装，厂商称每引脚超过 16Gbps，相比 HBM4 能效提升超过 20%。",
+          "variant": ""
+        },
+        {
+          "text": "目前为下一代 AI 加速器供货与客户认证阶段；此前 12 层 48GB 样品已于 6 月交付。这不等于消费级显卡上市或显存降价。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月27日 · 官方量产公告",
+      "sources": [
+        {
+          "label": "SK 海力士公告",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-bf16-iq",
+      "title": "llama.cpp 新增可选 BF16 激活和 Vulkan 低比特解码优化",
+      "titleId": "llama-bf16-iq-title",
+      "paragraphs": [
+        {
+          "text": "b13733 增加默认关闭的 BF16 激活选项，针对 Llama、Qwen3.5 系列及实验 Qwen4 架构，要求支持 BF16 的 CUDA GPU 完整卸载模型与 KV。b13729 为 Vulkan 多种 IQ2/IQ3/IQ4 量化加入整数点积解码。",
+          "variant": ""
+        },
+        {
+          "text": "上游 RTX 5090 的 Qwen4-35B-A3B UD-Q4_K_M 测试 pp2048 12636→13597 tok/s（+7.6%），tg128 基本不变；DGX Spark 该模型 +35.9%。BF16 不支持低于计算能力 8.0 的设备，也不适用于 MoE 缓存或 CPU 混合卸载。Vulkan RTX 3090 上 Qwen3.8-27B UD-IQ2 生成加快 21–25%，AMD 单 token IQ2/IQ3 因回退测试仍保留旧路径；不能外推其他设备。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T14:53:51Z",
+      "dateLabel": "12月27日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+          "icon": false
+        },
+        {
+          "label": "BF16 评测与限制",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33975",
+          "icon": false
+        },
+        {
+          "label": "Vulkan 测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34121",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-endless",
+      "title": "claude-mem 17.21 增加长会话工具结果压缩",
+      "titleId": "claude-mem-endless-title",
+      "paragraphs": [
+        {
+          "text": "Endless Mode 在工具工作已有记忆摘要后，将完成的调用和返回值缩成时间线记录，保留用户和模型原话，默认关闭。Claude Code 可由插件实现；Codex 等可通过新增本地 Wire Gateway 接入。",
+          "variant": ""
+        },
+        {
+          "text": "项目的保存基准中相同练习成本从 1.28 美元降至 0.42 美元，但部分短 Codex 会话成本反而会上升。代理网关涉及请求和凭据，安装不会自动连接；启用前审查数据流、权限和订阅适用性。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T05:03:43Z",
+      "dateLabel": "12月27日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-backup-nightly",
+      "title": "Qwen Code 夜间构建加入加密快照引擎",
+      "titleId": "qwen-code-backup-nightly-title",
+      "paragraphs": [
+        {
+          "text": "新版包含独立加密快照的内部引擎及不覆盖既有对象的目录存储，支持大文件流式处理，完整清单发布后才显示快照；同时包含模型 ID 原位修改和引用迁移。",
+          "variant": ""
+        },
+        {
+          "text": "备份引擎尚未接入自动定时备份，要求硬链接并单独保存恢复密钥。贡献者报告 Linux 合成数据测试 43/43，Windows、NAS、断电恢复未测；不要当成稳定的成品备份功能。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-27T22:03:57Z",
+      "dateLabel": "12月28日（北京时间） · Nightly",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
+          "icon": false
+        },
+        {
+          "label": "备份引擎设计与测试",
+          "url": "https://github.com/QwenLM/qwen-code/pull/22560",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-inbox-batch",
+      "title": "Hermes Agent 测试版减少收件箱查询并恢复旧会话",
+      "titleId": "hermes-inbox-batch-title",
+      "paragraphs": [
+        {
+          "text": "12 月 27 日测试构建把收件箱会话摘要读取合并至两次 SQL 查询，加快 Web 条件 JSON 响应，并修复旧构建已轮转会话的读取恢复及模型授权范围。",
+          "variant": ""
+        },
+        {
+          "text": "官方记录 macOS ARM64、Windows x64/ARM64 的原生安装和聊天冒烟测试通过；不是稳定版的吞吐量实测，不保证全部平台长会话表现。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T07:22:30Z",
+      "dateLabel": "12月27日（北京时间） · Canary",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-agent-plugins",
+      "title": "mise 2026.12.20 提供编程助手项目环境插件",
+      "titleId": "mise-agent-plugins-title",
+      "paragraphs": [
+        {
+          "text": "开发环境管理器 mise 提供 OpenCode、Pi 原生插件，让 Bash 命令带上项目指定工具及环境；Codex、Copilot CLI 与 Cursor 获得共享 Skill。代理执行、嵌套命令和 MCP 都要求项目已获信任。",
+          "variant": ""
+        },
+        {
+          "text": "未自动安装工具或信任目录，旧 mise 不支持新的信任参数。适合用项目锁定环境减少助手的 Node 或 Python 版本偏差；Nix 功能仍为实验。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T13:11:00Z",
+      "dateLabel": "12月27日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.20",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "syncthing-2-2-1-rc2",
+      "title": "Syncthing 2.2.1 RC2 加固文件同步边界",
+      "titleId": "syncthing-2-2-1-rc2-title",
+      "paragraphs": [
+        {
+          "text": "设备间文件同步程序 Syncthing 增加限制文件系统访问的 os.Root，提升大多数连接的最低 TLS 版本至 TLS 1.3，允许关闭跨目录块复用，并修复 Unicode 路径大小写与 Windows Lchown 行为。",
+          "variant": ""
+        },
+        {
+          "text": "旧端点与复杂字符路径应先用独立测试目录验证；这是候选版，不建议未备份就替换生产同步程序。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T08:38:35Z",
+      "dateLabel": "12月27日（北京时间） · 候选版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/syncthing/syncthing/releases/tag/v2.2.1-rc.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hugo-0-173-2",
+      "title": "Hugo 0.173.2 修复中文单字搜索及源码映射读取",
+      "titleId": "hugo-0-173-2-title",
+      "paragraphs": [
+        {
+          "text": "静态站点生成器 Hugo 修复 CJK 单字查询、带重音字符、短语跨字段误匹配和索引输出不确定性；ESBuild 读取输入 source map 被限制到允许路径，主题不能再设置 enableInlineShortcodes。",
+          "variant": ""
+        },
+        {
+          "text": "使用中文站内搜索和第三方主题值得重新构建验证；此前 0.173.1 的安全补丁未包含这些新增修复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T15:22:19Z",
+      "dateLabel": "12月27日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/gohugoio/hugo/releases/tag/v0.173.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "langfuse-4-106",
+      "title": "Langfuse 4.106 推进会话级自动评估基础设施",
+      "titleId": "langfuse-4-106-title",
+      "paragraphs": [
+        {
+          "text": "AI 应用观测平台新增按会话匹配评估规则、缓冲活动、Redis 活动记录与空闲会话调度，另完善跨项目访问拒绝的测试。",
+          "variant": ""
+        },
+        {
+          "text": "摄取路径要求项目位于会话评估白名单，且启用事件调度；这是后端能力推进，并不代表所有项目已经能使用完整会话评估界面。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T07:14:49Z",
+      "dateLabel": "12月27日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0",
+          "icon": false
+        },
+        {
+          "label": "会话评估处理门控",
+          "url": "https://github.com/langfuse/langfuse/pull/22404",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ling-3-3-flash",
+      "title": "蚂蚁 Ling-3.3-flash 开放 560B 原生多模态模型",
+      "titleId": "ling-3-3-flash-title",
+      "paragraphs": [
+        {
+          "text": "官方仓库 12 月 24 日上传权重、25 日更新模型卡与 SGLang 使用说明。MIT 许可，560B 总参数、每 token 激活 25B，支持文本、图片和视频输入以及 100 万 token 上下文。另有 DSpark 草稿模型用于推测解码。",
+          "variant": ""
+        },
+        {
+          "text": "官方 SGLang 方案包括 4×GB300 或 8×B200/H200；25B 激活不等于 25B 权重内存需求。不要把服务器方案当成单张消费级卡可运行的证明。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月25日 · 模型卡与权重 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方模型卡",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "icon": false
+        },
+        {
+          "label": "版本记录",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+          "icon": false
+        },
+        {
+          "label": "DSpark 草稿模型",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "adoptium-supply-chain",
+      "title": "Adoptium 调查构建与发布基础设施安全事件",
+      "titleId": "adoptium-supply-chain-title",
+      "paragraphs": [
+        {
+          "text": "12 月 24 日 Adoptium 基础设施仓库收到机器人账号疑似被入侵的报告。项目官网现已确认 API 恢复、受影响的秘密凭据已轮换，仍在验证系统完整性。",
+          "variant": ""
+        },
+        {
+          "text": "近期自动获取 Temurin 的 CI 应核对来源及官方校验信息，关注调查结论；事件涉及发布基础设施，不等同于已证实所有 JDK 二进制受污染。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月24日 · 安全事件 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方事件更新",
+          "url": "https://adoptium.net/",
+          "icon": false
+        },
+        {
+          "label": "事件报告",
+          "url": "https://github.com/adoptium/infrastructure/issues/4634",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "edge-tts-7-4-3",
+      "title": "edge-tts 7.4.3 改善中文断句和 Windows 编码",
+      "titleId": "edge-tts-7-4-3-title",
+      "paragraphs": [
+        {
+          "text": "通过 Edge 在线语音服务合成语音的 Python 工具，长中文和日文改在标点之后拆分文本；Windows 管道输入及字幕输出使用 UTF-8，提前停止流式请求会取消剩余工作。",
+          "variant": ""
+        },
+        {
+          "text": "空白文本现在抛出 NoAudioReceived，而非静默生成空文件；已有脚本需处理异常，输入改为 UTF-8。不是本地离线 TTS。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "sourcePublishedAt": "2026-12-26T08:35:31Z",
+      "dateLabel": "12月26日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/rany2/edge-tts/releases/tag/7.4.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mistral-vibe-3-2-9",
+      "title": "Mistral Vibe 3.2.9 修复长任务及敏感文件确认",
+      "titleId": "mistral-vibe-3-2-9-title",
+      "paragraphs": [
+        {
+          "text": "Mistral 的终端编程代理修复 /goal 长任务仅汇报进度时过早停止、GIF 上下文使后续对话失败，以及部分 Git 读取敏感文件的授权判断。Unix 无界面 CLI 成功退出后默认保留启动的后台服务。",
+          "variant": ""
+        },
+        {
+          "text": "已有脚本若依赖退出时停止服务，应设置 headless_keep_processes=false；敏感操作仍需按实际权限确认。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-23T11:35:35Z",
+      "dateLabel": "12月23日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "containerd-2-4-4",
+      "title": "containerd 维护版发布运行时安全修复",
+      "titleId": "containerd-2-4-4-title",
+      "paragraphs": [
+        {
+          "text": "容器运行时 2.4.4 包含三项安全补丁（CVE-2026-53490、CVE-2026-156993、CVE-2026-156994），修复并发镜像拉取的竞态、默认 conf.d 导入遗漏和 shim 清理泄漏。",
+          "variant": ""
+        },
+        {
+          "text": "自托管容器和 Kubernetes 节点需确认所用分支及发行版补丁；优先通过既有供应链更新，先核对自定义配置、镜像拉取和运行中工作负载。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "sourcePublishedAt": "2026-12-22T21:31:15Z",
+      "dateLabel": "12月23日（北京时间） · 安全维护版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/containerd/containerd/releases/tag/v2.4.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qdrant-1-21",
+      "title": "Qdrant 1.21 默认启用 PiPNN 加速向量索引构建",
+      "titleId": "qdrant-1-21-title",
+      "paragraphs": [
+        {
+          "text": "向量数据库 Qdrant 默认启用 PiPNN 构建 HNSW 索引，并提供索引算法和构建投入参数；新增分片重评分策略、稀疏近似搜索及批量查询逐条错误处理。",
+          "variant": ""
+        },
+        {
+          "text": "官方称索引构建可快数倍，但具体取决于数据和配置。对已有检索服务先比较构建耗时、内存及召回率，不能将索引构建提速等同于所有查询加速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "sourcePublishedAt": "2026-12-21T17:30:50Z",
+      "dateLabel": "12月22日（北京时间） · 正式版 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
