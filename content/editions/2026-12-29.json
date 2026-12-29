@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-29",
+  "editionDate": "2026-12-29",
+  "status": "published",
+  "title": "计算机热点日报｜llama.cpp 长对话缓存，Gitea 29",
+  "description": "精选15条：长对话缓存、MoE、Unsloth、本地工具、代码托管及安全更新。",
+  "editionLabel": "2026年12月29日 · 星期二",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：13 条过去 24 小时发布的新进展，另补充 12 月 25 日、27 日两条未报内容。已对照近 7 期去重。",
+    "有准确发布时间的来源换算为北京时间；仅提供日期的来源保留官方日期。性能数据注明测试条件，预览与稳定版本分开。"
+  ],
+  "overview": [
+    {
+      "id": "llama-chat-switch-cache",
+      "title": "llama.cpp 减少长对话来回切换时的重复预填充",
+      "category": "本地 AI"
+    },
+    {
+      "id": "unsloth-ud35-studio",
+      "title": "Unsloth Beta 推出 Dynamic v3.5 量化及统一创作界面",
+      "category": "本地 AI"
+    },
+    {
+      "id": "gitea-29",
+      "title": "Gitea 29 自托管代码平台加入合并队列及不可变发布",
+      "category": "开发平台"
+    },
+    {
+      "id": "mcp-git-redact",
+      "title": "Git MCP Server 2026.12.25 修复错误响应凭据泄漏",
+      "category": "供应链安全"
+    }
+  ],
+  "items": [
+    {
+      "id": "llama-chat-switch-cache",
+      "title": "llama.cpp 减少长对话来回切换时的重复预填充",
+      "titleId": "llama-chat-switch-cache-title",
+      "paragraphs": [
+        {
+          "text": "相似度选中的推理槽位在切换对话时，若新提示不包含上一条用户消息且至少会丢失 256 token，新增保存旧提示状态的逻辑；普通连续对话不触发额外保存。",
+          "variant": ""
+        },
+        {
+          "text": "上游用 Qwen3.8-27B 两条约 21K token 对话共享 14.5K 系统提示，仅使用 RAM 缓存交替测试：每次切换重新处理约 7000→25 token，每轮 2.7–4.1→1.2–1.7 秒，贪心输出一致。不是生成提速或缩短思考，也未验证 LM Studio。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T09:13:23Z",
+      "dateLabel": "12月28日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13744",
+          "icon": false
+        },
+        {
+          "label": "实现与测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35898",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-moe-host-tier",
+      "title": "llama.cpp 为超内存 MoE 模型新增分级专家缓存",
+      "titleId": "llama-moe-host-tier-title",
+      "paragraphs": [
+        {
+          "text": "在 GGUF 磁盘文件与 GPU 专家缓存之间加入可配置的 RAM 层，并纳入自动内存分配；未命中分别从内存或磁盘读取专家。",
+          "variant": ""
+        },
+        {
+          "text": "上游 RTX PRO 6000 Blackwell 96GB、NVMe、28GiB 主机内存限额下，Qwen3.5-35B-A3B Q8_0，23.6GiB RAM 层得 23.8 tok/s，无 RAM 层的页缓存 21.9、直接 I/O 13.4 tok/s。此为特定受限测试，Windows、其他后端与多 GPU 未验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T15:04:56Z",
+      "dateLabel": "12月28日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
+          "icon": false
+        },
+        {
+          "label": "分级缓存测试",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33248",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-minicpm-o-55",
+      "title": "llama.cpp 接入 MiniCPM-o 5.5 的文本和视觉",
+      "titleId": "llama-minicpm-o-55-title",
+      "paragraphs": [
+        {
+          "text": "新增 MiniCPM-o 5.5 GGUF 文本及视觉转换、mtmd 图像投影器和多模态使用说明。模型采用 Qwen3.5 MoE 语言部分与 MiniCPM-V 视觉结构。",
+          "variant": ""
+        },
+        {
+          "text": "此次仅支持文本和视觉，没有接入音频输入或语音合成，原 checkpoint 也无 MTP 权重。不要把模型的全模态能力等同于该后端的支持范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-28T21:49:10Z",
+      "dateLabel": "12月29日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+          "icon": false
+        },
+        {
+          "label": "技术实现",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35686",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-ud35-studio",
+      "title": "Unsloth Beta 推出 Dynamic v3.5 量化及统一创作界面",
+      "titleId": "unsloth-ud35-studio-title",
+      "paragraphs": [
+        {
+          "text": "新 Qwen4-35B-A3B GGUF 使用 Dynamic v3.5，项目称在其 Terminal Bench 4.1 及五项基准中保留更多 BF16 能力，另整合图像、视频、音频页面和备份恢复、网络访问规则。",
+          "variant": ""
+        },
+        {
+          "text": "官方称部分 12–16GB NVIDIA GPU 的 Qwen4 长提示读取最高 1.7 倍；这是项目测试而非通用推理速度。较早版本可继续使用，评估量化时固定任务、上下文和硬件。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T15:48:55Z",
+      "dateLabel": "12月28日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hermes-1-1-2",
+      "title": "Hermes Agent 1.1.2 正式版增加文件历史与定时任务建议试验",
+      "titleId": "hermes-1-1-2-title",
+      "paragraphs": [
+        {
+          "text": "跨桌面、CLI、Docker 和 Cloud 的正式补丁汇集此前预览更新，含桌面文件历史预览、比较与恢复、Windows 主机保存 SSH 连接及待确认记忆变动。",
+          "variant": ""
+        },
+        {
+          "text": "定时建议只在同意共享使用指标的新安装中随机一半显示，用户批准前不会保存；现有安装和消息渠道不参与。发布注明 Linux 桌面一项 E2E 失败被豁免，跨机器浏览器聊天还有已知连接问题。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T02:40:07Z",
+      "dateLabel": "12月28日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0331",
+      "title": "Qwen Code 0.33.1 正式版支持模型标识迁移和会话审批列表",
+      "titleId": "qwen-code-0331-title",
+      "paragraphs": [
+        {
+          "text": "配置供应商时重新按 0.28 设置结构保存，密钥通过环境变量引用；Web Shell 与 SDK 支持在原处改模型 ID 并原子迁移引用，托管会话可显示待批准项和问题。",
+          "variant": ""
+        },
+        {
+          "text": "新 CLI 可构建为无需 Node/Bun 的自包含可执行文件，构建目标为 macOS ARM64 和 Linux x64/ARM64 glibc，不是 Windows 原生 AOT 已正式分发的证明。昨天的备份引擎已进正式版但仍未启用自动备份。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T03:28:24Z",
+      "dateLabel": "12月28日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-2026-12-22",
+      "title": "OpenClaw 正式版改善重启后代理恢复与提醒时区",
+      "titleId": "openclaw-2026-12-22-title",
+      "paragraphs": [
+        {
+          "text": "Gateway 重启后可恢复运行中的子代理并送达结果，长聊天压缩保留首条消息，定时任务不再漏掉网关启动时到期的运行；一次提醒使用指定时区而非误按 UTC。",
+          "variant": ""
+        },
+        {
+          "text": "面向常驻自动化和多对话服务；升级前备份配置并检查旧提醒、任务恢复和跨设备连接，尤其不要假定所有中断都能自动恢复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T05:32:38Z",
+      "dateLabel": "12月28日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22",
+          "icon": false
+        },
+        {
+          "label": "详细更新",
+          "url": "https://docs.openclaw.ai/releases/2026.12.22",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "sing-box-netbird",
+      "title": "sing-box 1.15 Beta 7 增加 NetBird 端点及 DNS",
+      "titleId": "sing-box-netbird-title",
+      "paragraphs": [
+        {
+          "text": "网络代理 sing-box 增加 NetBird 端点与 DNS 服务器配置，可接入基于 WireGuard 的设备互联网络；DNS 规则增加 ip_match_ptr，可匹配反向解析查询中的 IP。",
+          "variant": ""
+        },
+        {
+          "text": "仅测试版，稳定线同期为 1.14.12。既有 VPS 或代理路由不必仅为此升级；先在独立配置验证端点、DNS 及访问控制。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T15:13:58Z",
+      "dateLabel": "12月28日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7",
+          "icon": false
+        },
+        {
+          "label": "NetBird 端点文档",
+          "url": "https://sing-box.sagernet.org/configuration/endpoint/netbird/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mise-dep-compose",
+      "title": "mise 2026.12.21 扩展自动依赖更新到 Compose 与 Git 子模块",
+      "titleId": "mise-dep-compose-title",
+      "paragraphs": [
+        {
+          "text": "实验性依赖更新可处理 Compose 镜像、Git 子模块和 Nix flake 输入，并在更新 PR 附上发行说明、处理冲突。Nix 工具扩展至 Linux ARM64；Windows 安全模式避免未经审核项目指向的网络共享。",
+          "variant": ""
+        },
+        {
+          "text": "部分行为有破坏性变化；本地构建和使用变量的 Compose 镜像会被跳过，更新 PR 功能仍实验性。建议先审阅差异，不默认合并升级。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T11:33:57Z",
+      "dateLabel": "12月28日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/jdx/mise/releases/tag/v2026.12.21",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "gitea-29",
+      "title": "Gitea 29 自托管代码平台加入合并队列及不可变发布",
+      "titleId": "gitea-29-title",
+      "paragraphs": [
+        {
+          "text": "新增 PR 合并队列、逐提交审查、私有 Terraform 模块仓库、Runner 分组和不可变发布，以及附件 SHA-256 记录。",
+          "variant": ""
+        },
+        {
+          "text": "重大版本移除旧 OpenID 2.0 草案、SSH DSA、本地路径仓库迁移，并重做 Wiki 和出站策略。自托管先备份数据库及仓库并验证认证、Wiki、镜像迁移和 Runner。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-28T16:25:28Z",
+      "dateLabel": "12月29日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/go-gitea/gitea/releases/tag/v29.0.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ladybird-2026-52-1",
+      "title": "Ladybird 浏览器修复地址栏与安全隔离",
+      "titleId": "ladybird-2026-52-1-title",
+      "paragraphs": [
+        {
+          "text": "独立浏览器引擎更新避免慢导航时地址栏提前显示目标地址，阻止网站打开浏览器专用页面；权限弹窗退出全屏，同时加强 blob URL、弹窗及 HTTPS 代理证书的隔离。",
+          "variant": ""
+        },
+        {
+          "text": "也修复动态页面、字体加载及标签页进程异常导致的崩溃。官方更新覆盖 macOS 和 Linux，不代表已经可当作所有平台生产浏览器。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T00:23:56Z",
+      "dateLabel": "12月28日（北京时间） · 开发版本",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-18",
+      "title": "claude-mem 18 修正子代理会话归属并扩展个人记忆",
+      "titleId": "claude-mem-18-title",
+      "paragraphs": [
+        {
+          "text": "新增可选个人记忆文件入口，并修正子代理发现与摘要绑定正确会话、分支、轮次；归档对话检索覆盖中文、日文和韩文，OpenCode/Pi 分支匹配改善。",
+          "variant": ""
+        },
+        {
+          "text": "个人记忆需用户选择开放内容，不能仅凭本地文件形式推定所有处理均离线；18.0.1 另修复 macOS Keychain 连接中断后的 worker 恢复。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T04:24:36Z",
+      "dateLabel": "12月28日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.0",
+          "icon": false
+        },
+        {
+          "label": "18.0.1 补丁",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "ha-2026-12-4",
+      "title": "Home Assistant 2026.12.4 改善 IMAP 和 MQTT 集成稳定性",
+      "titleId": "ha-2026-12-4-title",
+      "paragraphs": [
+        {
+          "text": "智能家居平台修复 IMAP 连接失败与配置检查后的资源关闭，重新认证前重试被拒登录，修复界面设置的 MQTT JSON 灯具颜色模式、Hue 桥连接释放及 LIFX 亮度变化时的效果。",
+          "variant": ""
+        },
+        {
+          "text": "属于现有集成的维护修复，不新增通用设备兼容性承诺。自托管更新后关注相关自动化、灯具状态与邮箱连接。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-28T19:50:05Z",
+      "dateLabel": "12月29日（北京时间） · 维护版",
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://github.com/home-assistant/core/releases/tag/2026.12.4",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "asahi-linux-74",
+      "title": "Asahi Linux 报告 Apple M3 硬件虚拟化上游进展",
+      "titleId": "asahi-linux-74-title",
+      "paragraphs": [
+        {
+          "text": "12 月 27 日 Linux 7.4 进度报告：团队向上游提交 M3 系列 KVM 硬件虚拟化补丁、M5 初始设备树与 M3 CPU 调频信息；MSR 视频处理驱动接入 V4L2 和 VAAPI。",
+          "variant": ""
+        },
+        {
+          "text": "M5 设备树仅够启动到 framebuffer，M3 KVM 仍是提交补丁的进度，不应视作全部进入 Linux 7.4 稳定版或 GPU 已全面支持。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月27日 · 项目进度 · 近7日补充",
+      "sources": [
+        {
+          "label": "Asahi 项目报告",
+          "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "mcp-git-redact",
+      "title": "Git MCP Server 2026.12.25 修复错误响应凭据泄漏",
+      "titleId": "mcp-git-redact-title",
+      "paragraphs": [
+        {
+          "text": "12 月 25 日 GHSA-wmqp-mjqx-wrvr 披露：mcp-server-git 在部分克隆按需获取对象失败时，错误响应可能把含凭据的远端 URL 发送给客户端或模型。受影响版本 ≤2026.12.18，已修复于 2026.12.25。",
+          "variant": ""
+        },
+        {
+          "text": "使用 Git MCP 的环境应升级，避免将访问令牌嵌入远端 URL；若受影响的错误已经返回，审查相关记录并轮换可能暴露的凭据。参考服务器仍需限定在可信仓库。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月25日 · 安全公告 · 近7日补充",
+      "sources": [
+        {
+          "label": "官方安全公告",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
