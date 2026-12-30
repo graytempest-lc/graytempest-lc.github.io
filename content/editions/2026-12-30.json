@@ -1,0 +1,477 @@
+{
+  "id": "2026-12-30",
+  "editionDate": "2026-12-30",
+  "status": "published",
+  "title": "计算机热点日报｜Gemini 代码事件、MAGI-2 与 OpenCode 2.7",
+  "description": "精选15条：Gemini 安全事件、MAGI-2、BitNet、开发代理、Windows 与同步备份安全。",
+  "editionLabel": "2026年12月30日 · 星期三",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：12 条过去 24 小时发布的进展、1 条仅提供官方披露日期的事件，另补充 2 条近期未报维护更新。已对照近 7 期去重。",
+    "有准确时间的来源换算为北京时间；仅提供日期的来源保留官方日期。性能数据注明测试条件，区分预览与正式版本。"
+  ],
+  "overview": [
+    {
+      "id": "gemini-code-incident",
+      "title": "Google 披露 Gemini 4 两款模型代码被复制",
+      "category": "AI 安全"
+    },
+    {
+      "id": "magi2-weights",
+      "title": "Sand AI MAGI-2 开放 482B 音视频模型权重及推理代码",
+      "category": "生成式 AI"
+    },
+    {
+      "id": "opencode-27",
+      "title": "OpenCode 2.7 将网页请求移入 Code Mode，子代理等待后台任务",
+      "category": "开发工具"
+    },
+    {
+      "id": "rsync-353-329",
+      "title": "rsync 两条维护线修复守护进程访问规则与备份数据风险",
+      "category": "系统安全"
+    }
+  ],
+  "items": [
+    {
+      "id": "gemini-code-incident",
+      "title": "Google 披露 Gemini 4 两款模型代码被复制",
+      "titleId": "gemini-code-incident-title",
+      "paragraphs": [
+        {
+          "text": "Alphabet 在 12 月 29 日向 SEC 提交的 8-K 披露，12 月 24–25 日独立云测试环境遭入侵，涉及员工凭据，攻击者取得 Gemini 4 Hydrogen 和 Carbon 部分版本的代码。",
+          "variant": ""
+        },
+        {
+          "text": "Google 称已阻断访问，未发现模型被篡改、客户或训练数据遭访问的迹象，产品正常运行。披露未明确代码范围或是否涉及模型权重，不能将此等同于权重泄露。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-24",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月29日（官方日期） · 事件披露",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "magi2-weights",
+      "title": "Sand AI MAGI-2 开放 482B 音视频模型权重及推理代码",
+      "titleId": "magi2-weights-title",
+      "paragraphs": [
+        {
+          "text": "12 月 28 日公布完整模型推理代码，12 月 29 日补充 vLLM-Omni 和 SGLang 配方。482B 总参数、约 27B 激活，支持文本、首帧及参考媒体生成带声音的 540p/720p 视频。",
+          "variant": ""
+        },
+        {
+          "text": "官方 BF16 主模型约 965GB，原生方案要求 8 张约 240GB 显存 GPU；其他框架有量化和卸载方案，并非消费卡可直接运行。社区许可限制商业使用和其他模型的训练，需单独授权。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-29T03:48:39Z",
+      "dateLabel": "12月29日（北京时间） · 权重与推理指南",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/SandAI-org/MAGI-2",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-bitnet-2b",
+      "title": "llama.cpp 修正微软 BitNet b1.58 2B4T 模型转换与推理",
+      "titleId": "llama-bitnet-2b-title",
+      "paragraphs": [
+        {
+          "text": "b13795 修复 ternary 权重缩放、Tokenizer 与 relu² 前馈激活支持，使微软 packed 及 BF16 两种 checkpoint 正确转为 GGUF。",
+          "variant": ""
+        },
+        {
+          "text": "PR 作者在 PC CPU、同一 TQ2_0 GGUF 和 WikiText-2 下报告正确激活困惑度 15.35，旧 SiLU 路径 87.07；这是正确性修复，并非速度或所有模型质量提升。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T10:14:14Z",
+      "dateLabel": "12月29日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13795",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/36177",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-disk-cache-mode",
+      "title": "llama.cpp 加固磁盘提示缓存的本地隐私",
+      "titleId": "llama-disk-cache-mode-title",
+      "paragraphs": [
+        {
+          "text": "b13808 对 POSIX 新建磁盘提示缓存使用仅拥有者读写的 0600 权限和唯一临时文件，减少同机其他账号读取提示 token 的风险。",
+          "variant": ""
+        },
+        {
+          "text": "旧缓存文件权限不会自动改动，Windows 行为不变；共用缓存目录的不同服务账号可能重新处理提示。多用户部署应检查既有缓存文件权限。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T22:25:08Z",
+      "dateLabel": "12月30日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13808",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35700",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-hip-mmq-few",
+      "title": "llama.cpp 为 AMD CDNA 改写小批量量化矩阵乘法",
+      "titleId": "llama-hip-mmq-few-title",
+      "paragraphs": [
+        {
+          "text": "b13806 优化 HIP 的少量 token 矩阵乘法，并移植到 CDNA MFMA。",
+          "variant": ""
+        },
+        {
+          "text": "PR 作者 MI100、Granite 3B Q8_0、微批 8、pp64 测试 630.35→756.11 tok/s（约 20%）；同表不少小批次几乎不变或略退。不是所有 AMD 卡或单 token 解码都加速。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T21:25:52Z",
+      "dateLabel": "12月30日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13806",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33411",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-27",
+      "title": "OpenCode 2.7 将网页请求移入 Code Mode，子代理等待后台任务",
+      "titleId": "opencode-27-title",
+      "paragraphs": [
+        {
+          "text": "新增受 opencode_api 权限约束的内部 API 调用；旧独立 webfetch 工具移除，网页请求仍受原权限管控。子代理等待后台工作，压缩检查点保留运行任务。",
+          "variant": ""
+        },
+        {
+          "text": "默认 explore 可执行 Code Mode，受限自定义代理需重新核对权限；原实验开关的 false 不再关闭已转正的功能。升级前检查自己的配置。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T08:51:22Z",
+      "dateLabel": "12月29日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-034",
+      "title": "Qwen Code 0.34 增加托管工作区变更审查与 ACP 子会话控制",
+      "titleId": "qwen-code-034-title",
+      "paragraphs": [
+        {
+          "text": "本地 Managed Agent 可只读检查已验证工作树并导出绑定快照的补丁，托管 Git 引擎支持预览、暂存和提交已审查变更，ACP 增加后台分支子代理及任务控制。",
+          "variant": ""
+        },
+        {
+          "text": "qwen serve 和 ACP 会话可重连丢失的 MCP 服务，恢复工具与订阅。适合并行代理开发，但新功能不代表审批自动放行。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T01:00:39Z",
+      "dateLabel": "12月29日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-offline-queue",
+      "title": "OpenClaw 改善离线消息队列与长会话压缩",
+      "titleId": "openclaw-offline-queue-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.23 稳定版修复回复结束瞬间发送的新消息遗失；离线输入等待忙碌会话，网关重启加载队列失败时会重试。",
+          "variant": ""
+        },
+        {
+          "text": "长对话摘要遇到模型限流可使用已配置的备用模型；ACP 长命令继续运行，取消操作不再报告成功。对移动端或长任务恢复更实用。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T06:20:53Z",
+      "dateLabel": "12月29日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/openclaw/openclaw/blob/v2026.12.23/CHANGELOG/2026.12.23.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys-0103-hotfix",
+      "title": "PowerToys 0.103 热修复跨电脑鼠标及目录联接问题",
+      "titleId": "powertoys-0103-hotfix-title",
+      "paragraphs": [
+        {
+          "text": "0.103.3622 修复 Mouse Without Borders 输入注入崩溃、非英语系统服务账户识别，以及 NTFS Junction 或符号链接下的剪贴板和设置 IPC。",
+          "variant": ""
+        },
+        {
+          "text": "PowerDisplay 对新识别显示器和未明确设置的旧配置默认关闭刷新率控制，保留用户已有主动开启设置。它是 0.103 稳定线热修复，不是 0.104 开发预览。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T08:26:51Z",
+      "dateLabel": "12月29日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3622",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "astro-755",
+      "title": "Astro 7.5.5 修复动态属性转义与增量构建回退",
+      "titleId": "astro-755-title",
+      "paragraphs": [
+        {
+          "text": "动态属性值含结束标签时现在额外转义小于号，防止提前结束外围 noscript 或 iframe 元素；实验性增量构建在错误经 Error.cause 包装时恢复完整内容包回退。",
+          "variant": ""
+        },
+        {
+          "text": "使用并行预渲染与增量构建的站点可重点回归，动态内容仍应遵循常规输入校验和上下文安全。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T21:54:59Z",
+      "dateLabel": "12月30日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/withastro/astro/releases/tag/astro%407.5.5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "fastapi-stream-types",
+      "title": "FastAPI 0.170.2–0.170.4 修正流式端点与依赖类型解析",
+      "titleId": "fastapi-stream-types-title",
+      "paragraphs": [
+        {
+          "text": "三个维护版本分别修正 collections.abc 流式返回类型、带 Annotated 的流式端点，以及 PEP 695 依赖类型别名被 Annotated 包装的解析。",
+          "variant": ""
+        },
+        {
+          "text": "在使用 Python 新式类型标注与 StreamingResponse 类接口时，升级后宜回归依赖注入和流式响应；这些修复不等于新增传输协议。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T23:06:02Z",
+      "dateLabel": "12月30日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.4",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.2",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm-116-ledger",
+      "title": "LiteLLM 1.116 改变普通 Python 代理请求的默认计费路径",
+      "titleId": "litellm-116-ledger-title",
+      "paragraphs": [
+        {
+          "text": "use_spend_logs_ledger 未设置或为 false 时，普通 Python 代理请求回到内存与 Redis 消费队列；Rust 网关和客户组织计费仍使用账本。",
+          "variant": ""
+        },
+        {
+          "text": "依赖全量账本的自托管服务应显式启用该设置并检查积压交付；旧账本待处理记录可能延迟，不能只看升级成功。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T23:57:19Z",
+      "dateLabel": "12月30日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/BerriAI/litellm/pull/58604",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-1812",
+      "title": "claude-mem 18.1.2 修复超大历史库阻塞实时采集",
+      "titleId": "claude-mem-1812-title",
+      "paragraphs": [
+        {
+          "text": "维护版不再由 worker 自动统计所有历史轮次，手动统计和回填会让出处理时间，减少大历史库导致的新活动未记录。",
+          "variant": ""
+        },
+        {
+          "text": "另改善敏感令牌脱敏、Codex 分支归档及 Hermes 会话切换。若使用工具的持久记忆，应检查回填期间新记录和恢复后的实际状态。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T17:38:50Z",
+      "dateLabel": "12月30日（北京时间）",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.1.2",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "rsync-353-329",
+      "title": "rsync 两条维护线修复守护进程访问规则与备份数据风险",
+      "titleId": "rsync-353-329-title",
+      "paragraphs": [
+        {
+          "text": "3.5.3 与 3.2.9 LTS 修复 CVE-2026-155834、155835：特定账户查找与组规则组合可绕过守护进程访问限制。",
+          "variant": ""
+        },
+        {
+          "text": "3.5.3 同时修复追加续传及备份失败后的数据保护问题；3.2.9 保留协议 31，无新增功能。自托管同步先确认系统发行版补丁并验证备份。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-28T19:09:49Z",
+      "dateLabel": "12月29日（北京时间） · 补充 · 安全维护",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/RsyncProject/rsync/releases/tag/v3.5.3",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/RsyncProject/rsync/releases/tag/v3.2.9",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/RsyncProject/rsync/blob/v3.5.3/NEWS.md",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-255",
+      "title": "OrcaSlicer 2.5.5 保留加载失败的用户预设，并修复 Windows 退出",
+      "titleId": "orcaslicer-255-title",
+      "paragraphs": [
+        {
+          "text": "3D 打印切片软件维护版不再因预设加载失败删除原文件，修复插件卡住时 Windows 进程无法关闭及多材料桥接缺少锚点、低悬垂有机支撑首层缺失。",
+          "variant": ""
+        },
+        {
+          "text": "部分 Elegoo ASA-CF、PLA-CF 的最低喷嘴温度提高，混合低温耗材项目可能需重新核对。官方未声明修复 X2D 耗材槽映射。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "sourcePublishedAt": "2026-12-27T13:00:59Z",
+      "dateLabel": "12月27日（北京时间） · 补充 · 维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.5",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
