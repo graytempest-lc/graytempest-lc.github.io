@@ -1,0 +1,457 @@
+{
+  "id": "2026-12-31",
+  "editionDate": "2026-12-31",
+  "status": "published",
+  "title": "计算机热点日报｜pnpm 签名安全、Hy4 投机解码与 Unsloth",
+  "description": "精选15条：供应链安全、Hy4 推理、OpenVINO、开发代理、桌面与模型工具链。",
+  "editionLabel": "2026年12月31日 · 星期四",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "本期精选 15 条：12 条过去 24 小时发布的进展，另补充 3 条近期未报的重要更新。已对照近 7 期去重。",
+    "来源时间换算为北京时间；测试数据注明模型、硬件和适用范围，区分预览与正式版本。"
+  ],
+  "overview": [
+    {
+      "id": "pnpm-node-key",
+      "title": "pnpm 10 与 11 更新 Node.js 签名信任和安装安全",
+      "category": "供应链安全"
+    },
+    {
+      "id": "unsloth-01944",
+      "title": "Unsloth Beta 改为按需安装训练组件，并改善低显存图像推理",
+      "category": "本地 AI"
+    },
+    {
+      "id": "llama-hy-dfly2",
+      "title": "llama.cpp 原生接入 Hy4 Flash 的 DFly2/2.1 投机解码",
+      "category": "模型推理"
+    },
+    {
+      "id": "qwen-code-035",
+      "title": "Qwen Code 0.35 增加空闲执行资源释放和多代理面板",
+      "category": "开发工具"
+    }
+  ],
+  "items": [
+    {
+      "id": "pnpm-node-key",
+      "title": "pnpm 10 与 11 更新 Node.js 签名信任和安装安全",
+      "titleId": "pnpm-node-key-title",
+      "paragraphs": [
+        {
+          "text": "10.34.11 与 11.29.2 限制已于 12 月撤销的 Node.js 发布密钥，只接受先前已知的签名校验数据，并加入新发布密钥。10.34.11 还修复项目配置凭据保护绕过及安装异常。",
+          "variant": ""
+        },
+        {
+          "text": "Node.js 项目称持有加密私钥的机器曾运行恶意软件；这不代表所有旧 Node.js 安装包被篡改。使用对应受支持 pnpm 分支的维护版、官方校验数据与可信镜像。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T22:29:11Z",
+      "dateLabel": "12月31日（北京时间） · 正式维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v10.34.11",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v11.29.2",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/nodejs/release-keys/pull/60",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-01944",
+      "title": "Unsloth Beta 改为按需安装训练组件，并改善低显存图像推理",
+      "titleId": "unsloth-01944-title",
+      "paragraphs": [
+        {
+          "text": "0.1.944-beta 的 Windows/Linux 新安装默认不附 PyTorch，可用 GGUF 做聊天和创作，启用训练时再安装；另加入 GGUF 聊天模板安全扫描和串联 LoRA 合并导出修复。",
+          "variant": ""
+        },
+        {
+          "text": "官方在 Linux RX 9060 XT 16GB 的 Krea-2-Turbo 测试报告单图约 15 秒，旧版约 32–55 秒。此为特定模型与硬件的生成测试，不是 LoRA 训练或 Windows 性能；已有安装不自动移除 PyTorch。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T13:15:14Z",
+      "dateLabel": "12月30日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-hy-dfly2",
+      "title": "llama.cpp 原生接入 Hy4 Flash 的 DFly2/2.1 投机解码",
+      "titleId": "llama-hy-dfly2-title",
+      "paragraphs": [
+        {
+          "text": "b13841 支持 Hy4 Flash 草稿模型与 Hy4.1 Flash 的 DFly2.1，并在服务端按会话验证、回滚草稿 token；新增对应 GGUF 导出路径。",
+          "variant": ""
+        },
+        {
+          "text": "PR 的早期 Hy4 Flash 测试使用 RTX PRO 6000 Blackwell、Q3_K_L、F16 KV、CPU Engram 和四并发：5 个草稿 token 将聚合吞吐从 201.26 提至 282.27 tok/s（约 40%），但 12 次仅 9 次逐 token 一致。非 Hy4.1 独立实测，不代表普通显卡的速度。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T19:45:22Z",
+      "dateLabel": "12月31日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35929",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-xe2-mesa",
+      "title": "llama.cpp 优化 Linux Intel Arc 的小批量 K-quant 运算",
+      "titleId": "llama-xe2-mesa-title",
+      "paragraphs": [
+        {
+          "text": "b13815 对 Intel Xe2 Mesa Vulkan 驱动的多列 K-quant 矩阵向量运算采用两行工作组；单 token 路径保留原策略，Q6_K 的启用门槛更高。",
+          "variant": ""
+        },
+        {
+          "text": "PR 初始测试是 Ubuntu 26.04.1、Mesa 26.3、Arc Pro B60、Qwen3-4B Q4_K_M：pp8 约 486→565 tok/s，tg128 107.40→107.56。收益针对小批量处理而非单 token 生成，Windows 专有驱动不在这次改动范围。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T10:31:19Z",
+      "dateLabel": "12月30日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13815",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35836",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-openvino",
+      "title": "llama.cpp OpenVINO 后端改善 NPU 并发和图形输入",
+      "titleId": "llama-openvino-title",
+      "paragraphs": [
+        {
+          "text": "b13812 修复 NPU 已编译模型缓存命中时不必要的编译锁等待、GPU 批量矩阵形状错误，并调整 MoE 默认 token 分块策略；本次也更新 NPU 图像输入和 CPU 卸载。",
+          "variant": ""
+        },
+        {
+          "text": "维护者在 Qwen3.6-35B-A3B 上报告新的 NPU 分块策略使 1024 token 预填充约快 11%、8192 token 约快 4%，生成速度不变。锁冲突测试的 2 秒等待属人为构造，不是普通推理延迟。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T09:03:20Z",
+      "dateLabel": "12月30日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-035",
+      "title": "Qwen Code 0.35 增加空闲执行资源释放和多代理面板",
+      "titleId": "qwen-code-035-title",
+      "paragraphs": [
+        {
+          "text": "本地服务状态支持按工作区查看和释放空闲 Runtime；Managed Agent 支持立即插入队列消息，Web Shell 标注模型、思考档位及上下文压缩变化。新增多会话 Swarm 实验面板，默认关闭。",
+          "variant": ""
+        },
+        {
+          "text": "对长期运行的编码助手而言，能够检查并释放空闲执行器、跟踪会话状态，避免任务堆积；Swarm 仍为可选实验功能。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T05:02:05Z",
+      "dateLabel": "12月30日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "hf-hub-290",
+      "title": "Hugging Face Hub 2.9 支持按 Xet 哈希复制模型文件",
+      "titleId": "hf-hub-290-title",
+      "paragraphs": [
+        {
+          "text": "Xet V2 仓库的大文件无需在本地计算 SHA256 即可提交，Bucket 到 V2 仓库的复制支持服务端按哈希完成，无需重新下载与上传。新增代理独立认证 profile 和浏览器 OAuth 注销撤销。",
+          "variant": ""
+        },
+        {
+          "text": "大型权重、训练 checkpoint 搬运可减少重复传输，但 V2 或 Bucket 到旧 V1 仓库不能直接使用此复制方式。手动粘贴的 hf token 注销仍只删除本地记录。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T15:47:18Z",
+      "dateLabel": "12月30日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "electron-44134",
+      "title": "Electron 44/45 正式维护版回移自定义资源边界修复",
+      "titleId": "electron-44134-title",
+      "paragraphs": [
+        {
+          "text": "44.13.4 与 45.8.3 修复 Windows 鼠标事件转发偶发多余事件，以及 protocol.registerSource 跟随 ASAR 链接越出所服务根目录；Linux 包也通过剥离符号等减小体积。",
+          "variant": ""
+        },
+        {
+          "text": "这次是 44/45 稳定线的回移，不是仅 Electron 46 Beta。使用自定义协议或窗口穿透的应用可先升级同主版本进行资源路径、鼠标交互回归。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T19:48:00Z",
+      "dateLabel": "12月31日（北京时间） · 正式维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/electron/electron/releases/tag/v44.13.4",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/electron/electron/releases/tag/v45.8.3",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "opencode-native11",
+      "title": "OpenCode Rust 客户端 Preview 11 改善侧会话和后台服务",
+      "titleId": "opencode-native11-title",
+      "paragraphs": [
+        {
+          "text": "新版允许撤回对话同时保留文件修改、工具尚在运行时显示已经完成的回复，并将侧会话排除在普通会话列表之外；Windows 后台服务隐藏控制台，ACP 关闭会话时清理其 MCP 服务。",
+          "variant": ""
+        },
+        {
+          "text": "预览版捆绑 OpenCode 2.7.0；项目报告 Linux x64 实际运行和 Linux/Windows CI 测试，并未逐一实测所有平台。与旧客户端交替启动可能重启服务、重复执行未完成步骤，宜先更新并结束旧窗口。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T21:05:08Z",
+      "dateLabel": "12月31日（北京时间） · 预览版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "litellm-1117-rc",
+      "title": "LiteLLM 1.117 RC 更新代理配置与缓存请求限流",
+      "titleId": "litellm-1117-rc-title",
+      "paragraphs": [
+        {
+          "text": "1.117.0-rc.1 修复缓存命中被计入部分路由限流导致误报 429，以及 Claude 长思考流式请求 504；新增代理变更审查与版本恢复。",
+          "variant": ""
+        },
+        {
+          "text": "升级候选版之前核对 LDAP 轮询改为 cron schedule、私有 PyPI 镜像需要 litellm-runtime、claude-opus-latest 改指向无 fast 模式的 5.6，以及 OTel 结束原因字段类型变化。生产环境先在隔离环境验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-30T02:16:41Z",
+      "dateLabel": "12月30日（北京时间） · 候选版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.117.0-rc.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "claude-mem-1831",
+      "title": "claude-mem 18.3.1 增加 Bun 安装下载回退",
+      "titleId": "claude-mem-1831-title",
+      "paragraphs": [
+        {
+          "text": "GitHub 下载长时间无响应时，安装器可从现有 npm 注册表取得对应 Bun 构建并校验，修复 Windows 安全软件暂时占用新文件导致安装失败。",
+          "variant": ""
+        },
+        {
+          "text": "对于 GitHub 连接不稳定的开发机，可减少安装中断；GitHub 无法连接时代码搜索仍保持关闭，不能宣称全部依赖均可离线安装。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T22:54:14Z",
+      "dateLabel": "12月31日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.3.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "next-166-canary41",
+      "title": "Next.js 16.6 Canary 41 优化流式 HTML 和静态请求",
+      "titleId": "next-166-canary41-title",
+      "paragraphs": [
+        {
+          "text": "新快照调整 HTML 流式处理、静态 304 跳过压缩以及小型 App Route 的压缩判断；Turbopack 不再因 Google Font 文件下载阻塞模块图。",
+          "variant": ""
+        },
+        {
+          "text": "这些改动针对服务端响应和开发构建的特定路径。未公布统一加速数值，且本期暂时跳过部分 E2E 测试以解除 CI 阻塞，不宜直接替换生产稳定版。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-30T23:42:42Z",
+      "dateLabel": "12月31日（北京时间） · Canary",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.41",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "strata-0245",
+      "title": "Strata 0.2.45 重写 Hy4.1 Flash 四厂商执行路径",
+      "titleId": "strata-0245-title",
+      "paragraphs": [
+        {
+          "text": "新版引入四档 GSQ-RCO GGUF、默认 Q8 DFly2.1 辅助解码和显存/内存/SSD 会话卸载，并增设四阶段本地基准测试。最小主干 44.4GB 之外还需共享 126.7GB BF16 Engram 和草稿等文件。",
+          "variant": ""
+        },
+        {
+          "text": "维护者报告 Arc Pro B70 32GB + 31.5GiB 内存及 NVMe，IQ2_XXS 8K 时约 1111 tok/s 预填充、28–33 tok/s 生成；并非全显存驻留或独立评测，不能将激活参数数目视为下载容量。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "sourcePublishedAt": "2026-12-29T11:55:40Z",
+      "dateLabel": "12月29日（北京时间） · 近7日补充 · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.45",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "obs-331",
+      "title": "OBS Studio 33.1 正式支持 VST3 与 Windows ASIO",
+      "titleId": "obs-331-title",
+      "paragraphs": [
+        {
+          "text": "OBS 新增音频源 VST3 滤镜、Windows ASIO 输入源及工具菜单 ASIO 输出，部分过旧第三方插件将因版本要求而不加载。",
+          "variant": ""
+        },
+        {
+          "text": "录制、直播使用专业音频接口的用户可减少额外桥接；DeckLink 音频输出回退 33.0.2 的改动以权衡不同步问题，升级前可检查插件版本和现有音频路由。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T23:13:14Z",
+      "dateLabel": "12月30日（北京时间） · 近7日补充 · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/obsproject/obs-studio/releases/tag/33.1.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "exim-41004",
+      "title": "Exim 4.100.4 修复 SMTP 接收进程崩溃风险",
+      "titleId": "exim-41004-title",
+      "paragraphs": [
+        {
+          "text": "Exim 维护者发布安全修复 GCVE-25-2026-12-93-1（CVE-2026-161324），远程 SMTP 输入可能使接收状态机进入异常状态、导致接收进程崩溃，官方评级中危。",
+          "variant": ""
+        },
+        {
+          "text": "自托管邮件服务器应安装供应商已修补的版本（上游 4.100.4），使用发行版软件包时以发行版安全公告为准；暂不能升级时可参考官方公告关闭 SMTP CHUNKING 的缓解方法。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "sourcePublishedAt": "2026-12-28T12:00:00Z",
+      "dateLabel": "12月28日（北京时间） · 近7日补充 · 安全维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://openwall.com/lists/oss-security/2026/12/28/19",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-161324",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
