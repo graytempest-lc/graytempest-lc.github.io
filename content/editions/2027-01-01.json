@@ -1,0 +1,457 @@
+{
+  "id": "2027-01-01",
+  "editionDate": "2027-01-01",
+  "status": "published",
+  "title": "计算机热点日报｜Strata 双 GPU、Qwen4 推理与 PHP 维护期限",
+  "description": "精选15条：双 GPU 本地 AI、编程代理、PHP 生命周期、图像与语音 API 及 Kubernetes。",
+  "editionLabel": "2027年1月1日 · 星期五",
+  "dateBasis": "edition-publication-date",
+  "introduction": [
+    "新年首期精选 15 条：11 条过去 24 小时发布的进展、1 条既定维护到期节点，以及 3 条近期未报补充。已对照 12 月 25–31 日七期去重。",
+    "精确时间按北京时间显示；仅有官方日期的来源保留日期，不推定具体时刻。性能数据区分项目方测试与适用范围。"
+  ],
+  "overview": [
+    {
+      "id": "strata-0248",
+      "title": "Strata 0.2.48 为双 NVIDIA GPU 增加自动张量并行",
+      "category": "本地 AI"
+    },
+    {
+      "id": "unsloth-01945",
+      "title": "Unsloth Beta 扩展 12GB GPU 的 Qwen4 上下文与 LoRA 训练修复",
+      "category": "本地 AI"
+    },
+    {
+      "id": "qwen-code-0351",
+      "title": "Qwen Code 0.35.1 支持跨工作区委派与 SDK 默认审批",
+      "category": "开发工具"
+    },
+    {
+      "id": "php82-eol",
+      "title": "PHP 8.2 上游安全维护到期，8.4 进入安全修复期",
+      "category": "语言与安全"
+    }
+  ],
+  "items": [
+    {
+      "id": "strata-0248",
+      "title": "Strata 0.2.48 为双 NVIDIA GPU 增加自动张量并行",
+      "titleId": "strata-0248-title",
+      "paragraphs": [
+        {
+          "text": "Qwen4-35B-A3B 与 NemoChonk-Nano-95B 可在匹配的双 NVIDIA GPU 上自动启用 TP=2，单卡或不匹配硬件回退。NemoChonk 同时支持 CUDA 单卡最多四路文本连续批处理。",
+          "variant": ""
+        },
+        {
+          "text": "项目方 Linux 双 RTX 3090（2×24GB、629GB 主机内存，Compact 128K）测试中，NemoChonk 预填充由单卡 931 提高到 1883 tok/s，DMTP-5 生成 148.5→195.9 tok/s。非所有模型或显卡的通用倍数，内存与采样条件均影响结果。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T13:44:14Z",
+      "dateLabel": "12月31日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.48",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "unsloth-01945",
+      "title": "Unsloth Beta 扩展 12GB GPU 的 Qwen4 上下文与 LoRA 训练修复",
+      "titleId": "unsloth-01945-title",
+      "paragraphs": [
+        {
+          "text": "0.1.945-beta 改进模型首次加载，保留创作页面输入；修复 FP8、INT8 和 INT4 checkpoint 中小幅 LoRA 更新被舍入丢失的问题。",
+          "variant": ""
+        },
+        {
+          "text": "官方报告 12GB NVIDIA GPU、至少 48GB RAM 可运行 Qwen4 至 131K 上下文；Linux 12GB GPU+32GB RAM 预填充约快 1.23–1.45 倍，两者配置不同。并非 131K 全部驻留显存或 Windows 实测。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T13:18:42Z",
+      "dateLabel": "12月31日（北京时间） · Beta",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-xe2-mxfp4",
+      "title": "llama.cpp 优化 Xe2 Vulkan 的 MXFP4 解码",
+      "titleId": "llama-xe2-mxfp4-title",
+      "paragraphs": [
+        {
+          "text": "b13851 优化 Xe2 Linux 矩阵向量与专家矩阵运算，缓解部分 shader 寄存器 spill。PR 作者在 Arc Pro B70、Mesa 27.0.0-devel、全层卸载测试中报告 gpt-oss-20b MXFP4 tg128 101.1→140.1 tok/s（+38.6%）。",
+          "variant": ""
+        },
+        {
+          "text": "同配置 Qwen3.8-27B Q4_K_M 为 27.2→27.2，Qwen4-35B-A3B Q4_K_M 82.3→83.2；不是所有量化都会提速。Windows 专有驱动未由该组数据验证。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T06:36:22Z",
+      "dateLabel": "12月31日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13851",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35859",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "llama-vulkan-moe-cache",
+      "title": "llama.cpp 将 Vulkan MoE 缓存查找与补充移入计算图",
+      "titleId": "llama-vulkan-moe-cache-title",
+      "paragraphs": [
+        {
+          "text": "b13870 给 Vulkan 增加 GPU 侧专家缓存分配、缺失专家复制与记录算子，减少小批 token 推理时每层由 CPU 拆分计算图的同步。需要 shaderInt64、bufferDeviceAddress 和可读主机缓冲；CPU share、llvmpipe 等仍回退。",
+          "variant": ""
+        },
+        {
+          "text": "PR 作者在 RTX PRO 6000 Vulkan、Qwen3.5-35B-A3B Q8_0、3300MiB 专家缓存下测单 token 解码 32.10→21.82 ms（约减少 32%）。部分批处理融合路径数值有微小差异，其他厂商真实模型、多 GPU、MTP 及 Windows 未测试。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2027-01-01",
+      "eventDate": "2027-01-01",
+      "sourcePublishedAt": "2026-12-31T17:13:22Z",
+      "dateLabel": "1月1日（北京时间） · 预览构建",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13870",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34984",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-code-0351",
+      "title": "Qwen Code 0.35.1 支持跨工作区委派与 SDK 默认审批",
+      "titleId": "qwen-code-0351-title",
+      "paragraphs": [
+        {
+          "text": "TypeScript/Python SDK 在支持的 CLI 中默认将 stream-JSON 会话置为 Ask Permissions，显式设置仍优先。增加跨 Workspace 单轮委派、结果传回与停止能力，以及运行中任务列表和工作流预览。",
+          "variant": ""
+        },
+        {
+          "text": "Auto 模式可对常见本地读取等低风险操作省略提示，不能视为所有命令自由执行。Daemon 还支持计划加密备份到 OSS；配置实际账户和权限后才会生效。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T01:38:11Z",
+      "dateLabel": "12月31日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "openclaw-1225",
+      "title": "OpenClaw 修复重启投递、定时任务权限与工作区冲突",
+      "titleId": "openclaw-1225-title",
+      "paragraphs": [
+        {
+          "text": "2026.12.25 改善已完成回答在网关重启或摘要失败后的交付恢复，Codex 不再重复发送已保存的消息；沙箱写入不会覆盖更新的宿主文件。",
+          "variant": ""
+        },
+        {
+          "text": "定时任务遵循所有者当前应用和工具权限，重启后不重复发送 webhook，并在任务超时时停止后台命令。适合长期运行的代理，但升级仍应核对任务和授权状态。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T12:40:34Z",
+      "dateLabel": "12月31日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "php82-eol",
+      "title": "PHP 8.2 上游安全维护到期，8.4 进入安全修复期",
+      "titleId": "php82-eol-title",
+      "paragraphs": [
+        {
+          "text": "PHP 官方支持表规定 8.2 于 2026 年 12 月 31 日结束安全支持；8.4 同日结束主动维护，但关键安全修复继续至 2028 年底。8.5 与 8.6 仍在主动维护周期。",
+          "variant": ""
+        },
+        {
+          "text": "部署旧 PHP 的站点应核对运行版本、扩展及应用兼容性后迁移到受支持分支；发行版或商业延长维护的回移补丁需单独依据供应商公告。这是既定到期节点，不是新漏洞或当天新版本。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月31日（官方日期） · 维护期限",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.php.net/supported-versions.php",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://www.php.net/news/2026-10-21-1/php-8-2-35-released",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "astro-758",
+      "title": "Astro 7.5.7–7.5.8 修复路由重写及 SSR 插槽内容",
+      "titleId": "astro-758-title",
+      "paragraphs": [
+        {
+          "text": "7.5.7 修复 middleware 通过 next() 重写请求后 action/endpoint 仍使用原路由、URL 或参数的问题；7.5.8 修复无 client 指令的 UI 组件误修改文本中仿 Astro slot 标签。",
+          "variant": ""
+        },
+        {
+          "text": "对包含中间件重写、端点、服务端渲染组件的项目，升级后验证实际路由与 HTML 序列化。不与此前动态属性转义修复混为同一事项。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2027-01-01",
+      "eventDate": "2027-01-01",
+      "sourcePublishedAt": "2026-12-31T22:32:01Z",
+      "dateLabel": "1月1日（北京时间） · 正式维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/withastro/astro/releases/tag/astro%407.5.7",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/withastro/astro/releases/tag/astro%407.5.8",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "langfuse-4108",
+      "title": "Langfuse 4.108 将 token 与成本显示到对话轮次",
+      "titleId": "langfuse-4108-title",
+      "paragraphs": [
+        {
+          "text": "会话视图在轮次分隔线上显示 token 数与成本；流式 Playground 能展示供应商错误；网关对设置预算的密钥拒绝后台 Responses 请求。",
+          "variant": ""
+        },
+        {
+          "text": "有助于定位哪个代理轮次消耗最多，并改进错误定位；后台请求限制属于预算边界，不是所有请求被禁用。涉及密钥和权限的改动部署前应核查。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T14:43:20Z",
+      "dateLabel": "12月31日（北京时间） · 正式版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/langfuse/langfuse/releases/tag/v4.108.0",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "fastapi-01709",
+      "title": "FastAPI 0.170.9 修复依赖缓存持有应用引用",
+      "titleId": "fastapi-01709-title",
+      "paragraphs": [
+        {
+          "text": "维护版修复依赖缓存让依赖覆盖对象及应用实例持续存活的问题。",
+          "variant": ""
+        },
+        {
+          "text": "对反复创建应用、动态替换依赖的测试或多实例服务，有助于减少非预期对象保留；未公布通用内存节省比例。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T14:58:10Z",
+      "dateLabel": "12月31日（北京时间） · 正式维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.9",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "n8n-379",
+      "title": "n8n 3.7.9 与 2.50.23 改善缺失执行数据的处理",
+      "titleId": "n8n-379-title",
+      "paragraphs": [
+        {
+          "text": "两个维护分支均修复 API/核心对持久化执行记录数据缺失的处理，2.50.23 还调整错误处理。",
+          "variant": ""
+        },
+        {
+          "text": "对自托管工作流历史读取、清理或异常恢复有帮助；并不代表已经丢失的数据可以恢复，保留数据库备份。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T08:22:33Z",
+      "dateLabel": "12月31日（北京时间） · 正式维护版",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.23",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "powertoys-1043631",
+      "title": "PowerToys 开发预览改善取色器与注册表预览",
+      "titleId": "powertoys-1043631-title",
+      "paragraphs": [
+        {
+          "text": "0.104.3631 允许最小化 Color Picker 编辑器并关闭置顶；Registry Preview 对带引号且以 hex: 或 dword: 开头的值按字符串显示，而非误识别成二进制或 DWORD。",
+          "variant": ""
+        },
+        {
+          "text": "提升桌面取色操作和 .reg 文件预览的准确性，属于开发预览；正式环境不必为此前已进入稳定版的跨电脑鼠标修复改用预览。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-31",
+      "eventDate": "2026-12-31",
+      "sourcePublishedAt": "2026-12-31T04:43:27Z",
+      "dateLabel": "12月31日（北京时间） · 开发预览",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://github.com/microsoft/PowerToys/releases/tag/v0.104.3631",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-35",
+      "title": "Qwen-Image-3.5 云端 API 支持原生透明图与多参考编辑",
+      "titleId": "qwen-image-35-title",
+      "paragraphs": [
+        {
+          "text": "阿里云百炼记录 Qwen-Image-3.5 于 12 月 30 日上线，统一文生图和图生图、支持最多十张参考图及带 alpha 通道的 RGBA 输出；支持区域、遮罩与笔刷标注。",
+          "variant": ""
+        },
+        {
+          "text": "对需要透明素材和反复编辑的人物/设计工作流有价值。官方称可在多轮编辑中维持一致性，但不能保证逐像素完全不变；已核实的是托管 API，未核实开放本地权重。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月30日（官方日期） · 近7日补充 · API 上架",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-audio4",
+      "title": "Qwen-Audio-4 系列上线语音识别、合成及全双工对话 API",
+      "titleId": "qwen-audio4-title",
+      "paragraphs": [
+        {
+          "text": "官方 12 月 30 日目录列出 ASR、流式 ASR、TTS 和 Live 四种服务。流式识别可选说话人区分，Live 允许用户边说边打断并把较复杂任务委派后台推理模型。",
+          "variant": ""
+        },
+        {
+          "text": "面向会议转录、语音助手和配音应用；服务区域和实际计费需按 API 文档确认。这里报道托管服务能力，不代表权重开放或本地实时推理。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": null,
+      "dateLabel": "12月30日（官方日期） · 近7日补充 · API 上架",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models",
+          "icon": false
+        }
+      ]
+    },
+    {
+      "id": "k8s-write-throughput",
+      "title": "Kubernetes v1.38 公布控制面写入吞吐优化数据",
+      "titleId": "k8s-write-throughput-title",
+      "paragraphs": [
+        {
+          "text": "SIG API Machinery 与 Scalability 团队通过减少对象转换、watch 路径分配和缓存回退来降低 Go GC 压力。上游测试在 30KB Pods、十个集群级 watcher、约 1000 次写入/s 时，v1.37→1.38 API Server CPU 10.6→7.1 核、P99 patch 92→51ms。",
+          "variant": ""
+        },
+        {
+          "text": "同一官方饱和测试健康写入上限从 v1.37 的 3000 QPS 增至 v1.38 的 4800 QPS，不是所有集群的整体性能提升；本条是近期新发布的工程测量，不是新版本发布。",
+          "variant": "takeaway"
+        }
+      ],
+      "sourceDate": "2026-12-30",
+      "eventDate": "2026-12-30",
+      "sourcePublishedAt": "2026-12-29T18:30:00Z",
+      "dateLabel": "12月30日（北京时间） · 近7日补充 · 工程报告",
+      "sources": [
+        {
+          "label": "官方来源",
+          "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+          "icon": false
+        },
+        {
+          "label": "实现与详情",
+          "url": "https://github.com/kubernetes/website/blob/78a6cd19166cf703ffea32d4a9920de7d3eae994/content/en/blog/_posts/2026/kubernetes-v1-38-api-server-write-throughput.md",
+          "icon": false
+        }
+      ]
+    }
+  ]
+}
